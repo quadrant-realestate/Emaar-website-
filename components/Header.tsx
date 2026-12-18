@@ -1,0 +1,76 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { PAGES } from "@/lib/content";
+
+export default function Header() {
+  const path = usePathname();
+  const [solid, setSolid] = useState(false);
+  const [hide, setHide] = useState(false);
+  const [open, setOpen] = useState(false);
+  const last = useRef(0);
+  const openRef = useRef(false);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const openBtn = useRef<HTMLButtonElement>(null);
+  openRef.current = open;
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 60);
+      if (y > 400 && y > last.current + 4 && !openRef.current) setHide(true);
+      else if (y < last.current - 4) setHide(false);
+      last.current = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeBtn.current?.focus();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open]);
+
+  useEffect(() => setOpen(false), [path]);
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className={`hdr${solid ? " solid" : ""}${hide ? " hide" : ""}`}>
+        <div className="wrap">
+          <Link className="brand" href="/" aria-label="Emaar Hills guide, home">
+            <b>EMAAR HILLS</b><i>BY QUADRANT PROPERTIES</i>
+          </Link>
+          <nav className="top-nav" aria-label="Primary">
+            {PAGES.slice(1).map((p) => (
+              <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.short}</Link>
+            ))}
+          </nav>
+          <div className="hdr-r">
+            <a className="btn small" href="#register">Register interest</a>
+            <button ref={openBtn} className="btn-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
+              <span>MENU</span><span className="ln" />
+            </button>
+          </div>
+        </div>
+      </header>
+      <nav data-lenis-prevent className={`menu${open ? " open" : ""}`} id="menu" aria-label="Main menu">
+        <button ref={closeBtn} className="menu-x" type="button" onClick={() => { setOpen(false); openBtn.current?.focus(); }}>CLOSE</button>
+        <div className="menu-l">
+          {PAGES.map((p, i) => (
+            <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}
+>
+              <span style={{ transitionDelay: `${0.25 + i * 0.05}s` }}>{p.name}</span>
+            </Link>
+          ))}
+        </div>
+        <div className="menu-foot">Quadrant Properties · RERA-licensed broker · Dubai</div>
+      </nav>
+    </>
+  );
+}
