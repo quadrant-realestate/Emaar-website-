@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Tiers from "@/components/Tiers";
 import GalleryStage from "@/components/GalleryStage";
-import { C, Register, Sources } from "@/components/ui";
+import { C, Frame, Register, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 const FACTS: [string, React.ReactNode][] = [
@@ -42,6 +42,10 @@ export default function Home() {
             <div className="kicker">At a glance</div>
             <h2>Emaar Hills in short</h2>
             <p className="lead" style={{ marginTop: 28 }}>A new master community beside Dubai Hills Estate and Dubai Hills Mall. Its first release is Dubai Mansions. Emaar has not yet released prices, a payment plan or a handover date (checked {UPDATED}).</p>
+            <figure style={{ margin: "40px 0 0" }}>
+              <Frame name="g-aerial-community" alt="Aerial view of a landscaped villa community with tree-lined roads and the city skyline behind" ratio="ratio-43" par sizes="(max-width:1000px) 100vw, 40vw" />
+              <figcaption className="cap">A landscaped master community beside Dubai Hills Estate</figcaption>
+            </figure>
           </div>
           <dl className="facts" style={{ margin: 0 }}>
             {FACTS.map(([t, d]) => <div className="fact" key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
