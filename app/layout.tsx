@@ -3,6 +3,7 @@ import { Lato, Marcellus } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <Animations />
       </body>
     </html>

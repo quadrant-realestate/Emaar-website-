@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 
 type State = "idle" | "sending" | "sent" | "error";
@@ -10,6 +11,7 @@ async function send(payload: Record<string, unknown>) {
 
 export default function RegisterForm() {
   const id = useId();
+  const router = useRouter();
   const [state, setState] = useState<State>("idle");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,6 +21,7 @@ export default function RegisterForm() {
     try {
       await send({ type: "register", ...Object.fromEntries(new FormData(f)) });
       setState("sent");
+      router.push("/thank-you");
     } catch { setState("error"); }
   }
   if (state === "sent")

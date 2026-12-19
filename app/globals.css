@@ -664,3 +664,10 @@ body{text-align:left}
 @keyframes kb-a{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(-2.2%,-1.6%,0)}}
 @keyframes kb-b{from{transform:scale(1.06) translate3d(-1.6%,1%,0)}to{transform:scale(1.18) translate3d(1.8%,-1%,0)}}
 @media (prefers-reduced-motion:reduce){.hero .slide img,.hero .slide.on img{animation:none!important;transform:none}}
+
+/* ---------- Floating WhatsApp button ---------- */
+.wa-fab{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:45;display:inline-flex;align-items:center;gap:10px;height:56px;min-width:56px;padding:0 16px;justify-content:center;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .3s var(--ease),box-shadow .3s}
+.wa-fab:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.34)}
+.wa-fab span{display:none}
+@media (min-width:1001px){.wa-fab span{display:inline;padding-right:4px}}
+@media print{.wa-fab{display:none}}
