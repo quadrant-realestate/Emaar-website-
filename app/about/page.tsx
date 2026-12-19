@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Band, C, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Mosaic, PageHero, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The project</div><h2>What is Emaar Hills</h2></div>
+          <div><div className="kicker">The project</div><h2>What is Emaar Hills</h2><Frame name="p-villas-aerial" alt="Aerial view of a landscaped villa community with tree-lined streets" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
             <p className="lead">Emaar Hills is a new master community beside Dubai Hills Estate, announced by Emaar on 23 October 2025 as an AED 100 billion community of 40,000 ultra-luxury homes. <C n={[1]} /></p>
             <p>Its first release is Dubai Mansions, a limited collection of 10,000 sq ft+ homes. <C n={[1, 3]} /> Emaar has not yet published prices, a payment plan or a handover date (checked {UPDATED}).</p>
@@ -31,7 +31,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">The guide</div><h2>About this guide</h2></div>
+          <div><div className="kicker">The guide</div><h2>About this guide</h2><Frame name="d-team-3" alt="Team reviewing documents around a table" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
             <p className="lead">This is an independent guide to Emaar Hills. It is not Emaar and it does not speak for Emaar.</p>
             <p>This guide only publishes figures that are released by Emaar or registered with the Dubai Land Department, and every figure shows its source. Where Emaar has not released something, the guide says so rather than guess.</p>

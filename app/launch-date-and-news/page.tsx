@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Latest</div><h2>No sales launch date yet</h2></div>
+          <div><div className="kicker">Latest</div><h2>No sales launch date yet</h2><Frame name="d-plane-emirates" alt="Aircraft on the apron at Dubai airport" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <p className="lead">Emaar unveiled Emaar Hills, its AED 100bn launch, on 23 October 2025. <C n={[1]} /> In 2026 Emaar began referring to the land as Dubai Estate (formerly Emaar Estate) <C n={[6]} />, and the press links it to Emaar’s AED 200bn masterplan announced in June 2026. <C n={[8, 7]} /> No sales launch date has been announced as of {UPDATED}.</p>
         </div>
       </section>
@@ -26,7 +26,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Timeline</div><h2>Every development, dated</h2></div>
+          <div><div className="kicker">Timeline</div><h2>Every development, dated</h2><Frame name="d-sunset-2" alt="Dubai skyline reflected at sunset" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <ol className="tl">
             <li><time>23 October 2025</time><h3>Emaar Hills unveiled</h3><p>Emaar announces Dubai Mansions at Emaar Hills, an AED 100 billion community of 40,000 ultra-luxury homes. <C n={[1]} /></p></li>
             <li><time>FY2025 accounts</time><h3>Emaar Estate</h3><p>The project company is Emaar Hills L.L.C (“Emaar Estate”), 50% owned by Emaar Development. <C n={[4]} /></p></li>
@@ -41,7 +41,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Launch FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Launch FAQ</h2><Frame name="d-dunes-2" alt="Rippled desert dunes in warm light" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["When is the Emaar Hills launch date?", "Emaar unveiled Emaar Hills and Dubai Mansions on 23 October 2025 but has not announced a sales launch date. Its H1 and 9M 2026 results did not list an Emaar Hills launch."],
             ["Is Emaar Hills the same as Dubai Estate?", "Yes, the land is the same. Emaar’s accounts name the company Emaar Hills L.L.C (“Emaar Estate”), and its Q1 2026 investor presentation calls the land “Dubai Estate (formerly ‘Emaar Estate’)”."],

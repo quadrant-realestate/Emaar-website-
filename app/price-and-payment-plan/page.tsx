@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { Band, Bars, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, Bars, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
 import { BENCH, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Official status</div><h2>Not yet released by Emaar</h2></div>
+          <div><div className="kicker">Official status</div><h2>Not yet released by Emaar</h2><Frame name="d-sunset-1" alt="Dubai skyline at sunset above the highways" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
             <p className="lead">Emaar has not published a price, price per sq ft or payment plan for Emaar Hills or Dubai Mansions (checked {UPDATED}). No sale is registered with the Dubai Land Department yet. <C n={[13]} /></p>
             <ul className="ck no"><li>Price list and price per sq ft</li><li>Payment plan</li><li>Booking / EOI amount</li><li>Handover date</li></ul>
@@ -64,7 +64,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Price FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Price FAQ</h2><Frame name="d-cranes-tower" alt="Tower cranes beside a building under construction" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["What is the Emaar Hills price?", "Emaar has not released prices for Emaar Hills or Dubai Mansions as of 17 December 2026. Any price quoted before Emaar’s official release is an estimate."],
             ["What is the Emaar Hills payment plan?", "Not released. Emaar publishes the payment plan with the official sales launch; it will be posted here and sent to registered buyers."],

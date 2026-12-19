@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -13,7 +13,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The path</div><h2>Off-plan steps</h2></div>
+          <div><div className="kicker">The path</div><h2>Off-plan steps</h2><Frame name="d-creek-pier" alt="Pier at sunset with the Dubai skyline in the haze" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <p className="lead">Buying off-plan from Emaar in Dubai follows a regulated path: register interest, reserve at launch, sign the sales agreement, register with DLD (Oqood), pay instalments into the project escrow account, then handover.</p>
         </div>
       </section>
@@ -38,7 +38,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2></div>
+          <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2><Frame name="d-metro-burj" alt="Dubai Metro train with Burj Khalifa in the distance" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <ul className="ck">
             <li>Only buy once the project is registered with DLD and has an escrow account. <C n={[17]} /></li>
             <li>Check that any advert shows a valid DLD Trakheesi permit and Madmoun QR code. <C n={[14, 15]} /></li>
@@ -49,7 +49,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2><Frame name="p-mall-atrium" alt="Luxury shopping gallery with a glass roof" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["Can foreigners buy at Emaar Hills?", "Emaar markets Emaar Hills to global investors. Freehold eligibility depends on the plot’s designation, which Emaar and the Dubai Land Department confirm at registration."],
             ["What is the DLD fee on an off-plan purchase in Dubai?", "The Dubai Land Department charges a registration fee of 4% of the property value on purchases, payable when the sale is registered (Oqood for off-plan)."],

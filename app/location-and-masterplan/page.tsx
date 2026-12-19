@@ -13,7 +13,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Where it is</div><h2>Beside Dubai Hills Estate</h2></div>
+          <div><div className="kicker">Where it is</div><h2>Beside Dubai Hills Estate</h2><Frame name="p-villa-garden" alt="Landscaped garden with a lawn and stepping stones" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
             <p className="lead">Emaar Hills sits next to Dubai Hills Estate, within walking distance of the community and close to Dubai Hills Mall, according to Emaar. <C n={[1]} /></p>
             <p>The land, now referred to by Emaar as “Dubai Estate”, covers 33.4 million sq ft. <C n={[6]} /> Emaar has not yet published a masterplan map or road access plan.</p>
@@ -57,7 +57,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The masterplan</div><h2>Key figures</h2></div>
+          <div><div className="kicker">The masterplan</div><h2>Key figures</h2><Frame name="d-dunes-1" alt="Desert dunes under a clear sky" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <dl className="facts" style={{ margin: 0 }}>
             <div className="fact"><dt>Gross land area</dt><dd>33.4M sq ft (about 3.1 km²) <C n={[6]} /></dd></div>
             <div className="fact"><dt>Homes</dt><dd>40,000 <C n={[1]} /></dd></div>
@@ -71,7 +71,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Location FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Location FAQ</h2><Frame name="d-burj-arab-aerial" alt="Aerial view of the Dubai coastline and Burj Al Arab" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["How big is Emaar Hills?", "Emaar’s Q1 2026 investor presentation gives a gross land area of 33.4 million sq ft for Dubai Estate (formerly Emaar Estate), the land behind Emaar Hills."],
             ["Does Emaar Hills have a golf course?", "Emaar says residents will have direct access to a championship golf course. It has not said whether this is the existing Dubai Hills golf course or a new one."],

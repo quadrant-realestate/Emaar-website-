@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Faq, Full, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Faq, Frame, Full, Mosaic, PageHero, Sources } from "@/components/ui";
 import { ALL_FAQ, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ export default function Page() {
             <div className="kicker">Straight answers</div>
             <h2>Most-searched questions</h2>
             <p className="lead" style={{ marginTop: 26 }}>Each answer is based on Emaar’s filings and releases or Dubai Land Department data (checked {UPDATED}). Details and sources are on the linked pages.</p>
+            <Frame name="p-golf-bunker" alt="Golf bunker and fairway at sunrise" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" />
           </div>
           <Faq items={ALL_FAQ} />
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -13,7 +13,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The short answer</div><h2>Two communities, side by side</h2></div>
+          <div><div className="kicker">The short answer</div><h2>Two communities, side by side</h2><Frame name="d-creek-dhows" alt="Traditional boats moored on Dubai Creek" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <p className="lead">Emaar Hills is a new community next to Dubai Hills Estate, not part of it. The two are developed by different Emaar joint ventures. <C n={[4, 5]} /> And Emaar Hills is not Emirates Hills, the older villa community near the Emirates Golf Club.</p>
         </div>
       </section>
@@ -50,7 +50,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Comparison FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Comparison FAQ</h2><Frame name="p-spa-pool" alt="Indoor spa pool with timber screens" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["Is Emaar Hills part of Dubai Hills Estate?", "No. Emaar Hills is a separate community adjacent to Dubai Hills Estate. Dubai Hills Estate is an Emaar–Meraas joint venture; Emaar Hills is developed by a different joint venture company, Emaar Hills L.L.C."],
             ["Is Emaar Hills the same as Emirates Hills?", "No. Emirates Hills is Emaar’s established villa community near the Emirates Golf Club. Emaar Hills is the new AED 100bn community next to Dubai Hills Estate."],

@@ -54,7 +54,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Status</div><h2>What has not been released</h2></div>
+          <div><div className="kicker">Status</div><h2>What has not been released</h2><Frame name="d-cranes-sky" alt="Construction cranes against a bright sky" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div>
             <ul className="ck no">
               <li>Price list and price per sq ft</li><li>Payment plan</li><li>Handover date</li>
@@ -69,7 +69,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Dubai Mansions FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Dubai Mansions FAQ</h2><Frame name="p-pool-terrace" alt="Villa pool terrace under a blue sky" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["How big are Dubai Mansions by Emaar?", "The developer’s sales page shows three size tiers: about 10,000 sq ft, 12,000 sq ft, and 15,000 sq ft and above. Emaar’s 23 October 2025 press release described the range as 10,000 to 20,000 sq ft."],
             ["How many Dubai Mansions are there?", "Emaar describes Dubai Mansions as a “limited collection” but has not published the number of homes."],

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The benchmark</div><h2>Registered prices, 2026</h2></div>
+          <div><div className="kicker">The benchmark</div><h2>Registered prices, 2026</h2><Frame name="d-home-drive" alt="Contemporary villa with a paved driveway" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <p className="lead">Before Emaar prices Dubai Mansions, here is what Dubai’s large villas and mansions near Emaar Hills actually registered at in 2026, from Dubai Land Department transactions. <C n={[13]} /> Use it to judge the Emaar Hills launch price the day it is released.</p>
         </div>
       </section>
@@ -49,7 +49,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Market FAQ</h2></div>
+          <div><div className="kicker">Questions</div><h2>Market FAQ</h2><Frame name="d-sunset-4" alt="Dubai skyline silhouetted at sunset" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
             ["What do mansions sell for in Dubai Hills Estate?", "In 2026, registered sales in Emaar’s Dubai Hills Estate mansion communities had medians of AED 46.5M (Fairway Vistas, 7 sales) and AED 44.35M (Majestic Vistas, 6 sales), per Dubai Land Department data."],
             ["What do District One villas sell for?", "District One Phase 1 villas had a 2026 registered median of AED 21.0M (15 sales) and Phase 2 AED 21.35M (8 sales), per Dubai Land Department data."],
