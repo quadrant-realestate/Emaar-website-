@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { buildLeadEmail } from "@/lib/lead-email";
 
 export const runtime = "nodejs";
 
 const clean = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-
-const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Emails the lead to the team over SMTP. Configure SMTP_* and LEAD_TO in .env.local (see .env.example). */
 async function mailLead(lead: Record<string, string>) {
@@ -14,15 +13,8 @@ async function mailLead(lead: Record<string, string>) {
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !to.length) return null; // not configured
   const port = Number(SMTP_PORT) || 587;
   const transport = nodemailer.createTransport({ host: SMTP_HOST, port, secure: SMTP_SECURE ? SMTP_SECURE === "true" : port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-  const rows = Object.entries(lead).filter(([, v]) => v);
-  await transport.sendMail({
-    from: MAIL_FROM || SMTP_USER,
-    to,
-    replyTo: lead.email,
-    subject: `Emaar Hills ${lead.type === "newsletter" ? "newsletter sign-up" : "enquiry"}: ${lead.name || lead.email}`,
-    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-    html: `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`,
-  });
+  const { subject, text, html } = buildLeadEmail(lead);
+  await transport.sendMail({ from: MAIL_FROM || SMTP_USER, to, replyTo: lead.email, subject, text, html });
   return true;
 }
 
