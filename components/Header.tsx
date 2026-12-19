@@ -54,7 +54,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="hdr-r">
-            <a className="btn small" href="#register">Register interest</a>
+            <a className="btn small" href="/#register">Register interest</a>
             <button ref={openBtn} className="btn-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
               <span>MENU</span><span className="ln" />
             </button>

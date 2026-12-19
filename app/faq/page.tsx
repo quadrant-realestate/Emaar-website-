@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Faq, Full, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
+import { Faq, Full, Mosaic, PageHero, Sources } from "@/components/ui";
 import { ALL_FAQ, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -30,8 +30,6 @@ export default function Page() {
         { name: "d-bed-2", alt: "Master bedroom with an upholstered bed", cap: "Generous bedrooms" },
         { name: "d-pool-blue", alt: "Resort-style swimming pool with sun loungers", cap: "Pools and terraces" },
       ]} />
-      <Keep keys={["index", "price", "news"]} />
-      <Register />
       <Sources ids={[1, 3, 4, 6, 7, 8, 11, 13]} />
     </>
   );

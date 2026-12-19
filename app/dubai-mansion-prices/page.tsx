@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Full, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -57,8 +57,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Keep keys={["price", "index", "vs"]} />
-      <Register />
       <Sources ids={[3, 6, 13]} />
     </>
   );

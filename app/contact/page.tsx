@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Full, Keep, Mosaic, PageHero, Register } from "@/components/ui";
+import { Full, Mosaic, PageHero, Register } from "@/components/ui";
 import { WA } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -32,7 +32,6 @@ export default function Page() {
 
       <Full img="d-sunset-1" alt="Dubai skyline at sunset above the highways" title="Message Quadrant" line="Register interest or write on WhatsApp." />
 
-      <Keep keys={["index", "price", "faq"]} />
       <Register />
     </>
   );

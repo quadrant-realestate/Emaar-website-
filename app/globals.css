@@ -115,8 +115,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- Sections ---------- */
 section{position:relative}
-.sec{padding:clamp(80px,11vw,170px) 0}
-.sec.tight{padding:clamp(56px,7vw,100px) 0}
+.sec{padding:clamp(56px,7.5vw,112px) 0}
+.sec.tight{padding:clamp(40px,5vw,76px) 0}
 .sec.stone{background:var(--limestone)}
 .sec.dark{background:var(--ink);color:var(--paper)}
 .sec.green{background:var(--fairway);color:var(--paper)}
@@ -132,7 +132,7 @@ h3{font-size:clamp(26px,2.6vw,38px);line-height:1.1}
 .grid2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,110px);align-items:start}
 .grid2.eq{grid-template-columns:1fr 1fr}
 .grid2.rev{grid-template-columns:7fr 5fr}
-.head{margin-bottom:clamp(40px,5vw,76px)}
+.head{margin-bottom:clamp(28px,3.6vw,56px)}
 .head h2{max-width:16ch}
 .prose{max-width:62ch}
 .prose p{font-size:18px}
@@ -646,3 +646,12 @@ main{padding-top:72px}
 .mosaic .frame{position:absolute;inset:0;aspect-ratio:auto}
 .mosaic figcaption{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.55);pointer-events:none}
 @media (max-width:700px){.mosaic{grid-template-columns:1fr;grid-template-rows:none;height:auto}.mosaic figure{height:64vw}.mosaic figure:first-child{grid-row:auto}}
+
+/* ---------- Spacing and responsiveness pass ---------- */
+.grid2>*{min-width:0}
+.wrap img,.wrap svg{max-width:100%}
+h2,h3,.lead,p,summary{overflow-wrap:break-word}
+/* the heading column follows the reader so the left side is not an empty gap beside long lists */
+@media (min-width:1001px){.grid2:not(.rev):not(.eq)>div:first-child:not(.frame):not(.prose){position:sticky;top:120px}}
+@media (max-width:1000px){.grid2,.grid2.rev,.grid2.eq{gap:clamp(24px,5vw,40px)}.sec .head{margin-bottom:28px}}
+@media (max-width:640px){.sec{padding:48px 0}.sec.tight{padding:36px 0}h2{font-size:clamp(32px,9vw,44px)}.full .frame{height:clamp(300px,60svh,460px)}.full-cap b{font-size:clamp(28px,8vw,40px)}}
