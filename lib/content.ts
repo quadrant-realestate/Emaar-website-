@@ -2,10 +2,11 @@ export const UPDATED = "17 December 2026";
 // Placeholder number from the brief: replace before launch.
 export const WA = "https://wa.me/971500000000";
 
-export type PageKey = "index" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq";
+export type PageKey = "index" | "about" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq" | "contact";
 
 export const PAGES: { key: PageKey; name: string; short: string; href: string; desc: string }[] = [
-  { key: "index", short: "Overview", name: "Overview", href: "/", desc: "The AED 100bn community: Dubai Mansions, the joint venture and what is next." },
+  { key: "index", short: "Home", name: "Home", href: "/", desc: "The AED 100bn community: Dubai Mansions, the joint venture and what is next." },
+  { key: "about", short: "About", name: "About", href: "/about", desc: "What Emaar Hills is, and who Quadrant Properties is." },
   { key: "mansions", short: "Mansions", name: "Dubai Mansions", href: "/dubai-mansions", desc: "The first release: 10K, 12K and 15K+ sq ft mansions." },
   { key: "price", short: "Price & Plan", name: "Price and Payment Plan", href: "/price-and-payment-plan", desc: "What Emaar has and has not published, and what nearby mansions register at." },
   { key: "location", short: "Location", name: "Location and Masterplan", href: "/location-and-masterplan", desc: "Where Emaar Hills is, its 33.4M sq ft of land, golf and metro." },
@@ -14,6 +15,7 @@ export const PAGES: { key: PageKey; name: string; short: string; href: string; d
   { key: "market", short: "Market", name: "Dubai Mansion Prices 2026", href: "/dubai-mansion-prices", desc: "Registered 2026 sales across Dubai Hills Estate, District One and MBR City." },
   { key: "buy", short: "How to Buy", name: "How to Buy", href: "/how-to-buy", desc: "EOI, escrow, Oqood, DLD fee and Golden Visa." },
   { key: "faq", short: "FAQ", name: "FAQ", href: "/faq", desc: "18 questions answered with sources." },
+  { key: "contact", short: "Contact", name: "Contact", href: "/contact", desc: "Register interest or message Quadrant on WhatsApp or email." },
 ];
 export const PAGE = Object.fromEntries(PAGES.map((p) => [p.key, p])) as Record<PageKey, (typeof PAGES)[number]>;
 

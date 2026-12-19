@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { C, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { UPDATED } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "About Emaar Hills and Quadrant Properties",
+  description: "What Emaar Hills is, what has been announced, and who is behind this guide.",
+};
+
+export default function Page() {
+  return (
+    <>
+      <PageHero title="About Emaar Hills and this guide" sub="What Emaar Hills is, what has been announced, and who is behind this guide." img="g-avenue" crumb="About" />
+
+      <section className="sec">
+        <div className="wrap grid2">
+          <div><div className="kicker">The project</div><h2>What is Emaar Hills</h2></div>
+          <div className="prose">
+            <p className="lead">Emaar Hills is a new master community beside Dubai Hills Estate, announced by Emaar on 23 October 2025 as an AED 100 billion community of 40,000 ultra-luxury homes. <C n={[1]} /></p>
+            <p>Its first release is Dubai Mansions, a limited collection of 10,000 sq ft+ homes. <C n={[1, 3]} /> Emaar has not yet published prices, a payment plan or a handover date (checked {UPDATED}).</p>
+            <Link className="link" href="/dubai-mansions">Dubai Mansions: sizes and status</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec stone">
+        <div className="wrap grid2">
+          <div><div className="kicker">The guide</div><h2>Who we are</h2></div>
+          <div className="prose">
+            <p className="lead">Quadrant Properties is an independent, RERA-licensed real estate broker in Dubai. We are not Emaar and we do not speak for Emaar.</p>
+            <p>This guide only publishes figures that are released by Emaar or registered with the Dubai Land Department, and every figure shows its source. Where Emaar has not released something, we say so rather than guess.</p>
+            <ul className="ck">
+              <li>No invented prices or payment plans.</li>
+              <li>Sources and dates on every page.</li>
+              <li>Updated as soon as Emaar releases official figures.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <Keep keys={["index", "buy", "contact"]} />
+      <Register />
+      <Sources ids={[1, 3]} />
+    </>
+  );
+}

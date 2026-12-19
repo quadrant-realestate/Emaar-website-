@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PAGES } from "@/lib/content";
 
+const TOP = ["index", "about", "mansions", "price", "location", "faq", "contact"];
+
 export default function Header() {
   const path = usePathname();
   const [solid, setSolid] = useState(false);
@@ -47,7 +49,7 @@ export default function Header() {
             <b>EMAAR HILLS</b><i>BY QUADRANT PROPERTIES</i>
           </Link>
           <nav className="top-nav" aria-label="Primary">
-            {PAGES.slice(1).map((p) => (
+            {PAGES.filter((p) => TOP.includes(p.key)).map((p) => (
               <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.short}</Link>
             ))}
           </nav>
