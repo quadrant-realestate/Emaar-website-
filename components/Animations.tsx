@@ -44,7 +44,7 @@ export default function Animations() {
       if (reduce) {
         gsap.set(".mask>span", { opacity: 1 });
         gsap.set(".frame.r", { clipPath: "none" });
-        gsap.set(".bar .md", { scaleX: 1 });
+        gsap.set(".bar .md, .bar .rg", { scaleX: 1 });
         return;
       }
 
@@ -161,11 +161,26 @@ export default function Animations() {
         onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08, overwrite: true }),
       });
 
-      /* Price bars grow in once visible */
+      /* Price bars: bars, range lines and figures move with the scroll (scrubbed), staggered row by row */
       $(".bars").forEach((b) => {
-        gsap.to(b.querySelectorAll(".md"), {
-          scaleX: 1, duration: 1.6, ease: "power3.out", stagger: 0.12,
-          scrollTrigger: { trigger: b, start: "top 82%", once: true },
+        const rows = Array.from(b.querySelectorAll<HTMLElement>(".bar"));
+        const tl = gsap.timeline({ scrollTrigger: { trigger: b, start: "top 88%", end: "bottom 55%", scrub: 0.8 } });
+        rows.forEach((row, i) => {
+          const at = i * 0.22;
+          const md = row.querySelector(".md");
+          const rg = row.querySelector(".rg");
+          const v = row.querySelector<HTMLElement>(".v");
+          if (md) tl.fromTo(md, { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, at);
+          if (rg) tl.fromTo(rg, { scaleX: 0, opacity: 0.2 }, { scaleX: 1, opacity: 1, ease: "none", duration: 1.1 }, at + 0.15);
+          if (v) {
+            const raw = v.textContent ?? "";
+            const target = parseFloat(raw);
+            const dec = (raw.match(/\.(\d+)/)?.[1] ?? "").length;
+            const suffix = raw.replace(/[0-9.]/g, "");
+            const o = { n: 0 };
+            tl.fromTo(v, { opacity: 0.2, x: -14 }, { opacity: 1, x: 0, ease: "none", duration: 0.6 }, at + 0.4);
+            if (!isNaN(target)) tl.to(o, { n: target, ease: "none", duration: 1, onUpdate: () => { v.textContent = o.n.toFixed(dec) + suffix; } }, at);
+          }
         });
       });
 
