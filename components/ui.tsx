@@ -34,7 +34,6 @@ export const Band = ({ kicker, title, shots, cols = 2, tone }: { kicker?: string
           </figure>
         ))}
       </div>
-      <p className="note" style={{ marginTop: 20 }}>Photographs show comparable Dubai communities and are for illustration only. They are not images of Emaar Hills.</p>
     </div>
   </section>
 );
