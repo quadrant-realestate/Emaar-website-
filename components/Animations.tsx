@@ -118,7 +118,9 @@ export default function Animations() {
           const n = slides.length;
 
           const split = SplitText.create(h2, { type: "words", wordsClass: "gs-w" });
-          gsap.set(media, { clipPath: desk ? "inset(26% 5% 10% 54%)" : "inset(40% 5% 6% 5%)" });
+          // Phones: a centred card that shows each photo whole (16:9) with its caption underneath; desktop: inset card that grows to full screen
+          if (desk) gsap.set(media, { clipPath: "inset(26% 5% 10% 54%)" });
+          else gsap.set(media, { opacity: 0, y: 40 });
 
           const tl = gsap.timeline({
             defaults: { ease: "none" },
@@ -127,16 +129,17 @@ export default function Animations() {
           // 0 to 1: the statement lights up word by word
           tl.fromTo(split.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.7 / Math.max(1, split.words.length), duration: 0.3 }, 0);
           // 1 to 2: the card grows to full screen, the statement lifts away
-          tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, 1);
+          if (desk) tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, 1);
+          else tl.to(media, { opacity: 1, y: 0, ease: "power2.out", duration: 0.8 }, 1.1);
           tl.to(head, { opacity: 0, y: -70, duration: 0.7 }, 1);
-          if (imgs[0]) tl.fromTo(imgs[0], { scale: 1.22 }, { scale: 1, duration: 1.2 }, 1);
+          if (imgs[0]) tl.fromTo(imgs[0], { scale: desk ? 1.22 : 1.08 }, { scale: 1, duration: 1.2 }, 1);
           tl.fromTo(caps[0], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6);
           // each next photo wipes up from the bottom edge
           for (let i = 1; i < n; i++) {
             const t = 2 + (i - 1);
             tl.to(caps[i - 1], { opacity: 0, duration: 0.25 }, t);
             tl.fromTo(slides[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1 }, t);
-            if (imgs[i]) tl.fromTo(imgs[i], { scale: 1.25 }, { scale: 1, duration: 1.1 }, t);
+            if (imgs[i]) tl.fromTo(imgs[i], { scale: desk ? 1.25 : 1.08 }, { scale: 1, duration: 1.1 }, t);
             tl.fromTo(caps[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, t + 0.6);
           }
           // counter follows the active photo (derived from timeline time so it also works when scrolling back)
