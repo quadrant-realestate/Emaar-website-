@@ -656,3 +656,11 @@ h2,h3,.lead,p,summary{overflow-wrap:break-word}
 @media (max-width:1000px){.grid2,.grid2.rev,.grid2.eq{gap:clamp(24px,5vw,40px)}.sec .head{margin-bottom:28px}}
 @media (max-width:640px){.sec{padding:48px 0}.sec.tight{padding:36px 0}h2{font-size:clamp(32px,9vw,44px)}.full .frame{height:clamp(300px,60svh,460px)}.full-cap b{font-size:clamp(28px,8vw,40px)}}
 body{text-align:left}
+
+/* ---------- Moving hero photos: slow, continuous push-in and drift on every page ---------- */
+.hero .slide img{transform:scale(1.04);transition:none;will-change:transform}
+.hero .slide img{animation:kb-a 24s ease-in-out infinite alternate}
+.page-hero .slide img{animation-name:kb-b}
+@keyframes kb-a{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(-2.2%,-1.6%,0)}}
+@keyframes kb-b{from{transform:scale(1.06) translate3d(-1.6%,1%,0)}to{transform:scale(1.18) translate3d(1.8%,-1%,0)}}
+@media (prefers-reduced-motion:reduce){.hero .slide img,.hero .slide.on img{animation:none!important;transform:none}}
