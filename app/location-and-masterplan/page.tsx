@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Frame, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
+import { Band, C, Faq, Frame, Full, Keep, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills Location and Masterplan",
@@ -55,10 +55,6 @@ export default function Page() {
 
       <Full img="d-downtown-burj" alt="Burj Khalifa rising above Downtown Dubai" title="Dubai, close by" line="Downtown Dubai, Dubai Marina and Expo City appear on the regional map above." />
 
-      <Split img="d-metro-skyline" alt="Dubai Metro train running towards the skyline" kicker="Getting around" title="Metro and roads" flip>
-        <p className="lead" style={{ marginTop: 28 }}>Dubai has a Metro and a wide road network. Emaar has not yet published an official road access plan for Emaar Hills, so check the sources for updates.</p>
-      </Split>
-
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">The masterplan</div><h2>Key figures</h2></div>
@@ -73,12 +69,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Mosaic shots={[
-        { name: "d-plane-sunset", alt: "Aircraft at a gate at sunset", cap: "Airports" },
-        { name: "d-road-dusk", alt: "Highway and skyline at dusk", cap: "Highways" },
-        { name: "d-terminal", alt: "Airport terminal with a vaulted roof", cap: "Terminals" },
-      ]} />
-
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Location FAQ</h2></div>
@@ -89,12 +79,6 @@ export default function Page() {
           ]} />
         </div>
       </section>
-
-      <Band kicker="Across the city" title="Dubai beyond the site" cols={3} tone="stone" shots={[
-        { name: "d-creek-skyline", alt: "Dubai skyline across the water", cap: "Skyline across the water" },
-        { name: "d-burj-roads", alt: "Burj Khalifa above a web of roads", cap: "Downtown and its roads" },
-        { name: "d-night-aerial", alt: "Dubai towers lit up at night from above", cap: "Dubai at night" },
-      ]} />
 
       <Keep keys={["index", "vs", "news"]} />
       <Register />

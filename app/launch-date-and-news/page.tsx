@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
+import { Band, C, Faq, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -38,12 +38,6 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
-      <Full img="d-cranes-dusk" alt="Cranes against a blue dusk sky" title="A city that keeps building" line="New launches shape the Dubai skyline." />
-
-      <Split img="d-storm-skyline" alt="Dubai skyline under dramatic clouds" kicker="Follow the announcements" title="Dated and sourced" flip>
-        <p className="lead" style={{ marginTop: 28 }}>Every development on this page carries its date and a source. Check the sources for the latest word from Emaar.</p>
-      </Split>
 
       <section className="sec stone">
         <div className="wrap grid2">

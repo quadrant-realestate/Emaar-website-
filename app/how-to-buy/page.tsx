@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
+import { Band, C, Faq, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -36,10 +36,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Split img="d-sign" alt="Person signing a document with a pen" kicker="Read before you sign" title="Paperwork, step by step">
-        <p className="lead" style={{ marginTop: 28 }}>Ask for every document in writing, check names and amounts against the agreement, and keep a copy of everything you sign.</p>
-      </Split>
-
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2></div>
@@ -50,8 +46,6 @@ export default function Page() {
           </ul>
         </div>
       </section>
-
-      <Full img="d-keys-deal" alt="Handshake over a model house and keys" title="From reservation to keys" line="The regulated off-plan path in Dubai." />
 
       <section className="sec stone">
         <div className="wrap grid2">

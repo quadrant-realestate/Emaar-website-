@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, Faq, Full, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
+import { Faq, Full, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
 import { ALL_FAQ, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -12,11 +12,6 @@ export default function Page() {
     <>
       <PageHero title="Emaar Hills FAQ: 18 questions answered" sub="Everything buyers ask about Emaar’s AED 100bn launch, answered from the sources." img="p-golf-aerial" crumb="FAQ" />
 
-      <Band kicker="Life in a master community" title="What buyers are picturing" cols={3} shots={[
-        { name: "d-home-white", alt: "Bright open-plan living room", cap: "Light-filled living spaces" },
-        { name: "d-cafe-2", alt: "Cafe with shaded terrace seating", cap: "Cafes on the doorstep" },
-        { name: "d-park-path", alt: "Tree-lined park path with walkers", cap: "Parks and walking paths" },
-      ]} />
       <section className="sec">
         <div className="wrap grid2">
           <div>

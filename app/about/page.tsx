@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Band, C, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
+import { Band, C, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -44,21 +44,11 @@ export default function Page() {
         </div>
       </section>
 
-      <Full img="d-sunset-3" alt="Dubai skyline at sunset over the water" title="Dubai, built for living" line="The city where Emaar Hills will sit." />
-
-      <Split img="d-team-1" alt="Advisers talking around a table in a bright office" kicker="Who is behind this guide" title="Quadrant Properties">
-        <p className="lead" style={{ marginTop: 28 }}>This guide is researched and published by Quadrant Properties, an independent RERA-licensed broker. Quadrant is not Emaar, and the guide keeps what Emaar has announced separate from what it has not.</p>
-      </Split>
-
       <Mosaic shots={[
         { name: "d-mosque-blue", alt: "Sheikh Zayed Grand Mosque in Abu Dhabi at dusk", cap: "The UAE: Sheikh Zayed Grand Mosque, Abu Dhabi" },
         { name: "d-lobby-grand", alt: "Grand hotel lobby with a chandelier", cap: "Hospitality at a high standard" },
         { name: "d-cafe-1", alt: "Shaded cafe terrace in a landscaped plaza", cap: "Cafe terraces and plazas" },
       ]} />
-
-      <Split img="d-office-1" alt="Bright open-plan office with large windows" kicker="How the guide stays current" title="Checked and dated" flip>
-        <p className="lead" style={{ marginTop: 28 }}>Figures are checked against Emaar filings and Dubai Land Department data and dated on every page. When Emaar publishes new information, the guide is updated.</p>
-      </Split>
 
       <Keep keys={["index", "buy", "contact"]} />
       <Register />
