@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
         <div className="perm">
           <div><p><b style={{ fontWeight: 400, color: "var(--paper)" }}>Important.</b> Quadrant Properties is an independent real estate broker and is not affiliated with, or acting for, Emaar Properties PJSC. “Emaar”, “Emaar Hills”, “Dubai Estate” and “Dubai Mansions” are names used by their owners.</p></div>
-          <div><p>All details come from the cited public sources as at the date shown and may change. Emaar has not released prices, payment plans or handover dates; nothing on this site is an offer to sell. Images are illustrative renderings. © 2026 Quadrant Properties.</p></div>
+          <div><p>All details come from the cited public sources as at the date shown and may change. Emaar has not released prices, payment plans or handover dates; nothing on this site is an offer to sell. Images are illustrative only. © 2026 Quadrant Properties.</p></div>
         </div>
       </div>
     </footer>
