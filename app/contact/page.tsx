@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Contact Quadrant Properties" sub="Register interest in Emaar Hills, or message Quadrant directly." img="g-gateway" crumb="Contact" />
+      <PageHero title="Contact Quadrant Properties" sub="Register interest in Emaar Hills, or message Quadrant directly." img="p-mansion-terrace" crumb="Contact" />
 
       <section className="sec">
         <div className="wrap grid2">

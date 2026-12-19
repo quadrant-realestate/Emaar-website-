@@ -1,11 +1,11 @@
 import { C, Pic } from "./ui";
 
 const ITEMS: { img: string; alt: string; title: string; line: string; cite: number[] | null }[] = [
-  { img: "g-clubhouse", alt: "Sand-stone golf clubhouse with deep verandas and palms", title: "Championship golf", line: "Direct access promised by Emaar", cite: [1] },
-  { img: "a0", alt: "Landscaped park with walking paths", title: "Landscaped parks", line: "A network of green space", cite: [1] },
-  { img: "b1", alt: "Tree-lined retail promenade with cafés", title: "Premium retail", line: "Dubai Hills Mall is “just a stroll” away", cite: [1] },
-  { img: "b3", alt: "Resort-style pool and cabanas", title: "Wellness and leisure", line: "Bespoke amenities", cite: [1] },
-  { img: "b2", alt: "Courts and clubhouse among the villas", title: "Active living", line: "Courts, paths and clubs for every day", cite: null },
+  { img: "p-golf-fairway", alt: "Championship-style golf fairway with trees and bunkers", title: "Championship golf", line: "Direct access promised by Emaar", cite: [1] },
+  { img: "p-villa-garden", alt: "Landscaped garden with a lawn and stepping stones", title: "Landscaped parks", line: "A network of green space", cite: [1] },
+  { img: "p-mall-atrium", alt: "Luxury shopping gallery with a glass roof", title: "Premium retail", line: "Dubai Hills Mall is “just a stroll” away", cite: [1] },
+  { img: "p-spa-pool", alt: "Indoor spa pool with timber screens", title: "Wellness and leisure", line: "Bespoke amenities", cite: [1] },
+  { img: "p-pool-terrace", alt: "Villa pool terrace under a blue sky", title: "Active living", line: "Pools, paths and clubs for every day", cite: null },
 ];
 
 /**
@@ -33,7 +33,7 @@ export default function GalleryStage() {
         </div>
         <div className="gs-count" aria-hidden="true"><span className="gs-now">01</span> / {String(ITEMS.length).padStart(2, "0")}</div>
       </div>
-      <div className="wrap"><p className="note gs-note">Images are illustrative renderings, not final designs.</p></div>
+      <div className="wrap"><p className="note gs-note">Photographs show comparable Dubai communities and are for illustration only. They are not images of Emaar Hills.</p></div>
     </section>
   );
 }

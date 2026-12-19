@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Dubai mansion prices 2026" sub="Registered sales, not asking prices: Dubai Hills Estate, District One and MBR City." img="g-lake-villas" crumb="Dubai Mansion Market" />
+      <PageHero title="Dubai mansion prices 2026" sub="Registered sales, not asking prices: Dubai Hills Estate, District One and MBR City." img="p-skyline-burj" crumb="Dubai Mansion Market" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -19,6 +19,12 @@ export default function Page() {
           <p className="lead">Before Emaar prices Dubai Mansions, here is what Dubai’s large villas and mansions near Emaar Hills actually registered at in 2026, from Dubai Land Department transactions. <C n={[13]} /> Use it to judge the Emaar Hills launch price the day it is released.</p>
         </div>
       </section>
+
+      <Band kicker="The market" title="Mansions across Dubai" cols={3} shots={[
+        { name: "p-villa-lawn", alt: "Modern villa with a pool and lawn", cap: "Villa with pool and garden" },
+        { name: "p-villa-sunlit", alt: "Sunlit contemporary villa with a pool", cap: "Contemporary villa" },
+        { name: "p-skyline-roads", alt: "Dubai skyline and highways at night", cap: "Dubai at night" },
+      ]} />
 
       <section className="sec stone" style={{ paddingTop: 60 }}>
         <div className="wrap">

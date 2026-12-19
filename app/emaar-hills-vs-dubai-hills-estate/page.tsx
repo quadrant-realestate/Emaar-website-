@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills vs Dubai Hills Estate" sub="Next door, but not the same. How the new AED 100bn community compares with Dubai Hills Estate." img="g-avenue" crumb="Emaar Hills vs Dubai Hills Estate" />
+      <PageHero title="Emaar Hills vs Dubai Hills Estate" sub="Next door, but not the same. How the new AED 100bn community compares with Dubai Hills Estate." img="p-lagoon-homes" crumb="Emaar Hills vs Dubai Hills Estate" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -17,6 +17,11 @@ export default function Page() {
           <p className="lead">Emaar Hills is a new community next to Dubai Hills Estate, not part of it. The two are developed by different Emaar joint ventures. <C n={[4, 5]} /> And Emaar Hills is not Emirates Hills, the older villa community near the Emirates Golf Club.</p>
         </div>
       </section>
+
+      <Band kicker="The neighbourhood" title="What sits around both" cols={2} shots={[
+        { name: "p-golf-lake", alt: "Golf course with lake and bunkers", cap: "Golf course landscape" },
+        { name: "p-mall-curve", alt: "Curved mall atrium with shops", cap: "Retail and leisure" },
+      ]} />
 
       <section className="sec stone">
         <div className="wrap">

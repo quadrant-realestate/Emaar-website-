@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { C, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="About Emaar Hills and this guide" sub="What Emaar Hills is, what has been announced, and who is behind this guide." img="g-avenue" crumb="About" />
+      <PageHero title="About Emaar Hills and this guide" sub="What Emaar Hills is, what has been announced, and who is behind this guide." img="p-skyline-bridge" crumb="About" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -23,6 +23,11 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Band kicker="The setting" title="Luxury living in Dubai" cols={2} shots={[
+        { name: "p-mansion-lawn", alt: "Grand villa with a manicured lawn and a driveway", cap: "Ultra-luxury family homes on generous plots" },
+        { name: "p-villa-cube", alt: "Contemporary villa with a pool in warm light", cap: "Contemporary villa architecture" },
+      ]} />
 
       <section className="sec stone">
         <div className="wrap grid2">

@@ -443,6 +443,7 @@ form.sent .form-ok{display:block;animation:fadein .8s ease}
 
 /* ---------- Photo bands, wipe stage (every photo on the site is used once) ---------- */
 .band{display:grid;gap:clamp(12px,1.6vw,24px)}
+.band figure{margin:0}
 .band.c1{grid-template-columns:1fr}
 .band.c2{grid-template-columns:1fr 1fr}
 .band.c3{grid-template-columns:repeat(3,1fr)}

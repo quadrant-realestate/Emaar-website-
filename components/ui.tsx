@@ -19,6 +19,26 @@ export const Frame = ({ name, alt, ratio = "ratio-45", par = false, sizes, style
   </div>
 );
 
+export type Shot = { name: string; alt: string; cap: string; ratio?: string };
+
+/** Row of real photographs in the reveal frames, with captions. Photos show comparable Dubai communities, not Emaar Hills. */
+export const Band = ({ kicker, title, shots, cols = 2, tone }: { kicker?: string; title?: string; shots: Shot[]; cols?: 1 | 2 | 3; tone?: "stone" }) => (
+  <section className={`sec tight${tone ? ` ${tone}` : ""}`}>
+    <div className="wrap">
+      {title && <div className="head"><div className="kicker">{kicker}</div><h2>{title}</h2></div>}
+      <div className={`band c${cols}`}>
+        {shots.map((s) => (
+          <figure key={s.name}>
+            <Frame name={s.name} alt={s.alt} ratio={s.ratio ?? (cols === 1 ? "ratio-169" : "ratio-43")} par sizes={cols === 3 ? "(max-width:700px) 100vw, 33vw" : cols === 2 ? "(max-width:700px) 100vw, 50vw" : "100vw"} />
+            <figcaption className="cap">{s.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="note" style={{ marginTop: 20 }}>Photographs show comparable Dubai communities and are for illustration only. They are not images of Emaar Hills.</p>
+    </div>
+  </section>
+);
+
 export const Faq = ({ items }: { items: QA[] }) => (
   <div className="faq">
     {items.map(([q, a]) => (

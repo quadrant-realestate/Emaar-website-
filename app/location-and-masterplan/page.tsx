@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Frame, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills Location and Masterplan",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills location and masterplan" sub="Next to Dubai Hills Estate, on 33.4 million sq ft of land, with direct golf course access." img="g-gateway" crumb="Location and Masterplan" />
+      <PageHero title="Emaar Hills location and masterplan" sub="Next to Dubai Hills Estate, on 33.4 million sq ft of land, with direct golf course access." img="p-skyline-dawn" crumb="Location and Masterplan" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -26,6 +26,12 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Band kicker="Around the city" title="Dubai within reach" cols={3} shots={[
+        { name: "p-palm-aerial", alt: "Aerial view of Palm Jumeirah and the Dubai coastline", cap: "Dubai coast and the Palm" },
+        { name: "p-marina-aerial", alt: "Dubai Marina from above with yachts", cap: "Dubai Marina from above" },
+        { name: "p-marina-dusk", alt: "Dubai Marina towers at sunset", cap: "Dubai Marina at sunset" },
+      ]} />
 
       <section className="sec stone">
         <div className="wrap">

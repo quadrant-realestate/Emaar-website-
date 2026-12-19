@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="How to buy at Emaar Hills" sub="From registering interest to handover: the regulated off-plan path in Dubai." img="g-living" crumb="How to Buy" />
+      <PageHero title="How to buy at Emaar Hills" sub="From registering interest to handover: the regulated off-plan path in Dubai." img="p-living-1" crumb="How to Buy" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -17,6 +17,11 @@ export default function Page() {
           <p className="lead">Buying off-plan from Emaar in Dubai follows a regulated path: register interest, reserve at launch, sign the sales agreement, register with DLD (Oqood), pay instalments into the project escrow account, then handover.</p>
         </div>
       </section>
+
+      <Band kicker="After handover" title="Life once the keys are yours" cols={2} shots={[
+        { name: "p-infinity", alt: "Villa infinity pool over the sea", cap: "After handover: pools and terraces" },
+        { name: "p-golf-links", alt: "Golf links with bunkers under a soft sky", cap: "After handover: golf on the doorstep" },
+      ]} />
 
       <section className="sec stone" style={{ paddingTop: 60 }}>
         <div className="wrap">

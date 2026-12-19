@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills launch date and latest news" sub="From the AED 100bn unveiling to “Dubai Estate”: every development, dated and sourced." img="g-pavilion" crumb="Launch Date and News" />
+      <PageHero title="Emaar Hills launch date and latest news" sub="From the AED 100bn unveiling to “Dubai Estate”: every development, dated and sourced." img="p-skyline-museum" crumb="Launch Date and News" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -18,6 +18,11 @@ export default function Page() {
           <p className="lead">Emaar unveiled Emaar Hills, its AED 100bn launch, on 23 October 2025. <C n={[1]} /> In 2026 Emaar began referring to the land as Dubai Estate (formerly Emaar Estate) <C n={[6]} />, and the press links it to Emaar’s AED 200bn masterplan announced in June 2026. <C n={[8, 7]} /> No sales launch date has been announced as of {UPDATED}.</p>
         </div>
       </section>
+
+      <Band kicker="The promise" title="What Emaar says residents will get" cols={2} shots={[
+        { name: "p-mall-lights", alt: "Retail arcade with glass roof and lights", cap: "Premium retail near the new community" },
+        { name: "p-spa-sea", alt: "Swimmer in an infinity pool facing the sea", cap: "Wellness and leisure" },
+      ]} />
 
       <section className="sec stone">
         <div className="wrap grid2">

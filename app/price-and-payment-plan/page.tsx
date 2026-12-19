@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { Bars, C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { Bars, C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
 import { BENCH, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills price and payment plan" sub="No guesses. The official status of Emaar Hills pricing, and the registered prices of Emaar’s mansions next door." img="g-model-table" crumb="Price and Payment Plan" />
+      <PageHero title="Emaar Hills price and payment plan" sub="No guesses. The official status of Emaar Hills pricing, and the registered prices of Emaar’s mansions next door." img="p-villa-glass-dusk" crumb="Price and Payment Plan" />
 
       <section className="sec">
         <div className="wrap grid2">
@@ -23,6 +23,11 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Band kicker="For comparison" title="Where Dubai buyers spend today" cols={2} shots={[
+        { name: "p-marina-towers", alt: "Dubai Marina towers in golden light", cap: "Apartment towers in Dubai" },
+        { name: "p-townhouses-skyline", alt: "Dubai townhouses with the city skyline behind", cap: "Dubai townhouses beneath the skyline" },
+      ]} />
 
       <section className="sec stone">
         <div className="wrap">

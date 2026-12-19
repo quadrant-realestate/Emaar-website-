@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Tiers from "@/components/Tiers";
-import { C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { Band, C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Dubai Mansions at Emaar Hills: Sizes, Design and Status",
@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Dubai Mansions at Emaar Hills" sub="A limited collection of 10,000 sq ft+ mansions in Emaar’s AED 100bn community beside Dubai Hills Estate." img="g-mansion-facade" crumb="Dubai Mansions" />
+      <PageHero title="Dubai Mansions at Emaar Hills" sub="A limited collection of 10,000 sq ft+ mansions in Emaar’s AED 100bn community beside Dubai Hills Estate." img="p-mansion-night" crumb="Dubai Mansions" />
 
       <section className="sec">
         <div className="wrap grid2">
-          <Frame name="c2-tl" alt="Sunset over residential towers and a resort pool" par />
+          <Frame name="p-mansion-entrance" alt="Grand villa entrance with a reflecting water feature and landscaped lawn" par />
           <div className="prose">
             <div className="kicker">The first collection</div>
             <p className="lead">Dubai Mansions is the first collection Emaar unveiled inside Emaar Hills. It is a limited collection of ultra-luxury mansions in 10,000, 12,000 and 15,000+ sq ft tiers. <C n={[1, 3]} /></p>
@@ -26,11 +26,23 @@ export default function Page() {
         </div>
       </section>
 
+      <Band kicker="Inside" title="Interiors at this scale" cols={2} shots={[
+        { name: "p-mansion-hall", alt: "Double-height living hall with a fireplace and gallery", cap: "Double-height living halls" },
+        { name: "p-mansion-lounge", alt: "Mansion lounge with a chandelier and floor-to-ceiling glass", cap: "Lounges under floor-to-ceiling glass" },
+      ]} />
+
+      <Band kicker="Outside" title="Plots, pools and gardens" cols={3} tone="stone" shots={[
+        { name: "p-mansion-pool", alt: "Contemporary villa terrace with a pool", cap: "Terraces and pools" },
+        { name: "p-estate-aerial", alt: "Aerial view of a mansion estate with lawns and a drive", cap: "Expansive plots" },
+        { name: "p-spa-hammam", alt: "Private hammam with warm lighting", cap: "Private wellness spaces" },
+      ]} />
+
       <section className="sec green">
         <div className="wrap">
           <div className="plan">
             <Tiers
               sub={<>Developer sales page <C n={[3]} /></>}
+              photo={{ src: "p-villa-modern-pool", alt: "Contemporary villa with a pool, shown for scale of a large family home" }}
               after={<p className="note" style={{ marginTop: 22 }}>Emaar’s teaser (Sep 2025) mentioned 10,000, 15,000 or 20,000 sq ft, and the launch release (Oct 2025) said 10,000 to 20,000 sq ft. <C n={[2, 1]} /> The current sales page shows 10K/12K/15K+. Final sizes will be confirmed in Emaar’s floor plans.</p>}
             >
               <div className="kicker">Sizes</div>

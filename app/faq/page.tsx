@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills FAQ: 18 questions answered" sub="Everything buyers ask about Emaar’s AED 100bn launch, answered from the sources." img="g-garden" crumb="FAQ" />
+      <PageHero title="Emaar Hills FAQ: 18 questions answered" sub="Everything buyers ask about Emaar’s AED 100bn launch, answered from the sources." img="p-golf-aerial" crumb="FAQ" />
       <section className="sec">
         <div className="wrap grid2">
           <div>
