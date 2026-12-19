@@ -25,7 +25,7 @@ export default function Page() {
       </section>
 
       <Band kicker="For comparison" title="Where Dubai buyers spend today" cols={2} shots={[
-        { name: "p-marina-towers", alt: "Dubai Marina towers in golden light", cap: "Apartment towers in Dubai" },
+        { name: "p-mansion-garden", alt: "Contemporary luxury villa with glass walls lit at dusk behind landscaped grasses", cap: "Contemporary luxury villa at dusk" },
         { name: "p-townhouses-skyline", alt: "Dubai townhouses with the city skyline behind", cap: "Dubai townhouses beneath the skyline" },
       ]} />
 
