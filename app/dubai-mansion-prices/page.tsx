@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
+import { Band, C, Faq, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -46,6 +46,12 @@ export default function Page() {
         </div>
       </section>
 
+      <Full img="d-night-reflect" alt="Dubai towers reflected in the water at night" title="Dubai’s high-end market" line="Registered sales, not asking prices." />
+
+      <Split img="d-home-living" alt="Bright family living room with large windows" kicker="Registered sales, not asking prices" title="Where the numbers come from" flip>
+        <p className="lead" style={{ marginTop: 28 }}>The prices on this page come from registered sales in Dubai Hills Estate, District One and MBR City, not from listings.</p>
+      </Split>
+
       <section className="sec">
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
@@ -56,6 +62,8 @@ export default function Page() {
         </div>
       </section>
 
+      <Full img="d-villa-car" alt="Contemporary villa with a car at the entrance" title="Arriving home" line="Mansion living starts at the gate." />
+
       <section className="sec stone">
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Market FAQ</h2></div>
@@ -65,6 +73,12 @@ export default function Page() {
           ]} />
         </div>
       </section>
+
+      <Mosaic shots={[
+        { name: "d-superyacht", alt: "Superyacht at sea", cap: "Life on the water" },
+        { name: "d-yacht-harbour", alt: "Yachts moored in a harbour at golden hour", cap: "Marina berths" },
+        { name: "d-atlantis", alt: "Aerial view of a resort on the Palm", cap: "The Palm from above" },
+      ]} />
 
       <Keep keys={["price", "index", "vs"]} />
       <Register />

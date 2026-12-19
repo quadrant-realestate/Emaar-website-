@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
+import { Band, C, Faq, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -17,6 +17,12 @@ export default function Page() {
           <p className="lead">Emaar Hills is a new community next to Dubai Hills Estate, not part of it. The two are developed by different Emaar joint ventures. <C n={[4, 5]} /> And Emaar Hills is not Emirates Hills, the older villa community near the Emirates Golf Club.</p>
         </div>
       </section>
+
+      <Full img="d-fountain-wide" alt="Dubai fountain show with towers behind" title="Next door, but not the same" line="How the new community compares with Dubai Hills Estate." />
+
+      <Split img="d-tennis-clay" alt="Tennis player serving on a clay court" kicker="Active living" title="Courts, paths and clubs" flip>
+        <p className="lead" style={{ marginTop: 28 }}>Courts, paths and clubs are part of everyday life in large Dubai master communities.</p>
+      </Split>
 
       <Band kicker="The neighbourhood" title="What sits around both" cols={2} shots={[
         { name: "p-golf-lake", alt: "Golf course with lake and bunkers", cap: "Golf course landscape" },
@@ -40,6 +46,23 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Band kicker="Golf" title="Fairways and clubhouses" cols={2} shots={[
+        { name: "d-golfer", alt: "Golfer driving off the tee", cap: "A round before breakfast" },
+        { name: "d-clubhouse", alt: "Golf clubhouse beside a lake", cap: "Clubhouse and lake" },
+      ]} />
+
+      <Band kicker="Outdoors" title="Parks, paths and cycling" cols={3} tone="stone" shots={[
+        { name: "d-park-walk", alt: "Family walking along a tree-lined path", cap: "Family walks" },
+        { name: "d-cycle-park", alt: "Cyclist on a park path", cap: "Cycling paths" },
+        { name: "d-cycle-track", alt: "Red running track through greenery", cap: "Running tracks" },
+      ]} />
+
+      <Mosaic shots={[
+        { name: "d-metro-train", alt: "Dubai Metro train on elevated track", cap: "The Metro" },
+        { name: "d-metro-station", alt: "Bright Metro station concourse", cap: "Stations" },
+        { name: "d-road-night", alt: "City road lit at night", cap: "Roads after dark" },
+      ]} />
 
       <section className="sec">
         <div className="wrap grid2">

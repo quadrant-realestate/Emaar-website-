@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { Bars, C, Faq, Keep, Band, PageHero, Register, Sources } from "@/components/ui";
+import { Band, Bars, C, Faq, Full, Keep, Mosaic, PageHero, Register, Sources, Split } from "@/components/ui";
 import { BENCH, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -52,6 +52,10 @@ export default function Page() {
         </div>
       </section>
 
+      <Split img="d-keys-house" alt="Model house with a set of keys" kicker="What a payment plan sets out" title="Waiting for Emaar">
+        <p className="lead" style={{ marginTop: 28 }}>Emaar has not released a payment plan for Emaar Hills. When it does, it will appear here the day it is published.</p>
+      </Split>
+
       <section className="sec">
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
@@ -61,6 +65,8 @@ export default function Page() {
           <BudgetFinder />
         </div>
       </section>
+
+      <Full img="d-marina-day" alt="Dubai Marina towers in daylight" title="Compare with the market" line="Registered prices of comparable communities are shown on this page." />
 
       <section className="sec stone">
         <div className="wrap grid2">
@@ -72,6 +78,12 @@ export default function Page() {
           ]} />
         </div>
       </section>
+
+      <Mosaic shots={[
+        { name: "d-bed-3", alt: "Master suite with glass walls", cap: "Master suites" },
+        { name: "d-lobby-tall", alt: "Tall lobby with a sculptural ceiling", cap: "Entrance lobbies" },
+        { name: "d-pool-house", alt: "Pool beside a contemporary pool house", cap: "Pool houses" },
+      ]} />
 
       <Keep keys={["mansions", "buy", "index"]} />
       <Register />

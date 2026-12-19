@@ -39,6 +39,41 @@ export const Band = ({ kicker, title, shots, cols = 2, tone }: { kicker?: string
   </section>
 );
 
+/** Photo beside a short block of text. flip puts the photo on the left. */
+export const Split = ({ img, alt, kicker, title, children, flip, tone, ratio = "ratio-43" }: { img: string; alt: string; kicker: string; title: string; children: React.ReactNode; flip?: boolean; tone?: "stone"; ratio?: string }) => (
+  <section className={`sec tight${tone ? ` ${tone}` : ""}`}>
+    <div className={`wrap grid2${flip ? " rev" : ""}`}>
+      {flip && <Frame name={img} alt={alt} ratio={ratio} par />}
+      <div className="prose"><div className="kicker">{kicker}</div><h2>{title}</h2>{children}</div>
+      {!flip && <Frame name={img} alt={alt} ratio={ratio} par />}
+    </div>
+  </section>
+);
+
+/** Full-width photograph with a caption laid over the bottom edge. */
+export const Full = ({ img, alt, title, line }: { img: string; alt: string; title: string; line: string }) => (
+  <section className="full">
+    <Frame name={img} alt={alt} ratio="" par sizes="100vw" />
+    <div className="wrap full-cap"><b>{title}</b><span>{line}</span></div>
+  </section>
+);
+
+/** One tall photo with two stacked beside it. */
+export const Mosaic = ({ shots }: { shots: [Shot, Shot, Shot] }) => (
+  <section className="sec tight">
+    <div className="wrap">
+      <div className="mosaic">
+        {shots.map((s) => (
+          <figure key={s.name}>
+            <Frame name={s.name} alt={s.alt} ratio="" par sizes="(max-width:700px) 100vw, 60vw" />
+            <figcaption>{s.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 export const Faq = ({ items }: { items: QA[] }) => (
   <div className="faq">
     {items.map(([q, a]) => (

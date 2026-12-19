@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Keep, PageHero, Register } from "@/components/ui";
+import { Full, Keep, Mosaic, PageHero, Register, Split } from "@/components/ui";
 import { WA } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -23,6 +23,18 @@ export default function Page() {
           </dl>
         </div>
       </section>
+
+      <Mosaic shots={[
+        { name: "d-consult", alt: "Adviser reviewing a document with a client", cap: "Straight answers from an adviser" },
+        { name: "d-keys-hand", alt: "Hand holding house keys", cap: "From enquiry to keys" },
+        { name: "d-viewing", alt: "Two people walking through a bright new home", cap: "Viewings and walk-throughs" },
+      ]} />
+
+      <Full img="d-sunset-1" alt="Dubai skyline at sunset above the highways" title="Message Quadrant" line="Register interest or write on WhatsApp." />
+
+      <Split img="d-team-2" alt="Team meeting with laptops around a table" kicker="Talk to a person" title="Straight answers" flip>
+        <p className="lead" style={{ marginTop: 28 }}>Message Quadrant on WhatsApp, or register your interest. The team will send the price list, floor plans and payment plan the day Emaar releases them.</p>
+      </Split>
 
       <Keep keys={["index", "price", "faq"]} />
       <Register />

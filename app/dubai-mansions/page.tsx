@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Tiers from "@/components/Tiers";
-import { Band, C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { Band, C, Faq, Frame, Full, Keep, Mosaic, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Dubai Mansions at Emaar Hills: Sizes, Design and Status",
@@ -64,6 +64,19 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Full img="d-pool-gazebo" alt="Large pool with a white gazebo and gardens" title="Resort-style pools" line="Water, shade and space for the whole family." />
+
+      <Mosaic shots={[
+        { name: "d-bed-1", alt: "Master bedroom with a plush headboard", cap: "Master bedrooms" },
+        { name: "d-bath-2", alt: "Bathroom with a freestanding bath and plants", cap: "Bathrooms" },
+        { name: "d-lobby-calm", alt: "Calm reception hall with a round chandelier", cap: "Reception halls" },
+      ]} />
+
+      <Band kicker="Golf" title="Fairways and carts" cols={2} tone="stone" shots={[
+        { name: "d-golfer-2", alt: "Golfer taking a shot on a green fairway", cap: "Championship golf" },
+        { name: "d-golf-carts", alt: "Golf carts lined up beside trees", cap: "Golf carts at the clubhouse" },
+      ]} />
 
       <section className="sec">
         <div className="wrap grid2">
