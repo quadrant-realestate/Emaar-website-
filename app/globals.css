@@ -724,3 +724,15 @@ a,button,summary,select,label{touch-action:manipulation}
 .srcs{max-width:96ch}
 a.src{color:var(--muted)}
 a.src:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- Home: photo tiles to the key pages ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+.tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--ink);color:#fff;text-decoration:none}
+.tile img{object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,13,0) 45%,rgba(13,14,13,.78));pointer-events:none}
+.tile-cap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:block}
+.tile-cap b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1}
+.tile-cap i{display:block;font-style:normal;font-size:14.5px;margin-top:6px;opacity:.9}
+@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:16/11}}

@@ -152,7 +152,7 @@ export default function Animations() {
       }
 
       /* 5. Section transitions: content eases in, in small staggered batches */
-      const targets = $(".kicker, .sec h2, .reg h2, .lead, .fact, .card, .pillar, .tl li, .steps li, .ck li, .pair > div, .tbl-w, .stat, .finder, .plan, .faq details, .bar")
+      const targets = $(".kicker, .sec h2, .reg h2, .lead, .fact, .card, .tile, .pillar, .tl li, .steps li, .ck li, .pair > div, .tbl-w, .stat, .finder, .plan, .faq details, .bar")
         .filter((el) => !inHeroOrMenu(el));
       // opacity (not autoAlpha): visibility:hidden would make keyboard Tab skip not-yet-revealed content
       gsap.set(targets, { opacity: 0, y: 34 });

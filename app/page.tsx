@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import GalleryStage from "@/components/GalleryStage";
-import { C, Frame } from "@/components/ui";
+import { C, Frame, Pic } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 const FACTS: [string, React.ReactNode][] = [
@@ -16,6 +16,13 @@ const FACTS: [string, React.ReactNode][] = [
   ["Payment plan", <span className="tag">Not released by Emaar</span>],
   ["Handover date", <span className="tag">Not released by Emaar</span>],
   ["DLD registration", <>No Emaar Hills or Dubai Mansions project or sale in DLD open data to 16 Dec 2026 <C n={[13]} /></>],
+];
+
+const TILES = [
+  { href: "/dubai-mansions", img: "p-mansion-night", title: "Dubai Mansions", line: "The first release, from 10,000 sq ft" },
+  { href: "/location-and-masterplan", img: "p-skyline-dawn", title: "Location", line: "Beside Dubai Hills Estate" },
+  { href: "/price-and-payment-plan", img: "p-villa-glass-dusk", title: "Price and plan", line: "What has and has not been released" },
+  { href: "/how-to-buy", img: "p-living-1", title: "How to buy", line: "The off-plan path, step by step" },
 ];
 
 export default function Home() {
@@ -49,6 +56,20 @@ export default function Home() {
           <dl className="facts" style={{ margin: 0 }}>
             {FACTS.map(([t, d]) => <div className="fact" key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
           </dl>
+        </div>
+      </section>
+
+      <section className="sec tight">
+        <div className="wrap">
+          <div className="head"><div className="kicker">Explore</div><h2>Start with what matters</h2></div>
+          <div className="tiles">
+            {TILES.map((t) => (
+              <Link className="tile" href={t.href} key={t.href}>
+                <Pic name={t.img} alt="" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 25vw" />
+                <span className="tile-cap"><b>{t.title}</b><i>{t.line}</i></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
