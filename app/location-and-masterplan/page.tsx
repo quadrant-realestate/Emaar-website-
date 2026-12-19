@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Frame, Keep, PageHero, Pic, Register, Sources } from "@/components/ui";
+import { C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills Location and Masterplan",
@@ -24,13 +24,6 @@ export default function Page() {
             </dl>
             <p className="note" style={{ marginTop: 20 }}>Quadrant does not publish drive times until they are measured from the site. Developer wording such as “walking distance” is shown as Emaar’s description.</p>
           </div>
-        </div>
-      </section>
-
-      <section style={{ padding: 0 }} data-wipe>
-        <div className="wipe-stage">
-          <Pic name="g-fairways" alt="Aerial view of golf fairways at sunrise with soft mist" sizes="100vw" />
-          <div className="frame r wipe-top"><Pic name="a2" alt="Golf course with the Dubai skyline in the distance" sizes="100vw" /></div>
         </div>
       </section>
 
@@ -68,18 +61,10 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="sec green">
-        <div className="wrap grid2">
-          <div><div className="kicker">Why it matters</div><h2>The location</h2></div>
-          <p className="lead">Dubai Hills Estate is one of Emaar’s most established communities, and its mansions are among the highest-value homes registered in Dubai in 2026. <C n={[13]} /> Emaar Hills extends that address with a new, larger masterplan.</p>
-        </div>
-      </section>
-
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Location FAQ</h2></div>
           <Faq items={[
-            ["Where is Emaar Hills located?", "Emaar Hills is adjacent to Dubai Hills Estate, close to Dubai Hills Mall, according to Emaar. Emaar has not yet published a masterplan map with exact boundaries."],
             ["How big is Emaar Hills?", "Emaar’s Q1 2026 investor presentation gives a gross land area of 33.4 million sq ft for Dubai Estate (formerly Emaar Estate), the land behind Emaar Hills."],
             ["Does Emaar Hills have a golf course?", "Emaar says residents will have direct access to a championship golf course. It has not said whether this is the existing Dubai Hills golf course or a new one."],
             ["Will the Dubai Metro reach Emaar Hills?", "The Dubai Metro Gold Line, approved in April 2026 and due to open in September 2032, will serve areas including MBR City and Al Barsha South. No station has been confirmed for Emaar Hills."],

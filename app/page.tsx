@@ -2,8 +2,8 @@ import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Tiers from "@/components/Tiers";
 import GalleryStage from "@/components/GalleryStage";
-import { Bars, C, Register, Sources } from "@/components/ui";
-import { BENCH, UPDATED } from "@/lib/content";
+import { C, Register, Sources } from "@/components/ui";
+import { UPDATED } from "@/lib/content";
 
 const FACTS: [string, React.ReactNode][] = [
   ["Developer", <>Emaar, through Emaar Hills L.L.C <C n={[4]} /></>],
@@ -34,15 +34,6 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-meta"><span>EMAAR HILLS</span><i /><span>DUBAI</span></div>
-      </section>
-
-      <section className="stats">
-        <div className="wrap">
-          <div className="stat"><b>AED 100bn</b><span>Total value announced by Emaar, Oct 2025</span></div>
-          <div className="stat"><b>40,000</b><span>Ultra-luxury homes planned</span></div>
-          <div className="stat"><b>33.4M sq ft</b><span>Gross land area (Emaar, Q1 2026)</span></div>
-          <div className="stat"><b>10K–15K+</b><span>Dubai Mansions size tiers, in sq ft</span></div>
-        </div>
       </section>
 
       <section className="sec">
@@ -80,18 +71,6 @@ export default function Home() {
       </section>
 
       <GalleryStage />
-
-      <section className="sec">
-        <div className="wrap">
-          <div className="head grid2" style={{ marginBottom: 56 }}>
-            <div><div className="kicker">Benchmark</div><h2>What nearby mansions sell for</h2></div>
-            <p className="lead">Until Emaar prices Dubai Mansions, the best benchmark is what Emaar’s own mansions next door register at with the Dubai Land Department. These are registered sales in 2026, not asking prices.</p>
-          </div>
-          <Bars rows={BENCH} />
-          <p className="note" style={{ marginTop: 22 }}>Source: Dubai Land Department open data, sales registered 1 Jan to 16 Dec 2026, retrieved 17 Dec 2026 <C n={[13]} />. Small samples; villa sizes differ. These are not prices for Dubai Mansions.</p>
-          <Link className="link" style={{ marginTop: 24 }} href="/dubai-mansion-prices">See the full mansion market, 2026</Link>
-        </div>
-      </section>
 
       <Register />
       <Sources ids={[1, 3, 4, 5, 6, 9, 11, 13]} />

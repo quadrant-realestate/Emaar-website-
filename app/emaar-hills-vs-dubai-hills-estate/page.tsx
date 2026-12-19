@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -33,29 +33,6 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap grid2">
-          <Frame name="g-lagoon" alt="Turquoise lagoon beach club beside villas" ratio="ratio-43" par />
-          <div className="prose">
-            <div className="kicker">Not Emirates Hills</div>
-            <h3 style={{ marginBottom: 20 }}>A name that gets mixed up</h3>
-            <p>Search results often mix these up. Emirates Hills is Emaar’s older villa enclave near the Emirates Golf Club. Emaar Hills is the new AED 100bn community beside Dubai Hills Estate. <C n={[1]} /></p>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec green">
-        <div className="wrap">
-          <div className="head"><div className="kicker">Which suits you?</div><h2>Move in now, or buy at launch</h2></div>
-          <div className="pair">
-            <div style={{ borderColor: "var(--line-lt)" }}><h3>Move in now</h3><p style={{ color: "var(--muted)" }}>A ready Dubai Hills Estate villa or mansion, priced off registered sales.</p></div>
-            <div style={{ borderColor: "var(--line-lt)" }}><h3>Buy at launch</h3><p style={{ color: "var(--muted)" }}>Emaar Hills, once Emaar releases prices and a payment plan; off-plan typically spreads payments over construction.</p></div>
-          </div>
-          <p className="lead" style={{ marginTop: 46 }}>Quadrant can compare both for your budget.</p>
-          <a className="btn" href="#register">Ask for a comparison</a>
         </div>
       </section>
 

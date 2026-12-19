@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { C, Faq, Frame, Keep, PageHero, Register, Sources } from "@/components/ui";
+import { C, Faq, Keep, PageHero, Register, Sources } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -31,16 +31,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="sec tight">
-        <div className="wrap">
-          <div className="band c3">
-            <Frame name="c1-tr" alt="Modern villa on a tree-lined street" ratio="ratio-45" par />
-            <Frame name="c2-tr" alt="Turquoise lagoon beside contemporary villas" ratio="ratio-45" par />
-            <Frame name="c2-br" alt="Sunset over waterside villas" ratio="ratio-45" par />
-          </div>
-        </div>
-      </section>
-
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2></div>
@@ -52,20 +42,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="sec green">
-        <div className="wrap grid2">
-          <div><div className="kicker">Residency</div><h2>Golden Visa</h2></div>
-          <p className="lead">The UAE offers a 10-year Golden Visa to property investors who own property worth at least AED 2 million, subject to ICP conditions. <C n={[18]} /> Eligibility for off-plan property depends on ICP rules at the time of purchase, so check before you commit.</p>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap grid2">
-          <div><div className="kicker">Why Quadrant</div><h2>Real numbers, with sources</h2></div>
-          <p className="lead">Quadrant is a RERA-licensed brokerage whose brand is real numbers: every figure we give you is registered or published, with the source. We will tell you how the launch price compares with what Emaar’s mansions next door actually register at.</p>
-        </div>
-      </section>
-
       <section className="sec stone">
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2></div>
@@ -73,7 +49,6 @@ export default function Page() {
             ["Can foreigners buy at Emaar Hills?", "Emaar markets Emaar Hills to global investors. Freehold eligibility depends on the plot’s designation, which Emaar and the Dubai Land Department confirm at registration."],
             ["What is the DLD fee on an off-plan purchase in Dubai?", "The Dubai Land Department charges a registration fee of 4% of the property value on purchases, payable when the sale is registered (Oqood for off-plan)."],
             ["Does an Emaar Hills mansion qualify for a Golden Visa?", "Under UAE rules, property owners with property worth at least AED 2 million can apply for a 10-year Golden Visa, subject to ICP conditions. Rules for off-plan property should be checked with ICP at the time of purchase."],
-            ["How do I register interest in Emaar Hills?", "Fill in the form on this page. Quadrant will contact you with the official price list, floor plans and payment plan as soon as Emaar releases them."],
           ]} />
         </div>
       </section>
