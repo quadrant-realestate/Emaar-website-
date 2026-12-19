@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroSlides images={["p-mansion-dusk", "p-villas-aerial", "p-golf-bunker"]} />
+        <HeroSlides images={["b0", "g-aerial-community", "g-boulevard-sunrise"]} />
         <div className="wrap hero-in">
           <div className="crumbs">DUBAI · EMAAR · NEW LAUNCH</div>
           <h1><span className="mask"><span>Emaar</span></span><span className="mask"><span>Hills</span></span></h1>
@@ -54,7 +54,7 @@ export default function Home() {
           <div className="plan">
             <Tiers
               sub="Approx. built-up area"
-              photo={{ src: "p-villa-modern-pool", alt: "Contemporary villa with a pool, shown for scale of a large family home" }}
+              photo={{ src: "a1", alt: "Dubai Mansions: modern villa with a pool at golden hour" }}
               after={
                 <>
                   <p className="note" style={{ marginTop: 22 }}>Squares show relative built-up area, not plots. Tiers from the developer sales page <C n={[3]} />; final sizes will be confirmed in Emaar’s floor plans.</p>
