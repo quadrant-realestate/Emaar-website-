@@ -48,7 +48,7 @@ export async function POST(req: Request) {
   let delivered = false;
   try { delivered = !!(await mailLead(lead)); } catch (e) {
     console.error("[lead] SMTP send failed", e);
-    return NextResponse.json({ error: "Could not send your enquiry. Please try again or use WhatsApp." }, { status: 502 });
+    return NextResponse.json({ error: "Could not send your enquiry. Please try again." }, { status: 502 });
   }
   const hook = process.env.LEAD_WEBHOOK_URL;
   if (hook) {

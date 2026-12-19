@@ -46,7 +46,7 @@ export default function Header() {
       <header className={`hdr${solid ? " solid" : ""}${hide ? " hide" : ""}`}>
         <div className="wrap">
           <Link className="brand" href="/" aria-label="Emaar Hills guide, home">
-            <b>EMAAR HILLS</b><i>BY QUADRANT PROPERTIES</i>
+            <b>EMAAR HILLS</b>
           </Link>
           <nav className="top-nav" aria-label="Primary">
             {PAGES.filter((p) => TOP.includes(p.key)).map((p) => (
@@ -71,7 +71,6 @@ export default function Header() {
             </Link>
           ))}
         </div>
-        <div className="menu-foot">Quadrant Properties · RERA-licensed broker · Dubai</div>
       </nav>
     </>
   );

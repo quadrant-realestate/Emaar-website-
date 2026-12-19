@@ -26,7 +26,7 @@ export default function Page() {
       <section className="sec stone" style={{ paddingTop: 60 }}>
         <div className="wrap">
           <ol className="steps">
-            <li><div><h3>Register interest (now)</h3><p>Join the list with a licensed broker so you receive the price list, floor plans and payment plan on release.</p></div></li>
+            <li><div><h3>Register interest (now)</h3><p>Join the list so you receive the price list, floor plans and payment plan on release.</p></div></li>
             <li><div><h3>Expression of interest / reservation (at launch)</h3><p>For high-demand Emaar launches, buyers typically pay a refundable or adjustable booking amount to secure a unit selection slot. The amount for Emaar Hills has not been announced.</p></div></li>
             <li><div><h3>Sales and purchase agreement</h3><p>Signed with Emaar, setting out the price, payment plan and expected completion date.</p></div></li>
             <li><div><h3>DLD registration (Oqood)</h3><p>Off-plan sales are registered with the Dubai Land Department; the registration fee is 4% of the price. <C n={[16]} /></p></div></li>

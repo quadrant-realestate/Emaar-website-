@@ -74,7 +74,6 @@ export function buildLeadEmail(lead: Record<string, string>) {
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${CARD};border:1px solid ${STONE}">
       <tr><td style="background:${INK};padding:26px 32px">
         <div style="font-family:${SERIF};font-size:24px;letter-spacing:6px;color:#ffffff">EMAAR HILLS</div>
-        <div style="font-family:${SANS};font-size:10px;letter-spacing:3px;color:#cbbf9f;margin-top:6px">BY QUADRANT PROPERTIES</div>
       </td></tr>
       <tr><td style="padding:34px 32px 8px">
         <div style="font-family:${SANS};font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:${BRASS}">${esc(title)}</div>
@@ -84,8 +83,8 @@ export function buildLeadEmail(lead: Record<string, string>) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${STONE}">${rows}</table>
       </td></tr>
       <tr><td style="padding:26px 32px 8px">${actions}</td></tr>
-      ${isNews ? "" : `<tr><td style="padding:6px 32px 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${MUTED}">The visitor ticked the box agreeing to be contacted about Emaar Hills by phone, WhatsApp or email.</td></tr>`}
-      <tr><td style="padding:28px 32px 30px;font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED}">Sent from the Emaar Hills website. Quadrant Properties is an independent broker and is not affiliated with Emaar.</td></tr>
+      ${isNews ? "" : `<tr><td style="padding:6px 32px 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${MUTED}">The visitor ticked the box agreeing to be contacted about Emaar Hills by phone or email.</td></tr>`}
+      <tr><td style="padding:28px 32px 30px;font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED}">Sent from the Emaar Hills website enquiry form.</td></tr>
     </table>
   </td></tr>
 </table>

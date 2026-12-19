@@ -22,7 +22,7 @@ export default function Page() {
               <div className="fact"><dt>Nearest mall</dt><dd>Dubai Hills Mall, which Emaar describes as “just a stroll” away <C n={[1]} /></dd></div>
               <div className="fact"><dt>Area</dt><dd>Press reports place the land directly behind Dubai Hills Estate, towards Global Village <C n={[8]} /></dd></div>
             </dl>
-            <p className="note" style={{ marginTop: 20 }}>Quadrant does not publish drive times until they are measured from the site. Developer wording such as “walking distance” is shown as Emaar’s description.</p>
+            <p className="note" style={{ marginTop: 20 }}>Drive times are not published until they are measured from the site. Developer wording such as “walking distance” is shown as Emaar’s description.</p>
           </div>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function Page() {
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
             <div><div className="kicker">On the map</div><h2>Where the site sits</h2></div>
-            <p className="lead">Two indicative maps prepared by the Quadrant team. They show the approximate site area, between Dubai Hills Estate and Global Village.</p>
+            <p className="lead">Two indicative maps. They show the approximate site area, between Dubai Hills Estate and Global Village.</p>
           </div>
           <div className="grid2 eq" style={{ alignItems: "end" }}>
             <figure className="mapfig">

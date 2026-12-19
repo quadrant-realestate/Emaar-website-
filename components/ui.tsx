@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarRow, PAGE, PageKey, QA, SOURCES, UPDATED, WA } from "@/lib/content";
+import { BarRow, PAGE, PageKey, QA, SOURCES, UPDATED } from "@/lib/content";
 import RegisterForm from "./RegisterForm";
 
 /** Source citation markers, e.g. [1][3] */
@@ -124,7 +124,7 @@ export const Sources = ({ ids }: { ids: number[] }) => (
       <div className="srcs">
         <h4>SOURCES</h4>
         <ol>{ids.map((i) => <li key={i}><b>[{i}]</b> {SOURCES[i]}</li>)}</ol>
-        <p style={{ marginTop: 16 }}>Figures checked on {UPDATED}. Quadrant updates this guide when Emaar or the Dubai Land Department publishes new information.</p>
+        <p style={{ marginTop: 16 }}>Figures checked on {UPDATED}. This guide is updated when Emaar or the Dubai Land Department publishes new information.</p>
       </div>
     </div>
   </section>
@@ -136,8 +136,7 @@ export const Register = () => (
       <div>
         <div className="kicker">Early access</div>
         <h2>Get the price list first</h2>
-        <p className="lead">Emaar has not released prices or a payment plan. Register now and Quadrant will send you the price list, floor plans and payment plan the day Emaar releases them.</p>
-        <p className="small">Prefer WhatsApp? <a href={WA}>Message Quadrant</a>. Quadrant is an independent RERA-licensed broker, not Emaar.</p>
+        <p className="lead">Emaar has not released prices or a payment plan. Register now and you will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
       </div>
       <div><RegisterForm /></div>
     </div>
@@ -151,7 +150,7 @@ export const PageHero = ({ title, sub, img, crumb }: { title: string; sub: strin
       <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>{crumb}</div>
       <h1><span className="mask"><span>{title}</span></span></h1>
       <p className="sub">{sub}</p>
-      <p className="note" style={{ color: "rgba(247,248,244,.7)", margin: 0 }}>Last updated {UPDATED} · Researched by Quadrant Properties from Emaar filings and Dubai Land Department data</p>
+      <p className="note" style={{ color: "rgba(247,248,244,.7)", margin: 0 }}>Last updated {UPDATED} · Researched from Emaar filings and Dubai Land Department data</p>
     </div>
   </section>
 );

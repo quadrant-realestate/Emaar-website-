@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WA } from "@/lib/content";
 import Image from "next/image";
 
 export const metadata: Metadata = {
@@ -16,10 +15,9 @@ export default function Page() {
       <div className="wrap hero-in">
         <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>Thank you</div>
         <h1><span className="mask"><span>Thank you</span></span></h1>
-        <p className="sub">You are on the list. Quadrant will send the price list, floor plans and payment plan the day Emaar releases them.</p>
+        <p className="sub">You are on the list. You will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
         <div className="acts">
-          <a className="btn solid" href={WA} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-          <Link className="btn" href="/dubai-mansions">Explore Dubai Mansions</Link>
+          <Link className="btn solid" href="/dubai-mansions">Explore Dubai Mansions</Link>
         </div>
       </div>
     </section>

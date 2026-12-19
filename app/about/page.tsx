@@ -4,7 +4,7 @@ import { Band, C, Mosaic, PageHero, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About Emaar Hills and Quadrant Properties",
+  title: "About Emaar Hills",
   description: "What Emaar Hills is, what has been announced, and who is behind this guide.",
 };
 
@@ -31,10 +31,10 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">The guide</div><h2>Who we are</h2></div>
+          <div><div className="kicker">The guide</div><h2>About this guide</h2></div>
           <div className="prose">
-            <p className="lead">Quadrant Properties is an independent, RERA-licensed real estate broker in Dubai. We are not Emaar and we do not speak for Emaar.</p>
-            <p>This guide only publishes figures that are released by Emaar or registered with the Dubai Land Department, and every figure shows its source. Where Emaar has not released something, we say so rather than guess.</p>
+            <p className="lead">This is an independent guide to Emaar Hills. It is not Emaar and it does not speak for Emaar.</p>
+            <p>This guide only publishes figures that are released by Emaar or registered with the Dubai Land Department, and every figure shows its source. Where Emaar has not released something, the guide says so rather than guess.</p>
             <ul className="ck">
               <li>No invented prices or payment plans.</li>
               <li>Sources and dates on every page.</li>

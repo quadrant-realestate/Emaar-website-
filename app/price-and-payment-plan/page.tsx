@@ -67,7 +67,7 @@ export default function Page() {
           <div><div className="kicker">Questions</div><h2>Price FAQ</h2></div>
           <Faq items={[
             ["What is the Emaar Hills price?", "Emaar has not released prices for Emaar Hills or Dubai Mansions as of 17 December 2026. Any price quoted before Emaar’s official release is an estimate."],
-            ["What is the Emaar Hills payment plan?", "Not released. Emaar publishes the payment plan with the official sales launch; Quadrant will post it here and send it to registered buyers."],
+            ["What is the Emaar Hills payment plan?", "Not released. Emaar publishes the payment plan with the official sales launch; it will be posted here and sent to registered buyers."],
             ["What is the price per sq ft at Emaar Hills?", "Not released. For context, Emaar’s Lavita mansions at The Oasis average AED 2,948 per sq ft by Emaar’s own project figures (Q1 2026)."],
           ]} />
         </div>

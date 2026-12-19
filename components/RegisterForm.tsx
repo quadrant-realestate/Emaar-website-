@@ -28,14 +28,14 @@ export default function RegisterForm() {
     return (
       <div className="form-ok" style={{ display: "block" }} role="status">
         <h3>Thank you. You are on the list.</h3>
-        <p>Quadrant will send the price list, floor plans and payment plan the day Emaar releases them.</p>
+        <p>You will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
       </div>
     );
   return (
     <form onSubmit={onSubmit} aria-label="Register interest in Emaar Hills">
       <div className="row2">
         <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>Full name</label></div>
-        <div className="fld"><input id={id + "p"} name="phone" type="tel" placeholder=" " required autoComplete="tel" /><label htmlFor={id + "p"}>Phone / WhatsApp</label></div>
+        <div className="fld"><input id={id + "p"} name="phone" type="tel" placeholder=" " required autoComplete="tel" /><label htmlFor={id + "p"}>Phone</label></div>
       </div>
       <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>Email</label></div>
       <div className="row2">
@@ -43,9 +43,9 @@ export default function RegisterForm() {
         <div className="fld"><select id={id + "b"} name="budget"><option>Prefer not to say</option><option>Under AED 30M</option><option>AED 30M to 45M</option><option>AED 45M to 60M</option><option>Above AED 60M</option></select><label htmlFor={id + "b"}>Budget (AED)</label></div>
       </div>
       <div className="fld"><select id={id + "u"} name="purpose"><option>Live in</option><option>Invest</option></select><label htmlFor={id + "u"}>Buying to</label></div>
-      <label className="chk"><input type="checkbox" name="consent" required /><span>I agree to be contacted by Quadrant Properties about Emaar Hills by phone, WhatsApp or email.</span></label>
+      <label className="chk"><input type="checkbox" name="consent" required /><span>I agree to be contacted about Emaar Hills by phone or email.</span></label>
       <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Register my interest"}</button>
-      {state === "error" && <p role="alert" style={{ marginTop: 16, color: "#9b2c2c" }}>We could not send your details. Check your connection and try again, or message Quadrant on WhatsApp.</p>}
+      {state === "error" && <p role="alert" style={{ marginTop: 16, color: "#9b2c2c" }}>We could not send your details. Check your connection and try again.</p>}
     </form>
   );
 }
