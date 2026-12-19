@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Tiers from "@/components/Tiers";
 import GalleryStage from "@/components/GalleryStage";
-import { C, Frame, Sources } from "@/components/ui";
+import { C, Frame } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 const FACTS: [string, React.ReactNode][] = [
@@ -76,7 +76,6 @@ export default function Home() {
 
       <GalleryStage />
 
-      <Sources ids={[1, 3, 4, 5, 6, 9, 11, 13]} />
     </>
   );
 }

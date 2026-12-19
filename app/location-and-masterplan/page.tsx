@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Frame, Full, PageHero, Sources } from "@/components/ui";
+import { Band, C, Faq, Frame, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills Location and Masterplan",
@@ -80,7 +80,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Sources ids={[1, 6, 7, 8, 12, 13]} />
     </>
   );
 }

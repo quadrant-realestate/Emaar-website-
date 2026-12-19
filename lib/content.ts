@@ -1,7 +1,7 @@
 export const UPDATED = "17 December 2026";
 // Placeholder number from the brief: replace before launch.
 
-export type PageKey = "index" | "about" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq" | "contact";
+export type PageKey = "index" | "about" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq" | "contact" | "sources";
 
 export const PAGES: { key: PageKey; name: string; short: string; href: string; desc: string }[] = [
   { key: "index", short: "Home", name: "Home", href: "/", desc: "The AED 100bn community: Dubai Mansions, the joint venture and what is next." },
@@ -15,6 +15,7 @@ export const PAGES: { key: PageKey; name: string; short: string; href: string; d
   { key: "buy", short: "How to Buy", name: "How to Buy", href: "/how-to-buy", desc: "EOI, escrow, Oqood, DLD fee and Golden Visa." },
   { key: "faq", short: "FAQ", name: "FAQ", href: "/faq", desc: "18 questions answered with sources." },
   { key: "contact", short: "Contact", name: "Contact", href: "/contact", desc: "Register your interest in Emaar Hills." },
+  { key: "sources", short: "Sources", name: "Sources", href: "/sources", desc: "Every figure on this site and where it comes from." },
 ];
 export const PAGE = Object.fromEntries(PAGES.map((p) => [p.key, p])) as Record<PageKey, (typeof PAGES)[number]>;
 

@@ -717,3 +717,10 @@ a,button,summary,select,label{touch-action:manipulation}
   .gs-media{height:calc((100vw - 2 * var(--gutter)) * 1.05 + 118px)}
   .gs-img{aspect-ratio:1/1.05}
 }
+
+/* ---------- Sources page ---------- */
+.srcs li[id]{scroll-margin-top:120px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.6}
+.srcs li[id]:target{background:rgba(138,122,95,.14)}
+.srcs{max-width:96ch}
+a.src{color:var(--muted)}
+a.src:hover{color:var(--ink);text-decoration:underline}

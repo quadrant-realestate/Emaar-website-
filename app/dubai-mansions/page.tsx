@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Tiers from "@/components/Tiers";
-import { Band, C, Faq, Frame, Full, PageHero, Sources } from "@/components/ui";
+import { Band, C, Faq, Frame, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Dubai Mansions at Emaar Hills: Sizes, Design and Status",
@@ -77,7 +77,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Sources ids={[1, 2, 3, 6, 8, 13]} />
     </>
   );
 }

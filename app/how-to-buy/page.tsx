@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Mosaic, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -64,7 +64,6 @@ export default function Page() {
         { name: "d-office-2", alt: "Modern office meeting space", cap: "Meeting the adviser" },
       ]} />
 
-      <Sources ids={[14, 15, 16, 17, 18]} />
     </>
   );
 }

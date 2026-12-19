@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Frame, Band, C, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Mosaic, PageHero } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -50,7 +50,6 @@ export default function Page() {
         { name: "d-cafe-1", alt: "Shaded cafe terrace in a landscaped plaza", cap: "Cafe terraces and plazas" },
       ]} />
 
-      <Sources ids={[1, 3]} />
     </>
   );
 }

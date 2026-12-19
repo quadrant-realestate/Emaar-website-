@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarRow, PAGE, PageKey, QA, SOURCES, UPDATED } from "@/lib/content";
+import { BarRow, PAGE, PageKey, QA, UPDATED } from "@/lib/content";
 import RegisterForm from "./RegisterForm";
 
 /** Source citation markers, e.g. [1][3] */
 export const C = ({ n }: { n: number[] }) => (
-  <>{n.map((i) => <span className="src" key={i}>[{i}]</span>)}</>
+  <>{n.map((i) => <Link className="src" key={i} href={`/sources#src-${i}`} aria-label={`Source ${i}`}>[{i}]</Link>)}</>
 );
 
 export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority }: { name: string; alt: string; sizes?: string; priority?: boolean }) => (
@@ -112,18 +112,6 @@ export const Keep = ({ keys }: { keys: PageKey[] }) => (
             <h3>{PAGE[k].name}</h3><p>{PAGE[k].desc}</p><span className="go">READ MORE</span>
           </Link>
         ))}
-      </div>
-    </div>
-  </section>
-);
-
-export const Sources = ({ ids }: { ids: number[] }) => (
-  <section className="sec tight">
-    <div className="wrap">
-      <div className="srcs">
-        <h4>SOURCES</h4>
-        <ol>{ids.map((i) => <li key={i}><b>[{i}]</b> {SOURCES[i]}</li>)}</ol>
-        <p style={{ marginTop: 16 }}>Figures checked on {UPDATED}. This guide is updated when Emaar or the Dubai Land Department publishes new information.</p>
       </div>
     </div>
   </section>

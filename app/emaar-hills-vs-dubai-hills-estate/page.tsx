@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -59,7 +59,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Sources ids={[1, 3, 4, 5, 6, 13]} />
     </>
   );
 }

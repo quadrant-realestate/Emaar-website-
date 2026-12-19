@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BudgetFinder from "@/components/BudgetFinder";
-import { Frame, Band, Bars, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, Bars, C, Faq, Mosaic, PageHero } from "@/components/ui";
 import { BENCH, UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -79,7 +79,6 @@ export default function Page() {
         { name: "d-pool-house", alt: "Pool beside a contemporary pool house", cap: "Pool houses" },
       ]} />
 
-      <Sources ids={[1, 6, 13]} />
     </>
   );
 }

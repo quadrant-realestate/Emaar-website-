@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Mosaic, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Mosaic, PageHero } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -56,7 +56,6 @@ export default function Page() {
         { name: "d-creek-arches", alt: "White arches framing the Dubai skyline at dusk", cap: "Dubai Creek at dusk" },
       ]} />
 
-      <Sources ids={[1, 4, 5, 6, 7, 8, 9, 10, 11]} />
     </>
   );
 }

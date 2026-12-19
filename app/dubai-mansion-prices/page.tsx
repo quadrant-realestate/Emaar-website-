@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Full, PageHero, Sources } from "@/components/ui";
+import { Frame, Band, C, Faq, Full, PageHero } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -57,7 +57,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Sources ids={[3, 6, 13]} />
     </>
   );
 }
