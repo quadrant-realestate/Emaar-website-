@@ -21,8 +21,9 @@ export const viewport: Viewport = { themeColor: "#F6F2EA", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${lato.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${marcellus.variable} ${lato.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(matchMedia("(min-width:1001px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}` }} />
         <noscript><style>{`.mask>span{opacity:1!important}.frame.r{clip-path:none!important}.bar .md{transform:none!important}`}</style></noscript>
         <Header />
         <main id="main">{children}</main>

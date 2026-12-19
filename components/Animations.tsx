@@ -63,7 +63,9 @@ export default function Animations() {
       }
 
       /* 3. Image reveals: curtain wipe with a slow zoom settle, plus parallax */
-      $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
+      // Phones and tablets show photos as soon as they load; the curtain wipe is desktop only.
+      const wide = window.matchMedia("(min-width: 1001px)").matches;
+      if (wide) $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
         const img = f.querySelector("img");
         const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: "top 88%", once: true } });
         tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.7, ease: "expo.inOut" }, 0);
