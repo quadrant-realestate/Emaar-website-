@@ -1,6 +1,5 @@
 import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
-import Tiers from "@/components/Tiers";
 import GalleryStage from "@/components/GalleryStage";
 import { C, Frame } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
@@ -50,27 +49,6 @@ export default function Home() {
           <dl className="facts" style={{ margin: 0 }}>
             {FACTS.map(([t, d]) => <div className="fact" key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
           </dl>
-        </div>
-      </section>
-
-      <section className="sec green">
-        <div className="wrap">
-          <div className="plan">
-            <Tiers
-              sub="Approx. built-up area"
-              photo={{ src: "a1", alt: "Dubai Mansions: modern villa with a pool at golden hour" }}
-              after={
-                <>
-                  <p className="note" style={{ marginTop: 22 }}>Squares show relative built-up area, not plots. Tiers from the developer sales page <C n={[3]} />; final sizes will be confirmed in Emaar’s floor plans.</p>
-                  <Link className="btn" style={{ marginTop: 20 }} href="/dubai-mansions">Sizes, design and status</Link>
-                </>
-              }
-            >
-              <div className="kicker">The first release</div>
-              <h2 style={{ marginBottom: 26 }}>Dubai Mansions</h2>
-              <p className="lead" style={{ marginBottom: 34 }}>Emaar calls them the “crown jewel” of Emaar Hills: a limited collection on expansive plots, with grand façades and immersive landscaping. <C n={[1]} /></p>
-            </Tiers>
-          </div>
         </div>
       </section>
 
