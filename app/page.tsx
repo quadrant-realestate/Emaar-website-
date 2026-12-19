@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Tiers from "@/components/Tiers";
 import GalleryStage from "@/components/GalleryStage";
-import { C, Frame, Register, Sources } from "@/components/ui";
+import { C, Frame, Sources } from "@/components/ui";
 import { UPDATED } from "@/lib/content";
 
 const FACTS: [string, React.ReactNode][] = [
@@ -29,7 +29,7 @@ export default function Home() {
           <h1><span className="mask"><span>Emaar</span></span><span className="mask"><span>Hills</span></span></h1>
           <p className="sub">Emaar’s AED 100 billion launch: 40,000 ultra-luxury homes, a championship golf course and Dubai Mansions from 10,000 sq ft, beside Dubai Hills Estate.</p>
           <div className="acts">
-            <a className="btn solid" href="#register">Get the price list</a>
+            <Link className="btn solid" href="/contact#register">Get the price list</Link>
             <Link className="btn" href="/dubai-mansions">Explore Dubai Mansions</Link>
           </div>
         </div>
@@ -76,7 +76,6 @@ export default function Home() {
 
       <GalleryStage />
 
-      <Register />
       <Sources ids={[1, 3, 4, 5, 6, 9, 11, 13]} />
     </>
   );
