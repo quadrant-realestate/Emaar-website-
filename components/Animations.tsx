@@ -53,7 +53,7 @@ export default function Animations() {
         const inner = mask.firstElementChild as HTMLElement;
         const split = SplitText.create(inner, { type: "words,chars" });
         gsap.set(inner, { opacity: 1 });
-        gsap.from(split.chars, { yPercent: 118, duration: 1.5, ease: "expo.out", stagger: 0.045, delay: 0.2 + i * 0.15 });
+        gsap.from(split.chars, { yPercent: 118, duration: 0.9, ease: "expo.out", stagger: 0.016, delay: 0.05 + i * 0.08 });
       });
 
       /* 2. Hero: image drifts, zooms and the copy eases away as you scroll out */

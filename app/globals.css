@@ -671,3 +671,19 @@ body{text-align:left}
 .wa-fab span{display:none}
 @media (min-width:1001px){.wa-fab span{display:inline;padding-right:4px}}
 @media print{.wa-fab{display:none}}
+
+/* ---------- Transparent header over the hero; solid light bar once scrolled ---------- */
+main{padding-top:0}
+.hero{min-height:100svh}
+.page-hero{min-height:68svh}
+.hero-in{padding-top:150px}
+.hdr:not(.solid){background:transparent;color:#fff;box-shadow:none;backdrop-filter:none}
+.hdr:not(.solid)::before{content:"";position:absolute;inset:0 0 -40px 0;background:linear-gradient(180deg,rgba(13,14,13,.55),rgba(13,14,13,0));pointer-events:none;z-index:-1}
+.hdr:not(.solid) .top-nav a{opacity:1}
+.hdr:not(.solid) .top-nav a::after{background:#fff}
+.hdr:not(.solid) .brand i{opacity:.85}
+.hdr:not(.solid) .btn,.hdr:not(.solid) .btn.small{color:#fff;border-color:rgba(255,255,255,.85)}
+.hdr:not(.solid) .btn::before{background:#fff}
+.hdr:not(.solid) .btn:hover{color:var(--ink);border-color:#fff}
+.hdr.solid{background:var(--card);color:var(--ink)}
+@media (max-width:1000px){.hero-in{padding-top:120px}}

@@ -9,7 +9,7 @@ export const C = ({ n }: { n: number[] }) => (
 );
 
 export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority }: { name: string; alt: string; sizes?: string; priority?: boolean }) => (
-  <Image src={name.includes(".") ? `/assets/${name}` : `/assets/${name}.jpg`} alt={alt} fill sizes={sizes} priority={priority} quality={92} />
+  <Image src={name.includes(".") ? `/assets/${name}` : `/assets/${name}.jpg`} alt={alt} fill sizes={sizes} priority={priority} quality={75} />
 );
 
 /** Image frame with clip reveal (and optional parallax) driven by <Motion/> */
@@ -146,7 +146,7 @@ export const Register = () => (
 
 export const PageHero = ({ title, sub, img, crumb }: { title: string; sub: string; img: string; crumb: string }) => (
   <section className="hero page-hero">
-    <div className="slides"><div className="slide on"><Pic name={img} alt="" sizes="100vw" priority /></div></div>
+    <div className="slides"><div className="slide on"><Image src={`/hero/${img}.webp`} alt="" fill sizes="100vw" priority unoptimized /></div></div>
     <div className="wrap hero-in">
       <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>{crumb}</div>
       <h1><span className="mask"><span>{title}</span></span></h1>

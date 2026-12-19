@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WA } from "@/lib/content";
-import { Pic } from "@/components/ui";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <section className="hero page-hero">
-      <div className="slides"><div className="slide on"><Pic name="p-skyline-dawn" alt="" sizes="100vw" priority /></div></div>
+      <div className="slides"><div className="slide on"><Image src="/hero/p-skyline-dawn.webp" alt="" fill sizes="100vw" priority unoptimized /></div></div>
       <div className="wrap hero-in">
         <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>Thank you</div>
         <h1><span className="mask"><span>Thank you</span></span></h1>

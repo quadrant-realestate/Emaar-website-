@@ -12,7 +12,7 @@ export default function HeroSlides({ images }: { images: string[] }) {
     <div className="slides">
       {images.map((n, i) => (
         <div key={n} className={`slide${i === cur ? " on" : ""}`}>
-          <Image src={`/assets/${n}.jpg`} alt="" fill sizes="100vw" priority={i === 0} quality={92} />
+          <Image src={`/hero/${n}.webp`} alt="" fill sizes="100vw" priority={i === 0} unoptimized />
         </div>
       ))}
     </div>
