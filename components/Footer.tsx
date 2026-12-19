@@ -20,8 +20,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="perm">
-          <div><p><b style={{ fontWeight: 400, color: "var(--paper)" }}>Important.</b> This is an independent information website and is not affiliated with, or acting for, Emaar Properties PJSC. “Emaar”, “Emaar Hills”, “Dubai Estate” and “Dubai Mansions” are names used by their owners.</p></div>
-          <div><p>All details come from the cited public sources as at the date shown and may change. Emaar has not released prices, payment plans or handover dates; nothing on this site is an offer to sell. Images are illustrative and may show other Dubai communities. © 2026.</p></div>
+          <div><p><b style={{ fontWeight: 400, color: "var(--paper)" }}>Important.</b> Independent information website, not affiliated with Emaar Properties PJSC. Emaar names belong to their owners.</p></div>
+          <div><p>Details come from cited public sources and may change. Emaar has not released prices, payment plans or handover dates. Nothing here is an offer to sell. Images are illustrative. © 2026.</p></div>
         </div>
       </div>
     </footer>
