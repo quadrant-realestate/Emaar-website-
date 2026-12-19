@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroSlides images={["b0", "g-aerial-community", "g-boulevard-sunrise"]} />
+        <HeroSlides images={["p-golf-fairway", "p-mansion-dusk", "p-villas-aerial"]} />
         <div className="wrap hero-in">
           <div className="crumbs">DUBAI · EMAAR · NEW LAUNCH</div>
           <h1><span className="mask"><span>Emaar</span></span><span className="mask"><span>Hills</span></span></h1>
