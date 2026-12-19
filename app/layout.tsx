@@ -13,7 +13,7 @@ const lato = Lato({ subsets: ["latin"], weight: ["400", "700"], variable: "--fon
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.theemaarhills.com"),
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: "Emaar Hills", images: [{ url: "/assets/b0.jpg", width: 1344, height: 756 }] },
+  openGraph: { type: "website", siteName: "Emaar Hills", images: [{ url: "/og-home.jpg", width: 1200, height: 630, alt: "Emaar Hills" }] },
   title: { default: "Emaar Hills: AED 100 Billion Launch Next to Dubai Hills Estate", template: "%s | Emaar Hills" },
   description: "40,000 ultra-luxury homes, a championship golf course and Dubai Mansions from 10,000 sq ft. Every fact from the source, and early access to the price list.",
 };
