@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: "Emaar Hills: AED 100 Billion Launch Next to Dubai Hills Estate", template: "%s | Emaar Hills" },
   description: "40,000 ultra-luxury homes, a championship golf course and Dubai Mansions from 10,000 sq ft. Every fact from the source, and early access to the price list.",
 };
-export const viewport: Viewport = { themeColor: "#F6F2EA" };
+export const viewport: Viewport = { themeColor: "#F6F2EA", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
