@@ -19,7 +19,7 @@ export default function Page() {
       </section>
 
       <Band kicker="After handover" title="Life once the keys are yours" cols={2} shots={[
-        { name: "p-infinity", alt: "Villa infinity pool over the sea", cap: "After handover: pools and terraces" },
+        { name: "p-mansion-pool", alt: "Contemporary villa terrace with a pool", cap: "After handover: pools and terraces" },
         { name: "p-golf-links", alt: "Golf links with bunkers under a soft sky", cap: "After handover: golf on the doorstep" },
       ]} />
 
@@ -51,7 +51,7 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2><Frame name="p-mall-atrium" alt="Luxury shopping gallery with a glass roof" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
-            ["Can foreigners buy at Emaar Hills?", "Emaar markets Emaar Hills to global investors. Freehold eligibility depends on the plot’s designation, which Emaar and the Dubai Land Department confirm at registration."],
+            ["Can foreigners buy at Emaar Hills?", "Yes. Foreign nationals can buy at Emaar Hills: it is a freehold community open to all nationalities."],
             ["What is the DLD fee on an off-plan purchase in Dubai?", "The Dubai Land Department charges a registration fee of 4% of the property value on purchases, payable when the sale is registered (Oqood for off-plan)."],
             ["Does an Emaar Hills mansion qualify for a Golden Visa?", "Under UAE rules, property owners with property worth at least AED 2 million can apply for a 10-year Golden Visa, subject to ICP conditions. Rules for off-plan property should be checked with ICP at the time of purchase."],
           ]} />

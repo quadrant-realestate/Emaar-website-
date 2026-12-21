@@ -57,7 +57,7 @@ export const ALL_FAQ: QA[] = [
   ["When is the handover?", "Our advisers will confirm the handover schedule for each mansion tier when you register."],
   ["When can I reserve a mansion?", "Registered buyers are contacted first with launch and reservation details, before they reach the wider market."],
   ["Is my purchase protected?", "Off-plan purchases in Dubai are regulated: buyer payments go into a project escrow account and the sale is registered with the Dubai Land Department (Oqood)."],
-  ["Can overseas buyers purchase?", "Yes. Dubai welcomes international buyers, and our advisers support clients from abroad through every step, including remote reservation."],
+  ["Can overseas buyers purchase?", "Yes. Foreign nationals can buy at Emaar Hills, a freehold community open to all nationalities. Our advisers support overseas clients through every step, including remote reservation."],
   ["Is there a golf course?", "Residents will have direct access to a championship golf course, alongside wellness and leisure facilities, premium retail and landscaped parks."],
   ["Is Emaar Hills part of Dubai Hills Estate?", "No. It is a separate new community next door, with its own masterplan and amenities."],
   ["Is Emaar Hills the same as Emirates Hills?", "No. Emirates Hills is Emaar’s older villa community near the Emirates Golf Club."],

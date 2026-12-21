@@ -40,7 +40,7 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <p className="note" style={{ marginTop: 22 }}>Dubai Land Department sales, 1 Jan to 16 Dec 2026. DLD records these homes on a plot basis; areas are plot areas, not built-up areas. Small samples in some communities. Market context only; past prices do not guarantee future values.</p>
+          <p className="note" style={{ marginTop: 22 }}>Registered Dubai Land Department sales in 2026. DLD records these homes on a plot basis; areas are plot areas, not built-up areas. Small samples in some communities. Market context only; past prices do not guarantee future values.</p>
           <p className="note" style={{ marginTop: 14 }}>Closest Emaar product in size: Lavita at The Oasis averages 16,315 sq ft and AED 48.1M per home (AED 2,948 per sq ft), 86% sold by 31 March 2026.</p>
         </div>
       </section>

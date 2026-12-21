@@ -49,7 +49,7 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <p className="note" style={{ marginTop: 20 }}>Registered Dubai Land Department sales, 1 Jan to 16 Dec 2026, recorded on a plot basis. Market context only; past prices do not guarantee future values.</p>
+          <p className="note" style={{ marginTop: 20 }}>Registered Dubai Land Department sales in 2026, recorded on a plot basis. Market context only; past prices do not guarantee future values.</p>
         </div>
       </section>
 

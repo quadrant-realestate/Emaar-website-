@@ -25,7 +25,7 @@ export default function Page() {
 
       <Band kicker="The promise" title="What residents will enjoy" cols={2} shots={[
         { name: "p-mall-lights", alt: "Retail arcade with glass roof and lights", cap: "Premium retail near the new community" },
-        { name: "p-spa-sea", alt: "Swimmer in an infinity pool facing the sea", cap: "Wellness and leisure" },
+        { name: "p-spa-pool", alt: "Indoor spa pool with timber screens", cap: "Wellness and leisure" },
       ]} />
 
       <section className="sec stone">
