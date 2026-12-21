@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Full, PageHero } from "@/components/ui";
+import { Frame, Band, Faq, Full, PageHero } from "@/components/ui";
 import { MARKET } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Dubai Mansion Prices 2026: The Benchmark for Emaar Hills",
+  title: "Dubai Mansion Prices 2026: What Mansions Sell For",
   description: "Registered sales, not asking prices: Dubai Hills Estate, District One and MBR City.",
 };
 
@@ -15,7 +15,7 @@ export default function Page() {
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">The benchmark</div><h2>Registered prices, 2026</h2><Frame name="d-home-drive" alt="Contemporary villa with a paved driveway" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
-          <p className="lead">Before Emaar prices Dubai Mansions, here is what Dubai’s large villas and mansions near Emaar Hills actually registered at in 2026, from Dubai Land Department transactions. <C n={[13]} /> Use it to judge the Emaar Hills launch price the day it is released.</p>
+          <p className="lead">Here is what Dubai’s large villas and mansions near Emaar Hills actually registered at in 2026, from Dubai Land Department transactions: a guide to the level of the market Dubai Mansions enters. Request the Emaar Hills price list from an adviser.</p>
         </div>
       </section>
 
@@ -40,8 +40,8 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <p className="note" style={{ marginTop: 22 }}>Dubai Land Department open data, sales 1 Jan to 16 Dec 2026, retrieved 17 Dec 2026 <C n={[13]} />. DLD records these homes on a plot basis; areas are plot areas, not built-up areas. Small samples in some communities. Market context only; past prices do not guarantee future values.</p>
-          <p className="note" style={{ marginTop: 14 }}>Closest Emaar product in size: Lavita at The Oasis averages 16,315 sq ft and AED 48.1M per home (AED 2,948 per sq ft), 86% sold by 31 March 2026 <C n={[6]} />.</p>
+          <p className="note" style={{ marginTop: 22 }}>Dubai Land Department sales, 1 Jan to 16 Dec 2026. DLD records these homes on a plot basis; areas are plot areas, not built-up areas. Small samples in some communities. Market context only; past prices do not guarantee future values.</p>
+          <p className="note" style={{ marginTop: 14 }}>Closest Emaar product in size: Lavita at The Oasis averages 16,315 sq ft and AED 48.1M per home (AED 2,948 per sq ft), 86% sold by 31 March 2026.</p>
         </div>
       </section>
 

@@ -1,12 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarRow, PAGE, PageKey, QA, UPDATED } from "@/lib/content";
+import { BarRow, PAGE, PageKey, QA } from "@/lib/content";
 import RegisterForm from "./RegisterForm";
-
-/** Source citation markers, e.g. [1][3] */
-export const C = ({ n }: { n: number[] }) => (
-  <>{n.map((i) => <Link className="src" key={i} href={`/sources#src-${i}`} aria-label={`Source ${i}`}>[{i}]</Link>)}</>
-);
 
 export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority }: { name: string; alt: string; sizes?: string; priority?: boolean }) => (
   <Image src={name.includes(".") ? `/assets/${name}` : `/assets/${name}.jpg`} alt={alt} fill sizes={sizes} priority={priority} quality={75} />
@@ -121,9 +116,14 @@ export const Register = () => (
   <section className="sec reg" id="register">
     <div className="wrap reg-g">
       <div>
-        <div className="kicker">Early access</div>
-        <h2>Get the price list first</h2>
-        <p className="lead">Emaar has not released prices or a payment plan. Register now and you will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
+        <div className="kicker">Private enquiry</div>
+        <h2>Request the price list</h2>
+        <p className="lead">Leave your details and a senior adviser will contact you personally with the price list, payment plan, floor plans and handover schedule, and arrange a private briefing at a time that suits you, wherever you are in the world.</p>
+        <ul className="reg-pts">
+          <li>Priority access ahead of the wider market</li>
+          <li>Personal guidance for overseas buyers</li>
+          <li>No obligation, handled in confidence</li>
+        </ul>
       </div>
       <div><RegisterForm /></div>
     </div>
@@ -137,7 +137,7 @@ export const PageHero = ({ title, sub, img, crumb }: { title: string; sub: strin
       <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>{crumb}</div>
       <h1><span className="mask"><span>{title}</span></span></h1>
       <p className="sub">{sub}</p>
-      <p className="note" style={{ color: "rgba(247,248,244,.7)", margin: 0 }}>Last updated {UPDATED} · Researched from Emaar filings and Dubai Land Department data</p>
+      <div className="acts"><Link className="btn solid" href="/contact#register">Register interest</Link></div>
     </div>
   </section>
 );

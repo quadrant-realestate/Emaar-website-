@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Full, PageHero } from "@/components/ui";
+import Link from "next/link";
+import { Frame, Band, Faq, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills vs Dubai Hills Estate",
@@ -14,7 +15,11 @@ export default function Page() {
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">The short answer</div><h2>Two communities, side by side</h2><Frame name="d-creek-dhows" alt="Traditional boats moored on Dubai Creek" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
-          <p className="lead">Emaar Hills is a new community next to Dubai Hills Estate, not part of it. The two are developed by different Emaar joint ventures. <C n={[4, 5]} /> And Emaar Hills is not Emirates Hills, the older villa community near the Emirates Golf Club.</p>
+          <div className="prose">
+            <p className="lead">Emaar Hills is a new community next to Dubai Hills Estate, not part of it. It is also not Emirates Hills, the older villa community near the Emirates Golf Club.</p>
+            <p>Buyers who admire the established lifestyle of Dubai Hills Estate can choose to buy at the start of a new, larger masterplan next door.</p>
+            <div className="acts"><Link className="btn solid" href="/contact#register">Register interest</Link></div>
+          </div>
         </div>
       </section>
 
@@ -31,12 +36,11 @@ export default function Page() {
             <table className="cmp">
               <thead><tr><th></th><th>Emaar Hills</th><th>Dubai Hills Estate</th></tr></thead>
               <tbody>
-                <tr><td>Status</td><td>Unveiled Oct 2025; sales not opened <C n={[1]} /></td><td>Established, largely delivered</td></tr>
-                <tr><td>Developer</td><td>Emaar Hills L.L.C, 50% Emaar Development JV <C n={[4]} /></td><td>Dubai Hills Estate LLC, Emaar–Meraas JV <C n={[5]} /></td></tr>
-                <tr><td>Size</td><td>33.4M sq ft gross land; 40,000 homes <C n={[6, 1]} /></td><td>Existing master community</td></tr>
-                <tr><td>Mansions</td><td>Dubai Mansions, 10K–15K+ sq ft <C n={[3]} /></td><td>Fairway Vistas, Majestic Vistas, Parkway Vistas</td></tr>
-                <tr><td>Mansion prices</td><td>Not released</td><td>2026 medians AED 31M to 46.5M per home <C n={[13]} /></td></tr>
-                <tr><td>Golf</td><td>Direct access to a championship course <C n={[1]} /></td><td>Dubai Hills golf course</td></tr>
+                <tr><td>Stage</td><td>New launch, priority registration open</td><td>Established, largely delivered</td></tr>
+                <tr><td>Size</td><td>33.4M sq ft of land; 40,000 homes</td><td>Existing master community</td></tr>
+                <tr><td>Mansions</td><td>Dubai Mansions, 10K to 15K+ sq ft</td><td>Fairway Vistas, Majestic Vistas, Parkway Vistas</td></tr>
+                <tr><td>Mansion prices</td><td>Price list on request</td><td>2026 medians AED 31M to 46.5M per home</td></tr>
+                <tr><td>Golf</td><td>Direct access to a championship course</td><td>Dubai Hills golf course</td></tr>
               </tbody>
             </table>
           </div>
@@ -52,13 +56,12 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Comparison FAQ</h2><Frame name="p-spa-pool" alt="Indoor spa pool with timber screens" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
-            ["Is Emaar Hills part of Dubai Hills Estate?", "No. Emaar Hills is a separate community adjacent to Dubai Hills Estate. Dubai Hills Estate is an Emaar–Meraas joint venture; Emaar Hills is developed by a different joint venture company, Emaar Hills L.L.C."],
+            ["Is Emaar Hills part of Dubai Hills Estate?", "No. Emaar Hills is a separate community adjacent to Dubai Hills Estate, with its own masterplan and amenities."],
             ["Is Emaar Hills the same as Emirates Hills?", "No. Emirates Hills is Emaar’s established villa community near the Emirates Golf Club. Emaar Hills is the new AED 100bn community next to Dubai Hills Estate."],
-            ["Which is better, Emaar Hills or Dubai Hills Estate?", "Dubai Hills Estate is established, with registered resale prices and finished amenities. Emaar Hills is new, with no prices or handover date yet. The choice depends on whether you want to move in now or buy at launch."],
+            ["Which is better, Emaar Hills or Dubai Hills Estate?", "Dubai Hills Estate is established and ready to move into. Emaar Hills offers the chance to buy at launch in a new, larger masterplan. An adviser can help you weigh the two."],
           ]} />
         </div>
       </section>
-
     </>
   );
 }

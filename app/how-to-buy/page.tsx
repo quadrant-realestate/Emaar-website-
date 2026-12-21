@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, C, Faq, Mosaic, PageHero } from "@/components/ui";
+import { Frame, Band, Faq, Mosaic, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -26,11 +26,11 @@ export default function Page() {
       <section className="sec stone" style={{ paddingTop: 60 }}>
         <div className="wrap">
           <ol className="steps">
-            <li><div><h3>Register interest (now)</h3><p>Join the list so you receive the price list, floor plans and payment plan on release.</p></div></li>
-            <li><div><h3>Expression of interest / reservation (at launch)</h3><p>For high-demand Emaar launches, buyers typically pay a refundable or adjustable booking amount to secure a unit selection slot. The amount for Emaar Hills has not been announced.</p></div></li>
+            <li><div><h3>Register interest (now)</h3><p>An adviser sends you the price list, floor plans and payment plan and arranges a private briefing.</p></div></li>
+            <li><div><h3>Expression of interest / reservation (at launch)</h3><p>For high-demand Emaar launches, buyers typically pay a refundable or adjustable booking amount to secure a unit selection slot. Your adviser will confirm the amount for Emaar Hills.</p></div></li>
             <li><div><h3>Sales and purchase agreement</h3><p>Signed with Emaar, setting out the price, payment plan and expected completion date.</p></div></li>
-            <li><div><h3>DLD registration (Oqood)</h3><p>Off-plan sales are registered with the Dubai Land Department; the registration fee is 4% of the price. <C n={[16]} /></p></div></li>
-            <li><div><h3>Escrow payments</h3><p>Under Dubai Law No. 8 of 2007, buyer payments for off-plan units go into the project’s escrow account, released to the developer against construction progress. <C n={[17]} /></p></div></li>
+            <li><div><h3>DLD registration (Oqood)</h3><p>Off-plan sales are registered with the Dubai Land Department; the registration fee is 4% of the price.</p></div></li>
+            <li><div><h3>Escrow payments</h3><p>Under Dubai Law No. 8 of 2007, buyer payments for off-plan units go into the project’s escrow account, released to the developer against construction progress.</p></div></li>
             <li><div><h3>Handover</h3><p>On completion, pay the final instalment, receive keys and the title deed.</p></div></li>
           </ol>
         </div>
@@ -40,8 +40,8 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2><Frame name="d-metro-burj" alt="Dubai Metro train with Burj Khalifa in the distance" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <ul className="ck">
-            <li>Only buy once the project is registered with DLD and has an escrow account. <C n={[17]} /></li>
-            <li>Check that any advert shows a valid DLD Trakheesi permit and Madmoun QR code. <C n={[14, 15]} /></li>
+            <li>Only buy once the project is registered with the Dubai Land Department and has an escrow account.</li>
+            <li>Check that any advert shows a valid DLD Trakheesi permit and Madmoun QR code.</li>
             <li>Pay only into the official escrow account named in your agreement, never to an individual.</li>
           </ul>
         </div>

@@ -36,6 +36,7 @@ export async function POST(req: Request) {
     size: clean(body.size, 60),
     budget: clean(body.budget, 60),
     purpose: clean(body.purpose, 40),
+    country: clean(body.country, 60),
     source: "emaar-hills-website",
     receivedAt: new Date().toISOString(),
   };

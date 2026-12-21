@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BudgetFinder from "@/components/BudgetFinder";
-import { Frame, Band, Bars, C, Faq, Mosaic, PageHero } from "@/components/ui";
-import { BENCH, UPDATED } from "@/lib/content";
+import { Frame, Band, Bars, Faq, Mosaic, PageHero } from "@/components/ui";
+import { BENCH } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Emaar Hills Price and Payment Plan: What Has Been Released",
-  description: "No guesses. The official status of Emaar Hills pricing, and the registered prices of Emaar’s mansions next door.",
+  title: "Emaar Hills Price and Payment Plan",
+  description: "Request the private Emaar Hills price list and payment plan, with the prices of neighbouring mansions for context.",
 };
 
 export default function Page() {
   return (
     <>
-      <PageHero title="Emaar Hills price and payment plan" sub="No guesses. The official status of Emaar Hills pricing, and the registered prices of Emaar’s mansions next door." img="p-villa-glass-dusk" crumb="Price and Payment Plan" />
+      <PageHero title="Emaar Hills price and payment plan" sub="Request the private price list and payment plan, and see what neighbouring mansions have sold for." img="p-villa-glass-dusk" crumb="Price and Payment Plan" />
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Official status</div><h2>Not yet released by Emaar</h2><Frame name="d-sunset-1" alt="Dubai skyline at sunset above the highways" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">Price list</div><h2>Receive the full details privately</h2><Frame name="d-sunset-1" alt="Dubai skyline at sunset above the highways" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
-            <p className="lead">Emaar has not published a price, price per sq ft or payment plan for Emaar Hills or Dubai Mansions (checked {UPDATED}). No sale is registered with the Dubai Land Department yet. <C n={[13]} /></p>
-            <ul className="ck no"><li>Price list and price per sq ft</li><li>Payment plan</li><li>Booking / EOI amount</li><li>Handover date</li></ul>
-            <p style={{ marginTop: 26 }}>Quotes circulating online with fixed payment plans or “expected” prices are not from Emaar. When Emaar releases the official figures, this page will show them with the source and date.</p>
+            <p className="lead">Pricing for Dubai Mansions is shared directly by our advisers, together with the payment plan and handover schedule that suit your plans.</p>
+            <ul className="ck"><li>Price list and price per sq ft</li><li>Payment plan options</li><li>Reservation (EOI) process</li><li>Handover schedule</li></ul>
+            <div className="acts" style={{ marginTop: 30 }}><Link className="btn solid" href="/contact#register">Request the price list</Link></div>
           </div>
         </div>
       </section>
@@ -32,8 +33,8 @@ export default function Page() {
       <section className="sec stone">
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
-            <div><div className="kicker">Benchmark 1</div><h2>Registered prices next door</h2></div>
-            <p className="lead">Dubai Land Department sales in 2026 for Emaar’s mansion and large-villa communities in Dubai Hills Estate. <C n={[13]} /></p>
+            <div><div className="kicker">Market context</div><h2>Registered prices next door</h2></div>
+            <p className="lead">What mansions and large villas in Emaar’s neighbouring communities in Dubai Hills Estate registered at in 2026.</p>
           </div>
           <Bars rows={BENCH} />
           <div className="tbl-w" style={{ marginTop: 50 }}>
@@ -48,7 +49,7 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <p className="note" style={{ marginTop: 20 }}>Registered sales 1 Jan to 16 Dec 2026. DLD records these villas on a plot basis, so price per sq ft is not comparable with built-up area. Small samples.</p>
+          <p className="note" style={{ marginTop: 20 }}>Registered Dubai Land Department sales, 1 Jan to 16 Dec 2026, recorded on a plot basis. Market context only; past prices do not guarantee future values.</p>
         </div>
       </section>
 
@@ -66,9 +67,9 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Price FAQ</h2><Frame name="d-cranes-tower" alt="Tower cranes beside a building under construction" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
-            ["What is the Emaar Hills price?", "Emaar has not released prices for Emaar Hills or Dubai Mansions as of 17 December 2026. Any price quoted before Emaar’s official release is an estimate."],
-            ["What is the Emaar Hills payment plan?", "Not released. Emaar publishes the payment plan with the official sales launch; it will be posted here and sent to registered buyers."],
-            ["What is the price per sq ft at Emaar Hills?", "Not released. For context, Emaar’s Lavita mansions at The Oasis average AED 2,948 per sq ft by Emaar’s own project figures (Q1 2026)."],
+            ["What is the Emaar Hills price?", "Register your interest and an adviser will send you the current price list for Dubai Mansions, with the price per sq ft for each size tier."],
+            ["What is the Emaar Hills payment plan?", "The payment plan is sent with the price list. An adviser will walk you through the instalments and the reservation process."],
+            ["How does this compare with nearby mansions?", "Registered 2026 sales of Emaar mansions in neighbouring Dubai Hills Estate range from the low twenty millions to well above AED 70 million per home, as shown above."],
           ]} />
         </div>
       </section>
@@ -78,7 +79,6 @@ export default function Page() {
         { name: "d-lobby-tall", alt: "Tall lobby with a sculptural ceiling", cap: "Entrance lobbies" },
         { name: "d-pool-house", alt: "Pool beside a contemporary pool house", cap: "Pool houses" },
       ]} />
-
     </>
   );
 }

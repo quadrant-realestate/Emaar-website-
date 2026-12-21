@@ -38,7 +38,7 @@ export default function BudgetFinder() {
         </table>
       </div>
       <p className="note" style={{ marginTop: 24 }}>
-        Source: Dubai Land Department open data, sales registered 1 Jan to 16 Dec 2026, retrieved 17 Dec 2026 (37 sales in total; 12 shown). DLD records these homes on a plot-area basis. Shown as market context; these are not Dubai Mansions prices, and past prices do not guarantee future values.
+        Registered Dubai Land Department sales, 1 Jan to 16 Dec 2026 (12 shown). Recorded on a plot-area basis. Shown as market context and not as Dubai Mansions prices; past prices do not guarantee future values.
       </p>
     </div>
   );

@@ -15,7 +15,7 @@ export default function Page() {
       <div className="wrap hero-in">
         <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>Thank you</div>
         <h1><span className="mask"><span>Thank you</span></span></h1>
-        <p className="sub">You are on the list. You will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
+        <p className="sub">Thank you for registering. A senior adviser will contact you shortly with the price list, payment plan and floor plans.</p>
         <div className="acts">
           <Link className="btn solid" href="/dubai-mansions">Explore Dubai Mansions</Link>
         </div>

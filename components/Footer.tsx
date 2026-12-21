@@ -8,15 +8,15 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-g">
           <div>
-            <div className="big">Emaar Hills.<br />Know where you stand.</div>
+            <div className="big">Emaar Hills.<br />Live above the ordinary.</div>
             <p>Dubai, United Arab Emirates</p>
           </div>
-          <div><h4>THE GUIDE</h4>{PAGES.slice(0, 5).map((p) => <Link key={p.key} href={p.href}>{p.name}</Link>)}</div>
+          <div><h4>EXPLORE</h4>{PAGES.slice(0, 5).map((p) => <Link key={p.key} href={p.href}>{p.name}</Link>)}</div>
           <div><h4>MORE</h4>{PAGES.slice(5).map((p) => <Link key={p.key} href={p.href}>{p.name}</Link>)}</div>
           <div>
-            <h4>MONTHLY EMAAR HILLS UPDATE</h4>
+            <h4>STAY INFORMED</h4>
             <NewsletterForm />
-            <p style={{ fontSize: 13, opacity: 0.6 }}>By signing up you agree to receive the monthly update.</p>
+            <p style={{ fontSize: 13, opacity: 0.6 }}>Receive project updates from our advisers.</p>
           </div>
         </div>
       </div>

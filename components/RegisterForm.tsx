@@ -27,8 +27,8 @@ export default function RegisterForm() {
   if (state === "sent")
     return (
       <div className="form-ok" style={{ display: "block" }} role="status">
-        <h3>Thank you. You are on the list.</h3>
-        <p>You will receive the price list, floor plans and payment plan the day Emaar releases them.</p>
+        <h3>Thank you. We have your details.</h3>
+        <p>A senior adviser will contact you shortly with the price list, payment plan and floor plans.</p>
       </div>
     );
   return (
@@ -42,9 +42,12 @@ export default function RegisterForm() {
         <div className="fld"><select id={id + "s"} name="size"><option>Not sure yet</option><option>10,000 sq ft</option><option>12,000 sq ft</option><option>15,000 sq ft and above</option></select><label htmlFor={id + "s"}>Mansion size</label></div>
         <div className="fld"><select id={id + "b"} name="budget"><option>Prefer not to say</option><option>Under AED 30M</option><option>AED 30M to 45M</option><option>AED 45M to 60M</option><option>Above AED 60M</option></select><label htmlFor={id + "b"}>Budget (AED)</label></div>
       </div>
-      <div className="fld"><select id={id + "u"} name="purpose"><option>Live in</option><option>Invest</option></select><label htmlFor={id + "u"}>Buying to</label></div>
-      <label className="chk"><input type="checkbox" name="consent" required /><span>I agree to be contacted about Emaar Hills by phone or email.</span></label>
-      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Register my interest"}</button>
+      <div className="row2">
+        <div className="fld"><select id={id + "u"} name="purpose"><option>Live in</option><option>Invest</option></select><label htmlFor={id + "u"}>Buying to</label></div>
+        <div className="fld"><input id={id + "c"} name="country" placeholder=" " autoComplete="country-name" /><label htmlFor={id + "c"}>Country of residence</label></div>
+      </div>
+      <label className="chk"><input type="checkbox" name="consent" required /><span>I agree to be contacted about Emaar Hills by phone, WhatsApp or email.</span></label>
+      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request the price list"}</button>
       {state === "error" && <p role="alert" style={{ marginTop: 16, color: "#9b2c2c" }}>We could not send your details. Check your connection and try again.</p>}
     </form>
   );

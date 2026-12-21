@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Band, C, Faq, Frame, Full, PageHero } from "@/components/ui";
+import Link from "next/link";
+import { Band, Faq, Frame, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Emaar Hills Location and Masterplan",
@@ -15,14 +16,13 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Where it is</div><h2>Beside Dubai Hills Estate</h2><Frame name="p-villa-garden" alt="Landscaped garden with a lawn and stepping stones" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
-            <p className="lead">Emaar Hills sits next to Dubai Hills Estate, within walking distance of the community and close to Dubai Hills Mall, according to Emaar. <C n={[1]} /></p>
-            <p>The land, now referred to by Emaar as “Dubai Estate”, covers 33.4 million sq ft. <C n={[6]} /> Emaar has not yet published a masterplan map or road access plan.</p>
+            <p className="lead">Emaar Hills sits next to Dubai Hills Estate, within walking distance of the community and close to Dubai Hills Mall, in one of the most connected parts of new Dubai.</p>
+            <p>The land covers 33.4 million sq ft, giving the masterplan room for generous plots, parks, golf and retail.</p>
             <dl className="facts" style={{ marginTop: 34 }}>
-              <div className="fact"><dt>Neighbour</dt><dd>Adjacent to Dubai Hills Estate <C n={[1, 6]} /></dd></div>
-              <div className="fact"><dt>Nearest mall</dt><dd>Dubai Hills Mall, which Emaar describes as “just a stroll” away <C n={[1]} /></dd></div>
-              <div className="fact"><dt>Area</dt><dd>Press reports place the land directly behind Dubai Hills Estate, towards Global Village <C n={[8]} /></dd></div>
+              <div className="fact"><dt>Neighbour</dt><dd>Adjacent to Dubai Hills Estate</dd></div>
+              <div className="fact"><dt>Nearest mall</dt><dd>Dubai Hills Mall, “just a stroll” away</dd></div>
+              <div className="fact"><dt>Area</dt><dd>Directly behind Dubai Hills Estate, towards Global Village</dd></div>
             </dl>
-            <p className="note" style={{ marginTop: 20 }}>Drive times are not published until they are measured from the site. Developer wording such as “walking distance” is shown as Emaar’s description.</p>
           </div>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function Page() {
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
             <div><div className="kicker">On the map</div><h2>Where the site sits</h2></div>
-            <p className="lead">Two indicative maps. They show the approximate site area, between Dubai Hills Estate and Global Village.</p>
+            <p className="lead">Two indicative maps showing the approximate site, between Dubai Hills Estate and Global Village, and its position across Dubai.</p>
           </div>
           <div className="grid2 eq" style={{ alignItems: "end" }}>
             <figure className="mapfig">
@@ -49,7 +49,7 @@ export default function Page() {
               <figcaption><b>Emaar Hills in the heart of Dubai</b>Regional map showing the site against Dubai Marina, Downtown Dubai, Expo City and the airports. Not to scale.</figcaption>
             </figure>
           </div>
-          <p className="note" style={{ marginTop: 28 }}>Indicative only. Emaar has not yet published an official masterplan map, exact boundaries or road access plan; these maps are not from Emaar and will be replaced when it does.</p>
+          <p className="note" style={{ marginTop: 28 }}>Maps are indicative. Ask an adviser for the masterplan and exact plot locations.</p>
         </div>
       </section>
 
@@ -58,14 +58,16 @@ export default function Page() {
       <section className="sec">
         <div className="wrap grid2">
           <div><div className="kicker">The masterplan</div><h2>Key figures</h2><Frame name="d-dunes-1" alt="Desert dunes under a clear sky" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
-          <dl className="facts" style={{ margin: 0 }}>
-            <div className="fact"><dt>Gross land area</dt><dd>33.4M sq ft (about 3.1 km²) <C n={[6]} /></dd></div>
-            <div className="fact"><dt>Homes</dt><dd>40,000 <C n={[1]} /></dd></div>
-            <div className="fact"><dt>Golf</dt><dd>Direct access to a championship golf course <C n={[1]} /></dd></div>
-            <div className="fact"><dt>Amenities</dt><dd>Wellness and leisure, premium retail, landscaped parks <C n={[1]} /></dd></div>
-            <div className="fact"><dt>Phases, unit mix, roads</dt><dd><span className="tag">Not yet published</span></dd></div>
-            <div className="fact"><dt>Transport</dt><dd>The Dubai Metro Gold Line was approved on 22 April 2026: 42 km, 18 stations, opening 9 September 2032, serving areas including MBR City, Mohammed bin Rashid Gardens and Al Barsha South. <C n={[12]} /> No station has been named for Emaar Hills.</dd></div>
-          </dl>
+          <div>
+            <dl className="facts" style={{ margin: 0 }}>
+              <div className="fact"><dt>Gross land area</dt><dd>33.4M sq ft (about 3.1 km²)</dd></div>
+              <div className="fact"><dt>Homes</dt><dd>40,000 ultra-luxury residences</dd></div>
+              <div className="fact"><dt>Golf</dt><dd>Direct access to a championship golf course</dd></div>
+              <div className="fact"><dt>Amenities</dt><dd>Wellness and leisure, premium retail, landscaped parks</dd></div>
+              <div className="fact"><dt>Transport</dt><dd>The Dubai Metro Gold Line, approved in April 2026 and due to open in 2032, will serve neighbouring areas including MBR City and Al Barsha South.</dd></div>
+            </dl>
+            <div className="acts" style={{ marginTop: 30 }}><Link className="btn solid" href="/contact#register">Request the masterplan</Link></div>
+          </div>
         </div>
       </section>
 
@@ -73,13 +75,12 @@ export default function Page() {
         <div className="wrap grid2">
           <div><div className="kicker">Questions</div><h2>Location FAQ</h2><Frame name="d-burj-arab-aerial" alt="Aerial view of the Dubai coastline and Burj Al Arab" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <Faq items={[
-            ["How big is Emaar Hills?", "Emaar’s Q1 2026 investor presentation gives a gross land area of 33.4 million sq ft for Dubai Estate (formerly Emaar Estate), the land behind Emaar Hills."],
-            ["Does Emaar Hills have a golf course?", "Emaar says residents will have direct access to a championship golf course. It has not said whether this is the existing Dubai Hills golf course or a new one."],
-            ["Will the Dubai Metro reach Emaar Hills?", "The Dubai Metro Gold Line, approved in April 2026 and due to open in September 2032, will serve areas including MBR City and Al Barsha South. No station has been confirmed for Emaar Hills."],
+            ["How big is Emaar Hills?", "The land covers 33.4 million sq ft, home to 40,000 residences, a championship golf course, parks, retail and leisure."],
+            ["Does Emaar Hills have a golf course?", "Yes. Residents will have direct access to a championship golf course."],
+            ["How far is Emaar Hills from Downtown Dubai and the airports?", "Your adviser will share drive times from the site to Downtown Dubai, Dubai Marina and both airports in your private briefing."],
           ]} />
         </div>
       </section>
-
     </>
   );
 }

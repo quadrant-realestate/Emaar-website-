@@ -31,6 +31,22 @@ export default function Animations() {
     return () => { gsap.ticker.remove(tick); l.destroy(); lenis.current = null; };
   }, []);
 
+  /* Scroll progress (0 to 1) drives the slow colour drift of the page background */
+  useEffect(() => {
+    const root = document.documentElement;
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const max = root.scrollHeight - window.innerHeight;
+      root.style.setProperty("--p", String(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, [path]);
+
   /* Start each page at the top */
   useEffect(() => { lenis.current?.scrollTo(0, { immediate: true }); }, [path]);
 
@@ -102,59 +118,20 @@ export default function Animations() {
         });
       }
 
-      /* 4. Pinned gallery stage (Brikken-style): statement lights up word by word, the inset card grows to full
-            screen, then each next photo wipes up over the last while the stage stays pinned. */
-      const mm = gsap.matchMedia();
-      const stage = document.querySelector<HTMLElement>("[data-stage]");
-      if (stage) {
-        mm.add({ desk: "(min-width: 1001px)", mob: "(max-width: 1000px)" }, (ctx) => {
-          const desk = !!ctx.conditions?.desk;
-          const pin = stage.querySelector<HTMLElement>(".gs-pin")!;
-          const media = stage.querySelector<HTMLElement>(".gs-media")!;
-          const head = stage.querySelector<HTMLElement>(".gs-head")!;
-          const h2 = stage.querySelector<HTMLElement>(".gs-h2")!;
-          const now = stage.querySelector<HTMLElement>(".gs-now");
-          const slides = Array.from(stage.querySelectorAll<HTMLElement>(".gs-slide"));
-          const caps = slides.map((s) => s.querySelector<HTMLElement>(".gs-cap")!);
-          const imgs = slides.map((s) => s.querySelector("img"));
-          const n = slides.length;
-
-          const split = SplitText.create(h2, { type: "words", wordsClass: "gs-w" });
-          // Phones: a centred card that shows each photo whole (16:9) with its caption underneath; desktop: inset card that grows to full screen
-          if (desk) gsap.set(media, { clipPath: "inset(26% 5% 10% 54%)" });
-          else gsap.set(media, { opacity: 0, y: 40 });
-
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: { trigger: stage, start: "top top", end: "+=" + (n + 1) * 70 + "%", pin, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true },
-          });
-          // 0 to 1: the statement lights up word by word
-          tl.fromTo(split.words, { opacity: 0.22 }, { opacity: 1, stagger: 0.7 / Math.max(1, split.words.length), duration: 0.3 }, 0);
-          // 1 to 2: the card grows to full screen, the statement lifts away
-          if (desk) tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, 1);
-          else tl.to(media, { opacity: 1, y: 0, ease: "power2.out", duration: 0.8 }, 1.1);
-          tl.to(head, { opacity: 0, y: -70, duration: 0.7 }, 1);
-          if (imgs[0]) tl.fromTo(imgs[0], { scale: desk ? 1.22 : 1.08 }, { scale: 1, duration: 1.2 }, 1);
-          tl.fromTo(caps[0], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6);
-          // each next photo wipes up from the bottom edge
-          for (let i = 1; i < n; i++) {
-            const t = 2 + (i - 1);
-            tl.to(caps[i - 1], { opacity: 0, duration: 0.25 }, t);
-            tl.fromTo(slides[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1 }, t);
-            if (imgs[i]) tl.fromTo(imgs[i], { scale: desk ? 1.25 : 1.08 }, { scale: 1, duration: 1.1 }, t);
-            tl.fromTo(caps[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, t + 0.6);
-          }
-          // counter follows the active photo (derived from timeline time so it also works when scrolling back)
-          let last = -1;
-          tl.eventCallback("onUpdate", () => {
-            const idx = tl.time() < 1.6 ? 0 : Math.min(n - 1, Math.max(0, Math.floor(tl.time() - 1.4)));
-            if (idx !== last && now) { last = idx; now.textContent = String(idx + 1).padStart(2, "0"); }
-          });
+      /* 4. Counters: the headline figures count up when the strip scrolls into view */
+      $<HTMLElement>(".cnt").forEach((el) => {
+        const to = parseFloat(el.dataset.to ?? "0");
+        const dec = Number(el.dataset.dec ?? 0);
+        const o = { n: 0 };
+        el.textContent = (0).toFixed(dec);
+        ScrollTrigger.create({
+          trigger: el, start: "top 92%", once: true,
+          onEnter: () => gsap.to(o, { n: to, duration: 2.2, ease: "power2.out", onUpdate: () => { el.textContent = o.n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }); } }),
         });
-      }
+      });
 
       /* 5. Section transitions: content eases in, in small staggered batches */
-      const targets = $(".kicker, .sec h2, .reg h2, .lead, .fact, .card, .tile, .pillar, .tl li, .steps li, .ck li, .pair > div, .tbl-w, .stat, .finder, .plan, .faq details, .bar")
+      const targets = $(".kicker, .sec h2, .reg h2, .lead, .fact, .card, .tile, .life-i, .gal-item, .pillar, .tl li, .steps li, .ck li, .pair > div, .tbl-w, .stat, .finder, .plan, .faq details, .bar")
         .filter((el) => !inHeroOrMenu(el));
       // opacity (not autoAlpha): visibility:hidden would make keyboard Tab skip not-yet-revealed content
       gsap.set(targets, { opacity: 0, y: 34 });
@@ -195,7 +172,7 @@ export default function Animations() {
       ro.observe(document.body);
       document.fonts?.ready.then(refresh);
 
-      return () => { ac.abort(); ro.disconnect(); window.clearTimeout(t); mm.revert(); };
+      return () => { ac.abort(); ro.disconnect(); window.clearTimeout(t);  };
     },
     { scope, dependencies: [path], revertOnUpdate: true },
   );

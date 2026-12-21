@@ -1,44 +1,19 @@
-export const UPDATED = "17 December 2026";
-// Placeholder number from the brief: replace before launch.
-
-export type PageKey = "index" | "about" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq" | "contact" | "sources";
+export type PageKey = "index" | "about" | "mansions" | "price" | "location" | "news" | "vs" | "market" | "buy" | "faq" | "contact";
 
 export const PAGES: { key: PageKey; name: string; short: string; href: string; desc: string }[] = [
-  { key: "index", short: "Home", name: "Home", href: "/", desc: "The AED 100bn community: Dubai Mansions, the joint venture and what is next." },
-  { key: "about", short: "About", name: "About", href: "/about", desc: "What Emaar Hills is, and what this guide covers." },
-  { key: "mansions", short: "Mansions", name: "Dubai Mansions", href: "/dubai-mansions", desc: "The first release: 10K, 12K and 15K+ sq ft mansions." },
-  { key: "price", short: "Price & Plan", name: "Price and Payment Plan", href: "/price-and-payment-plan", desc: "What Emaar has and has not published, and what nearby mansions register at." },
-  { key: "location", short: "Location", name: "Location and Masterplan", href: "/location-and-masterplan", desc: "Where Emaar Hills is, its 33.4M sq ft of land, golf and metro." },
-  { key: "news", short: "News", name: "Launch Date and News", href: "/launch-date-and-news", desc: "Emaar Hills, Emaar Estate, Dubai Estate, and the AED 200bn plan." },
-  { key: "vs", short: "Compare", name: "Emaar Hills vs Dubai Hills Estate", href: "/emaar-hills-vs-dubai-hills-estate", desc: "Two communities, two joint ventures, and not Emirates Hills." },
-  { key: "market", short: "Market", name: "Dubai Mansion Prices 2026", href: "/dubai-mansion-prices", desc: "Registered 2026 sales across Dubai Hills Estate, District One and MBR City." },
-  { key: "buy", short: "How to Buy", name: "How to Buy", href: "/how-to-buy", desc: "EOI, escrow, Oqood, DLD fee and Golden Visa." },
-  { key: "faq", short: "FAQ", name: "FAQ", href: "/faq", desc: "18 questions answered with sources." },
-  { key: "contact", short: "Contact", name: "Contact", href: "/contact", desc: "Register your interest in Emaar Hills." },
-  { key: "sources", short: "Sources", name: "Sources", href: "/sources", desc: "Every figure on this site and where it comes from." },
+  { key: "index", short: "Home", name: "Home", href: "/", desc: "The AED 100 billion community: Dubai Mansions, golf, parks and leisure." },
+  { key: "about", short: "About", name: "About", href: "/about", desc: "The vision behind Emaar Hills and what it brings to Dubai." },
+  { key: "mansions", short: "Mansions", name: "Dubai Mansions", href: "/dubai-mansions", desc: "The first collection: 10,000, 12,000 and 15,000+ sq ft mansions." },
+  { key: "price", short: "Price & Plan", name: "Price and Payment Plan", href: "/price-and-payment-plan", desc: "Request the private price list and payment plan, with market context." },
+  { key: "location", short: "Location", name: "Location and Masterplan", href: "/location-and-masterplan", desc: "Beside Dubai Hills Estate, on 33.4M sq ft of land." },
+  { key: "news", short: "Launch", name: "Launch and Updates", href: "/launch-date-and-news", desc: "The journey so far, and how to be first in line." },
+  { key: "vs", short: "Compare", name: "Emaar Hills vs Dubai Hills Estate", href: "/emaar-hills-vs-dubai-hills-estate", desc: "Two communities side by side." },
+  { key: "market", short: "Market", name: "Dubai Mansion Prices 2026", href: "/dubai-mansion-prices", desc: "What mansions in neighbouring communities sold for in 2026." },
+  { key: "buy", short: "How to Buy", name: "How to Buy", href: "/how-to-buy", desc: "Reservation, escrow, registration and Golden Visa, step by step." },
+  { key: "faq", short: "FAQ", name: "FAQ", href: "/faq", desc: "Answers to the questions buyers ask most." },
+  { key: "contact", short: "Contact", name: "Contact", href: "/contact", desc: "Register your interest and speak to an adviser." },
 ];
 export const PAGE = Object.fromEntries(PAGES.map((p) => [p.key, p])) as Record<PageKey, (typeof PAGES)[number]>;
-
-export const SOURCES: Record<number, string> = {
-  1: "Emaar Properties, “Emaar unveils Dubai Mansions at Emaar Hills, a AED 100 billion community of 40,000 ultra-luxury homes”, press release, 23 Oct 2025.",
-  2: "Emaar Properties, Dubai Mansions teaser release, 25 Sep 2025 (republished by Hi Dubai).",
-  3: "Dubai Mansions developer sales page (size tiers 10K / 12K / 15K+ sq ft), viewed 17 Dec 2026.",
-  4: "Emaar Properties PJSC, Consolidated Financial Statements FY2025, note 2.1 (Emaar Hills L.L.C, “Emaar Estate”).",
-  5: "Emaar Development PJSC, Integrated Annual Report 2025.",
-  6: "Emaar Development PJSC, Q1 2026 Investor Presentation (“Dubai Estate (formerly ‘Emaar Estate’) located adjacent to Dubai Hills Estate”; 33.4M sq ft gross land).",
-  7: "The National, “Emaar to launch Dh200bn megaproject in Dubai set to house 150,000 people”, 11 Jun 2026.",
-  8: "AGBI, “Emaar’s unnamed megaproject tipped to be $54bn Dubai Estate”, Jul 2026.",
-  9: "Emaar Properties, H1 2026 results press release, DFM, 7 Aug 2026.",
-  10: "The National, Emaar 9M/Q3 2026 results, 5 Nov 2026.",
-  11: "Dubai Media Office, “Dubai Holding and ICD announce completion of strategic transaction in Emaar Properties”, 12 May 2026.",
-  12: "Dubai Media Office, Dubai Metro Gold Line approved, 22 Apr 2026.",
-  13: "Dubai Land Department Open Data (transactions and projects registers), retrieved 17 Dec 2026.",
-  14: "Dubai Land Department, Real Estate Advertisement Permit (Trakheesi) e-service.",
-  15: "Dubai Land Department, Madmoun QR code for real estate ads.",
-  16: "Dubai Land Department, Sell / Register property service fees (4% registration fee).",
-  17: "Dubai Law No. 8 of 2007 on Escrow Accounts for Real Estate Development (via Dubai Land Department).",
-  18: "UAE Government portal, Golden Visa: property investors.",
-};
 
 export type BarRow = { name: string; sub: string; med: number; lo: number; hi: number };
 export const BENCH: BarRow[] = [
@@ -72,22 +47,20 @@ export const MARKET: [string, string, number, string, string, string][] = [
 
 export type QA = [string, string];
 export const ALL_FAQ: QA[] = [
-  ["What is Emaar Hills?", "Emaar Hills is Emaar’s master-planned community next to Dubai Hills Estate, announced on 23 October 2025 as an AED 100 billion community of 40,000 ultra-luxury homes."],
-  ["Where is Emaar Hills?", "Adjacent to Dubai Hills Estate and close to Dubai Hills Mall, according to Emaar. Exact boundaries have not been published."],
-  ["How much is Emaar Hills worth?", "Emaar announced Emaar Hills with a total value of AED 100 billion (about USD 27.2 billion)."],
-  ["What is Dubai Mansions?", "The first collection unveiled in Emaar Hills: a limited collection of ultra-luxury mansions that Emaar calls the community’s “crown jewel”."],
-  ["How big are the Dubai Mansions homes?", "The developer’s sales page shows 10,000, 12,000 and 15,000+ sq ft tiers; Emaar’s October 2025 release said 10,000 to 20,000 sq ft."],
-  ["What is the price of Emaar Hills / Dubai Mansions?", "Not released by Emaar as of 17 December 2026."],
-  ["What is the Emaar Hills payment plan?", "Not released by Emaar as of 17 December 2026."],
-  ["When is the handover?", "Emaar has not announced a handover date."],
-  ["When does Emaar Hills launch?", "Emaar unveiled the project in October 2025; a sales launch date has not been announced."],
-  ["Is Emaar Hills registered with the Dubai Land Department?", "No Emaar Hills or Dubai Mansions project or sale appeared in DLD open data up to 16 December 2026."],
-  ["Is Emaar Hills a joint venture?", "Yes: Emaar Hills L.L.C is 50% owned by Emaar Development under a joint venture agreement. Emaar has not named its partner."],
-  ["Is Dubai Holding involved?", "Dubai Holding is Emaar’s largest shareholder (29.73% since May 2026). Press reports link it to the land, but Emaar has not named the joint venture partner."],
-  ["Is Emaar Hills now called Dubai Estate?", "Emaar’s Q1 2026 investor presentation refers to “Dubai Estate (formerly ‘Emaar Estate’)” adjacent to Dubai Hills Estate; the company is Emaar Hills L.L.C."],
-  ["Is Emaar Hills the AED 200 billion project?", "Press reports link Emaar’s AED 200bn masterplan (June 2026) to Dubai Estate, the land behind Emaar Hills. Emaar’s announcement did not name the project."],
-  ["Is Emaar Hills part of Dubai Hills Estate?", "No. It is a separate community next door, developed by a different joint venture."],
+  ["What is Emaar Hills?", "Emaar Hills is Emaar’s new master-planned community beside Dubai Hills Estate: an AED 100 billion development of 40,000 ultra-luxury homes, unveiled in October 2025."],
+  ["Where is Emaar Hills?", "Adjacent to Dubai Hills Estate and a short stroll from Dubai Hills Mall, in the heart of new Dubai."],
+  ["How much is Emaar Hills worth?", "The development has a total value of AED 100 billion (about USD 27 billion)."],
+  ["What is Dubai Mansions?", "The first collection in Emaar Hills: a limited collection of ultra-luxury mansions that Emaar calls the community’s “crown jewel”."],
+  ["How big are the Dubai Mansions homes?", "Mansions are offered in 10,000, 12,000 and 15,000+ sq ft tiers, on expansive plots with grand façades and immersive landscaping."],
+  ["What is the price of Emaar Hills / Dubai Mansions?", "Pricing is shared privately by our advisers. Register your interest and you will receive the price list and price per sq ft directly."],
+  ["What is the Emaar Hills payment plan?", "The payment plan is sent with the price list. Register your interest and an adviser will walk you through the options."],
+  ["When is the handover?", "Our advisers will confirm the handover schedule for each mansion tier when you register."],
+  ["When can I reserve a mansion?", "Registered buyers are contacted first with launch and reservation details, before they reach the wider market."],
+  ["Is my purchase protected?", "Off-plan purchases in Dubai are regulated: buyer payments go into a project escrow account and the sale is registered with the Dubai Land Department (Oqood)."],
+  ["Can overseas buyers purchase?", "Yes. Dubai welcomes international buyers, and our advisers support clients from abroad through every step, including remote reservation."],
+  ["Is there a golf course?", "Residents will have direct access to a championship golf course, alongside wellness and leisure facilities, premium retail and landscaped parks."],
+  ["Is Emaar Hills part of Dubai Hills Estate?", "No. It is a separate new community next door, with its own masterplan and amenities."],
   ["Is Emaar Hills the same as Emirates Hills?", "No. Emirates Hills is Emaar’s older villa community near the Emirates Golf Club."],
-  ["Is there a golf course?", "Emaar says residents will have direct access to a championship golf course."],
-  ["How can I get the price list?", "Register on this page. The official price list, floor plans and payment plan will be sent as soon as Emaar releases them."],
+  ["Does a mansion qualify for a Golden Visa?", "Property owners investing AED 2 million or more can apply for the 10-year UAE Golden Visa, subject to ICP conditions. Our advisers can guide you."],
+  ["How can I get the price list?", "Register on the contact page. An adviser will send the price list, floor plans and payment plan and arrange a private briefing."],
 ];

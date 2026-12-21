@@ -19,10 +19,11 @@ const LABELS: Record<string, string> = {
   size: "Mansion size",
   budget: "Budget (AED)",
   purpose: "Buying to",
+  country: "Country",
   source: "Source",
   receivedAt: "Received (Dubai time)",
 };
-const ORDER = ["name", "phone", "email", "size", "budget", "purpose", "source", "receivedAt"];
+const ORDER = ["name", "phone", "email", "size", "budget", "purpose", "country", "source", "receivedAt"];
 
 function dubaiTime(iso: string) {
   const d = new Date(iso);
