@@ -350,3 +350,10 @@ body{font-weight:400;color:#1f2a23}
 /* Placeholder colour behind every photo while it loads, so banners never look empty */
 .hero .slide,.page-hero .slide{background:var(--green-dk)}
 .full .frame{background:var(--green-dk)}
+
+/* Size diagram on phones and tablets: take the full column width (a centred auto-margin grid item shrank to zero and the drawing overlapped the list) */
+@media (max-width:1000px){
+  .plan>.tv{width:100%;justify-self:center}
+  .tv.has-photo{width:100%;max-width:520px;margin-inline:auto}
+  .tv:not(.has-photo)>svg{width:100%;max-width:460px;margin-inline:auto}
+}
