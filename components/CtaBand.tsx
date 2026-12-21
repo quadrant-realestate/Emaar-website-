@@ -57,7 +57,7 @@ export default function CtaBand() {
         <Link className="btn solid" href="/contact#register">Enquire</Link>
       </aside>
 
-      <Link className="sticky-cta" href="/contact#register">Register interest</Link>
+      <Link className={`sticky-cta${show ? " on" : ""}`} href="/contact#register" tabIndex={show ? 0 : -1} aria-hidden={!show}>Register interest</Link>
     </>
   );
 }
