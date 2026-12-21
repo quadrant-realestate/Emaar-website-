@@ -327,3 +327,26 @@ input[type=range]::-webkit-slider-runnable-track,input[type=range]::-moz-range-t
 
 /* Brochure form sits on a light band: typed and autofilled text must be dark */
 .bro-form .fld input,.bro-form .fld input:focus,.bro-form .fld input:-webkit-autofill,.bro-form .fld input:-webkit-autofill:focus{color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s}
+
+/* ===================== Speed and readability pass ===================== */
+/* Photo drift only on desktop with a mouse: phones and tablets stay still (smoother, cooler, longer battery) */
+@media not all and (hover:hover) and (pointer:fine) and (min-width:1001px){
+  .frame img,.gal-img img,.tile img{animation:none!important;will-change:auto}
+}
+.frame img,.gal-img img{will-change:auto}
+
+/* Readable type: heavier body weight, darker greys, larger and darker section labels */
+body{font-weight:400;color:#1f2a23}
+.lead{font-weight:400}
+:root{--muted:#4d5a50;--gold-dk:#7a6128}
+.kicker{font-size:12.5px;letter-spacing:.24em;font-weight:500;color:var(--gold-dk)}
+.cap,figcaption,.note{color:var(--muted);font-size:15px}
+.fact dt,.gal-cap i,.amen-i span,.life-i p{color:var(--muted)}
+.sec.stone{background:linear-gradient(180deg,rgba(214,204,180,.7),rgba(210,220,196,.55))}
+
+/* "More" opens on click and tap as well as hover and keyboard */
+.more.open .more-m{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+
+/* Placeholder colour behind every photo while it loads, so banners never look empty */
+.hero .slide,.page-hero .slide{background:var(--green-dk)}
+.full .frame{background:var(--green-dk)}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Band, Faq, PageHero } from "@/components/ui";
+import { Faq, Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -18,9 +18,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Band kicker="After handover" title="Life once the keys are yours" cols={1} shots={[
-        { name: "p-golf-links", alt: "Golf links with bunkers under a soft sky", cap: "After handover: golf on the doorstep" },
-      ]} />
+      <Full img="p-golf-links" alt="Golf links with bunkers under a soft sky" title="Life once the keys are yours" line="After handover: golf on the doorstep." />
 
       <section className="sec stone" style={{ paddingTop: 60 }}>
         <div className="wrap">

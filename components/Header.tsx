@@ -12,6 +12,7 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [hide, setHide] = useState(false);
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(false);
   const last = useRef(0);
   const openRef = useRef(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -39,7 +40,13 @@ export default function Header() {
     return () => document.removeEventListener("keydown", esc);
   }, [open]);
 
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => { setOpen(false); setMore(false); }, [path]);
+  useEffect(() => {
+    if (!more) return;
+    const off = (e: MouseEvent) => { if (!(e.target as Element).closest(".more")) setMore(false); };
+    document.addEventListener("click", off);
+    return () => document.removeEventListener("click", off);
+  }, [more]);
 
   return (
     <>
@@ -53,8 +60,8 @@ export default function Header() {
             {PAGES.filter((p) => TOP.includes(p.key) && p.key !== "contact").map((p) => (
               <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.short}</Link>
             ))}
-            <div className="more">
-              <button type="button" className="more-b" aria-haspopup="true">More</button>
+            <div className={`more${more ? " open" : ""}`}>
+              <button type="button" className="more-b" aria-haspopup="true" aria-expanded={more} onClick={() => setMore((m) => !m)}>More</button>
               <div className="more-m">
                 {PAGES.filter((p) => MORE.includes(p.key)).map((p) => (
                   <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.name}</Link>

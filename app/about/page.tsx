@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Frame, Band, PageHero } from "@/components/ui";
+import { Full, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Emaar Hills",
@@ -23,9 +23,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Band kicker="The setting" title="Luxury living in Dubai" cols={1} shots={[
-        { name: "p-pool-terrace", alt: "Contemporary villa terrace with a pool and glass walls", cap: "Ultra-luxury family homes on generous plots" },
-      ]} />
+      <Full img="p-spa-pool" alt="Private indoor spa pool with timber screens and soft lighting" title="Luxury living in Dubai" line="Ultra-luxury family homes on generous plots." />
 
       <section className="sec stone">
         <div className="wrap grid2">

@@ -91,8 +91,8 @@ button{font:inherit;color:inherit}
 .mask{display:block;overflow:hidden;padding-bottom:.08em}
 .mask>span{display:block;opacity:0}
 @keyframes rise{to{transform:none}}
-.hero .sub{max-width:520px;font-size:clamp(17px,1.4vw,21px);margin:34px 0 34px;opacity:0;animation:fadein 1.2s .9s ease forwards}
-.hero .acts{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadein 1.2s 1.15s ease forwards}
+.hero .sub{max-width:520px;font-size:clamp(17px,1.4vw,21px);margin:34px 0 34px;opacity:0;animation:fadein .6s .25s ease forwards}
+.hero .acts{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadein .6s .4s ease forwards}
 @keyframes fadein{to{opacity:1}}
 .hero-meta{position:absolute;right:var(--gutter);bottom:clamp(36px,6vw,84px);z-index:2;display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.14em}
 .hero-meta i{display:block;width:44px;height:1px;background:var(--line-lt);position:relative;overflow:hidden}

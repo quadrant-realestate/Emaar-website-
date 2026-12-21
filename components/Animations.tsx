@@ -21,7 +21,8 @@ export default function Animations() {
 
   /* Smooth scrolling, synced with ScrollTrigger */
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Smooth scrolling only on desktop with a mouse: on phones and tablets native scrolling is smoother and cheaper
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1001px)").matches) return;
     const l = new Lenis({ lerp: 0.1, anchors: true });
     lenis.current = l;
     l.on("scroll", ScrollTrigger.update);
@@ -69,7 +70,7 @@ export default function Animations() {
         const inner = mask.firstElementChild as HTMLElement;
         const split = SplitText.create(inner, { type: "words,chars" });
         gsap.set(inner, { opacity: 1 });
-        gsap.from(split.chars, { yPercent: 118, duration: 0.9, ease: "expo.out", stagger: 0.016, delay: 0.05 + i * 0.08 });
+        gsap.from(split.chars, { yPercent: 118, duration: 0.7, ease: "expo.out", stagger: 0.01, delay: i * 0.05 });
       });
 
       /* 2. Hero: image drifts, zooms and the copy eases away as you scroll out */
@@ -84,7 +85,7 @@ export default function Animations() {
       if (wide) $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
         const img = f.querySelector("img");
         const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: "top 88%", once: true } });
-        tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.7, ease: "expo.inOut" }, 0);
+        tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0);
         if (img) tl.fromTo(img, { scale: 1.35 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 0);
       });
       $("[data-par]").forEach((f) => {
@@ -134,10 +135,10 @@ export default function Animations() {
       const targets = $(".kicker, .sec h2, .reg h2, .lead, .fact, .card, .tile, .life-i, .gal-item, .pillar, .tl li, .steps li, .ck li, .pair > div, .tbl-w, .stat, .finder, .plan, .faq details, .bar")
         .filter((el) => !inHeroOrMenu(el));
       // opacity (not autoAlpha): visibility:hidden would make keyboard Tab skip not-yet-revealed content
-      gsap.set(targets, { opacity: 0, y: 34 });
+      gsap.set(targets, { opacity: 0, y: 20 });
       ScrollTrigger.batch(targets, {
         start: "top 90%", once: true,
-        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08, overwrite: true }),
+        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.06, overwrite: true }),
       });
 
       /* Price bars: bars, range lines and figures move with the scroll (scrubbed), staggered row by row */
