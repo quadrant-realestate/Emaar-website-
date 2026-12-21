@@ -109,9 +109,8 @@ body::after{right:-45vmax;bottom:-45vmax;background:radial-gradient(closest-side
 .green .btn{color:var(--paper);border-color:rgba(245,240,229,.7)}
 .green .btn:hover{color:var(--green-dk)}
 
-/* Photo frames: soft depth, arched tops on feature photos */
+/* Photo frames: soft depth, plain rectangles */
 .frame{background:var(--stone);box-shadow:0 34px 60px -38px rgba(20,42,31,.55)}
-.intro .frame,.feature .frame{border-radius:999px 999px 0 0}
 .cap,figcaption{color:var(--muted)}
 .band .frame,.mosaic .frame{box-shadow:0 30px 56px -36px rgba(20,42,31,.5)}
 
@@ -177,30 +176,17 @@ input[type=range]::-webkit-slider-runnable-track,input[type=range]::-moz-range-t
 .cta-band .acts{justify-content:center}
 .sticky-cta{display:none}
 
-/* Life at Emaar Hills: arched photo cards */
-.life{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,38px)}
-.life-img{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 0 0;background:var(--stone);box-shadow:0 30px 50px -34px rgba(20,42,31,.55)}
-.life-img img{object-fit:cover;transition:transform 1.4s var(--ease)}
-.life-i:hover .life-img img{transform:scale(1.06)}
-.life-i h3{margin:26px 0 8px;font-size:clamp(25px,2.2vw,32px)}
-.life-i p{margin:0;color:var(--muted);font-size:16px;max-width:30ch}
 
 /* Gallery: bento grid and viewer */
-/* Twelve photos on explicit areas so the grid never leaves gaps (see GALLERY in app/page.tsx) */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,13.4vw,210px);gap:clamp(10px,1.2vw,16px);grid-template-areas:"i1 i1 i2 i3" "i1 i1 i2 i5" "i4 i4 i6 i8" "i7 i7 i6 i8" "i9 i9 i10 i10" "i9 i9 i11 i11" "i12 i12 i12 i12"}
-.gal-item:nth-child(1){grid-area:i1}.gal-item:nth-child(2){grid-area:i2}.gal-item:nth-child(3){grid-area:i3}.gal-item:nth-child(4){grid-area:i4}
-.gal-item:nth-child(5){grid-area:i5}.gal-item:nth-child(6){grid-area:i6}.gal-item:nth-child(7){grid-area:i7}.gal-item:nth-child(8){grid-area:i8}
-.gal-item:nth-child(9){grid-area:i9}.gal-item:nth-child(10){grid-area:i10}.gal-item:nth-child(11){grid-area:i11}.gal-item:nth-child(12){grid-area:i12}
-.gal-item{position:relative;overflow:hidden;border:0;padding:0;margin:0;background:var(--stone);cursor:zoom-in;color:#fff;text-align:left;display:block;box-shadow:0 26px 44px -34px rgba(20,42,31,.55)}
-.gal-item img{object-fit:cover;transition:transform 1.2s var(--ease)}
-.gal-item:hover img,.gal-item:focus-visible img{transform:scale(1.06)}
-.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,18,0) 55%,rgba(12,26,18,.72));opacity:0;transition:opacity .5s}
-.gal-item:hover::after,.gal-item:focus-visible::after{opacity:1}
-.gal-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
-.gal-item:hover .gal-cap,.gal-item:focus-visible .gal-cap{opacity:1;transform:none}
-.gal-cap b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.8vw,26px);line-height:1.1}
-.gal-cap i{display:block;font-style:normal;font-size:13.5px;opacity:.9;margin-top:3px}
-@media (hover:none){.gal-item::after{opacity:1}.gal-cap{opacity:1;transform:none}.gal-cap i{display:none}.gal-cap{left:12px;right:12px;bottom:10px}.gal-cap b{font-size:18px}}
+/* Gallery: identical rectangular frames on a clean grid, caption underneath */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,56px) clamp(20px,2.4vw,36px)}
+.gal-item{display:block;border:0;padding:0;margin:0;background:none;color:inherit;text-align:left;cursor:zoom-in;font:inherit}
+.gal-img{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:0;background:var(--stone);box-shadow:0 30px 50px -34px rgba(20,42,31,.55)}
+.gal-img img{object-fit:cover}
+.gal-item:focus-visible{outline-offset:8px}
+.gal-cap{display:block;margin-top:24px}
+.gal-cap b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(23px,2.1vw,31px);line-height:1.1;color:var(--ink)}
+.gal-cap i{display:block;font-style:normal;margin-top:8px;color:var(--muted);font-size:16.5px;line-height:1.55;max-width:52ch}
 .lb{position:fixed;inset:0;z-index:300;background:rgba(10,20,14,.95);display:flex;flex-direction:column;animation:fadein .35s ease both;opacity:0}
 .lb-x{position:absolute;top:max(18px,env(safe-area-inset-top));right:var(--gutter);z-index:3;background:none;border:0;cursor:pointer;color:var(--paper);font:400 12px var(--sans);letter-spacing:.24em;padding:12px 0;min-height:44px}
 .lb-stage{position:relative;flex:1;margin:clamp(56px,8vh,84px) clamp(12px,4vw,72px) 0;min-height:0}
@@ -227,8 +213,7 @@ input[type=range]::-webkit-slider-runnable-track,input[type=range]::-moz-range-t
   .stats .wrap{grid-template-columns:1fr 1fr}
   .stat:nth-child(odd){border-left:0;padding-left:0}
   .stat:nth-child(n+3){border-top:1px solid rgba(245,240,229,.16)}
-  .life{grid-template-columns:1fr 1fr}
-  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,36vw,230px);grid-template-areas:"i1 i1" "i1 i1" "i2 i3" "i2 i5" "i4 i4" "i6 i8" "i6 i8" "i7 i7" "i9 i9" "i9 i9" "i10 i10" "i11 i11" "i12 i12"}
+  .gal{grid-template-columns:1fr}
   .intro .frame,.feature .frame{max-width:520px;margin-inline:auto;width:100%}
   .btn{padding:17px 26px}
   /* Sticky enquiry button on phones and tablets */
@@ -239,8 +224,9 @@ input[type=range]::-webkit-slider-runnable-track,input[type=range]::-moz-range-t
   body{font-size:16.5px}
   .stat b{font-size:clamp(28px,8.6vw,40px)}
   .stat span{font-size:11.5px;letter-spacing:.12em}
-  .life{grid-template-columns:1fr}
-  .life-img{aspect-ratio:4/3.4}
+  .gal{gap:34px}
+  .gal-cap{margin-top:16px}
+  .gal-cap b{font-size:24px}
   .lb-nav{width:44px;height:44px}
   .lb-txt span{display:none}
   .hero .acts .btn.solid{background:var(--gold)}
@@ -251,3 +237,92 @@ input[type=range]::-webkit-slider-runnable-track,input[type=range]::-moz-range-t
 
 .brand b{white-space:nowrap}
 @media (max-width:640px){.brand b{font-size:21px;letter-spacing:.22em}}
+
+/* Desktop: links are shown directly in the bar, no MENU button. The menu button stays for phones and tablets. */
+@media (min-width:1100px){
+  .top-nav{display:flex;align-items:center;gap:clamp(16px,1.7vw,30px);margin-left:auto;margin-right:clamp(18px,2vw,36px)}
+  .top-nav a{position:relative;text-decoration:none;white-space:nowrap;padding:8px 0;color:inherit}
+  .btn-menu{display:none}
+}
+.more{position:relative}
+.more-b{background:none;border:0;cursor:pointer;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:8px 0;color:inherit;display:flex;align-items:center;gap:8px}
+.more-b::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.more-m{position:absolute;right:-18px;top:100%;min-width:290px;padding:12px 0;background:rgba(14,28,20,.38);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.28);border-top:2px solid var(--gold-lt);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
+.more:hover .more-m,.more:focus-within .more-m{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+.top-nav .more-m a,.hdr.solid .top-nav .more-m a{display:block;padding:12px 24px;color:#fff;font-size:12px;opacity:1;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.top-nav .more-m a::after{display:none}
+.top-nav .more-m a:hover{background:rgba(255,255,255,.16)}
+.hdr.solid .more-m{background:rgba(29,58,44,.78)}
+
+/* ---------- Photo motion: slow up-and-down drift, and a lift + zoom + shadow on hover ---------- */
+@keyframes img-drift{from{transform:scale(1.09) translate3d(0,-1.6%,0)}to{transform:scale(1.09) translate3d(0,1.6%,0)}}
+.frame:not(.mapfig .frame) img,.gal-img img,.tile img{animation:img-drift 11s ease-in-out infinite alternate;will-change:transform}
+.band figure:nth-child(2n) .frame img,.mosaic figure:nth-child(2n) .frame img,.gal-item:nth-child(2n) .gal-img img,.tile:nth-child(2n) img{animation-duration:13s;animation-delay:-4s}
+.band figure:nth-child(3n) .frame img,.gal-item:nth-child(3n) .gal-img img{animation-duration:15s;animation-delay:-8s}
+.mapfig .frame img{animation:none}
+
+/* hover: image zooms (individual `scale` property composes with the drift), card lifts, shadow deepens */
+.frame,.gal-img,.tile{transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.frame img,.gal-img img,.tile img{transition:scale 1s var(--ease)}
+.frame:hover img,.gal-item:hover .gal-img img,.gal-item:focus-visible .gal-img img,.tile:hover img{scale:1.07}
+.frame:not(.mapfig .frame):hover,.gal-item:hover .gal-img,.gal-item:focus-visible .gal-img,.tile:hover{transform:translateY(-8px);box-shadow:0 44px 70px -30px rgba(20,42,31,.7)}
+.gal-item,.tile{cursor:pointer}
+.gal-item:hover .gal-cap b{color:var(--gold-dk)}
+.tile img{transform-origin:center}
+@media (prefers-reduced-motion:reduce){
+  .frame img,.gal-img img,.tile img{animation:none!important}
+  .frame:hover,.gal-item:hover .gal-img,.tile:hover{transform:none}
+}
+
+/* Text cards (home "Discover") */
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c4 .card{padding:38px 28px 42px}
+.cards.c4 .card:first-child{padding-left:0}
+@media (max-width:1000px){.cards.c4{grid-template-columns:1fr 1fr}.cards.c4 .card,.cards.c4 .card:first-child{padding:28px 0;border-left:0}}
+@media (max-width:640px){.cards.c4{grid-template-columns:1fr}}
+.page-hero:not(:has(.slides)){background:linear-gradient(135deg,var(--green-dk),var(--green) 60%,var(--green-2))}
+
+/* ---------- Fixed enquiry card (desktop) ---------- */
+.enq{position:fixed;right:clamp(16px,2vw,32px);bottom:clamp(16px,2vw,32px);z-index:90;width:300px;padding:24px 24px 26px;background:rgba(251,248,241,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:0 30px 60px -28px rgba(20,42,31,.55);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .5s,transform .6s var(--ease),visibility 0s .5s}
+.enq.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .6s var(--ease)}
+.enq small{display:block;font:400 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dk)}
+.enq b{display:block;margin:8px 0 4px;font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;color:var(--ink)}
+.enq span{display:block;font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:18px}
+.enq .btn{width:100%;justify-content:center;padding:15px 20px}
+.enq-x{position:absolute;top:6px;right:10px;background:none;border:0;cursor:pointer;font-size:22px;line-height:1;color:var(--muted);padding:6px}
+@media (max-width:1000px){.enq{display:none}}
+
+/* ---------- Amenity icons strip ---------- */
+.amen{border-bottom:1px solid var(--line)}
+.amen .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.amen-i{display:grid;gap:4px;justify-items:start;padding:clamp(28px,3.4vw,46px) clamp(14px,2vw,30px);border-left:1px solid var(--line);color:var(--gold-dk)}
+.amen-i:first-child{border-left:0;padding-left:0}
+.amen-i svg{margin-bottom:10px}
+.amen-i b{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.8vw,26px);color:var(--ink);line-height:1.15}
+.amen-i span{font-size:14.5px;color:var(--muted)}
+@media (max-width:1000px){.amen .wrap{grid-template-columns:1fr 1fr}.amen-i:nth-child(odd){border-left:0;padding-left:0}.amen-i:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- Brochure request band ---------- */
+.bro{padding:clamp(56px,7vw,104px) 0;background:linear-gradient(180deg,rgba(221,228,210,.55),rgba(226,218,198,.7))}
+.bro-g{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,100px);align-items:center}
+.bro h2{font-size:clamp(32px,3.8vw,54px)}
+.bro .lead{margin-top:20px}
+.bro-form{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:end}
+.bro-form .fld input{color:var(--ink);border-bottom-color:rgba(29,58,44,.4)}
+.bro-form .fld label{color:var(--text)}
+.bro-form .fld input:focus{border-color:var(--green)}
+.bro-form .fld input:focus+label,.bro-form .fld input:not(:placeholder-shown)+label{color:var(--gold-dk)}
+.bro-form .btn{grid-column:1/-1;justify-content:center}
+.bro-ok{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.3;margin:0}
+@media (max-width:1000px){.bro-g{grid-template-columns:1fr}}
+@media (max-width:640px){.bro-form{grid-template-columns:1fr}}
+.bro-form .btn{margin-top:14px}
+
+/* Tablets and phones: tall photos become landscape when the layout stacks, so they are not oversized or over-cropped */
+@media (max-width:1000px){
+  .frame.ratio-45{aspect-ratio:4/3}
+  .intro .frame,.feature .frame{max-width:none}
+}
+
+/* Brochure form sits on a light band: typed and autofilled text must be dark */
+.bro-form .fld input,.bro-form .fld input:focus,.bro-form .fld input:-webkit-autofill,.bro-form .fld input:-webkit-autofill:focus{color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s}

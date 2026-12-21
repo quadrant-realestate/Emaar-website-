@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame, Band, Faq, Mosaic, PageHero } from "@/components/ui";
+import { Band, Faq, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "How to Buy at Emaar Hills: Off-Plan Steps, Fees and Golden Visa",
@@ -9,17 +9,16 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="How to buy at Emaar Hills" sub="From registering interest to handover: the regulated off-plan path in Dubai." img="p-living-1" crumb="How to Buy" />
+      <PageHero title="How to buy at Emaar Hills" sub="From registering interest to handover: the regulated off-plan path in Dubai." img="d-pool-house" crumb="How to Buy" />
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The path</div><h2>Off-plan steps</h2><Frame name="d-creek-pier" alt="Pier at sunset with the Dubai skyline in the haze" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">The path</div><h2>Off-plan steps</h2></div>
           <p className="lead">Buying off-plan from Emaar in Dubai follows a regulated path: register interest, reserve at launch, sign the sales agreement, register with DLD (Oqood), pay instalments into the project escrow account, then handover.</p>
         </div>
       </section>
 
-      <Band kicker="After handover" title="Life once the keys are yours" cols={2} shots={[
-        { name: "p-mansion-pool", alt: "Contemporary villa terrace with a pool", cap: "After handover: pools and terraces" },
+      <Band kicker="After handover" title="Life once the keys are yours" cols={1} shots={[
         { name: "p-golf-links", alt: "Golf links with bunkers under a soft sky", cap: "After handover: golf on the doorstep" },
       ]} />
 
@@ -38,7 +37,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2><Frame name="d-metro-burj" alt="Dubai Metro train with Burj Khalifa in the distance" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">Stay safe</div><h2>Protect yourself</h2></div>
           <ul className="ck">
             <li>Only buy once the project is registered with the Dubai Land Department and has an escrow account.</li>
             <li>Check that any advert shows a valid DLD Trakheesi permit and Madmoun QR code.</li>
@@ -49,7 +48,7 @@ export default function Page() {
 
       <section className="sec stone">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2><Frame name="p-mall-atrium" alt="Luxury shopping gallery with a glass roof" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">Questions</div><h2>Buyer FAQ</h2></div>
           <Faq items={[
             ["Can foreigners buy at Emaar Hills?", "Yes. Foreign nationals can buy at Emaar Hills: it is a freehold community open to all nationalities."],
             ["What is the DLD fee on an off-plan purchase in Dubai?", "The Dubai Land Department charges a registration fee of 4% of the property value on purchases, payable when the sale is registered (Oqood for off-plan)."],
@@ -58,11 +57,6 @@ export default function Page() {
         </div>
       </section>
 
-      <Mosaic shots={[
-        { name: "d-handshake", alt: "Handshake across a desk with documents", cap: "Agreeing terms" },
-        { name: "d-sign-table", alt: "Signing documents at a table", cap: "Signing the agreement" },
-        { name: "d-office-2", alt: "Modern office meeting space", cap: "Meeting the adviser" },
-      ]} />
 
     </>
   );

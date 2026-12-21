@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PAGES } from "@/lib/content";
 
-const TOP = ["index", "about", "mansions", "price", "location", "faq", "contact"];
+const TOP = ["index", "mansions", "price", "location", "about", "contact"];
+const MORE = ["buy", "faq"];
 
 export default function Header() {
   const path = usePathname();
@@ -49,9 +50,18 @@ export default function Header() {
             <b>EMAAR HILLS</b>
           </Link>
           <nav className="top-nav" aria-label="Primary">
-            {PAGES.filter((p) => TOP.includes(p.key)).map((p) => (
+            {PAGES.filter((p) => TOP.includes(p.key) && p.key !== "contact").map((p) => (
               <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.short}</Link>
             ))}
+            <div className="more">
+              <button type="button" className="more-b" aria-haspopup="true">More</button>
+              <div className="more-m">
+                {PAGES.filter((p) => MORE.includes(p.key)).map((p) => (
+                  <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.name}</Link>
+                ))}
+              </div>
+            </div>
+            <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
           </nav>
           <div className="hdr-r">
             <Link className="btn small" href="/contact#register">Register interest</Link>

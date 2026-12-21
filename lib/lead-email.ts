@@ -43,9 +43,10 @@ function button(href: string, label: string, solid: boolean) {
 
 export function buildLeadEmail(lead: Record<string, string>) {
   const isNews = lead.type === "newsletter";
-  const title = isNews ? "Newsletter sign-up" : "New enquiry";
+  const isBrochure = lead.type === "brochure";
+  const title = isNews ? "Newsletter sign-up" : isBrochure ? "Brochure request" : "New enquiry";
   const who = lead.name || lead.email;
-  const subject = `Emaar Hills ${isNews ? "newsletter sign-up" : "enquiry"}: ${who}`;
+  const subject = `Emaar Hills ${isNews ? "newsletter sign-up" : isBrochure ? "brochure request" : "enquiry"}: ${who}`;
 
   const keys = ORDER.filter((k) => lead[k] && !(k === "name" && !isNews));
   const text = [title, who, "", ...keys.map((k) => `${LABELS[k]}: ${display(k, lead[k])}`)].join("\n");
@@ -84,7 +85,7 @@ export function buildLeadEmail(lead: Record<string, string>) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${STONE}">${rows}</table>
       </td></tr>
       <tr><td style="padding:26px 32px 8px">${actions}</td></tr>
-      ${isNews ? "" : `<tr><td style="padding:6px 32px 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${MUTED}">The visitor ticked the box agreeing to be contacted about Emaar Hills by phone or email.</td></tr>`}
+      ${isNews || isBrochure ? "" : `<tr><td style="padding:6px 32px 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${MUTED}">The visitor ticked the box agreeing to be contacted about Emaar Hills by phone or email.</td></tr>`}
       <tr><td style="padding:28px 32px 30px;font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED}">Sent from the Emaar Hills website enquiry form.</td></tr>
     </table>
   </td></tr>

@@ -14,13 +14,13 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Where it is</div><h2>Beside Dubai Hills Estate</h2><Frame name="p-villa-garden" alt="Landscaped garden with a lawn and stepping stones" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">Where it is</div><h2>Beside Dubai Hills Estate</h2><Frame name="d-golfer" alt="Golfer driving off the tee on a manicured fairway" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
           <div className="prose">
             <p className="lead">Emaar Hills sits next to Dubai Hills Estate, within walking distance of the community and close to Dubai Hills Mall, in one of the most connected parts of new Dubai.</p>
             <p>The land covers 33.4 million sq ft, giving the masterplan room for generous plots, parks, golf and retail.</p>
             <dl className="facts" style={{ marginTop: 34 }}>
               <div className="fact"><dt>Neighbour</dt><dd>Adjacent to Dubai Hills Estate</dd></div>
-              <div className="fact"><dt>Nearest mall</dt><dd>Dubai Hills Mall, “just a stroll” away</dd></div>
+              <div className="fact"><dt>Nearest mall</dt><dd>Dubai Hills Mall, a short stroll away</dd></div>
               <div className="fact"><dt>Area</dt><dd>Directly behind Dubai Hills Estate, towards Global Village</dd></div>
             </dl>
           </div>
@@ -28,9 +28,9 @@ export default function Page() {
       </section>
 
       <Band kicker="Around the city" title="Dubai within reach" cols={3} shots={[
-        { name: "p-palm-aerial", alt: "Aerial view of Palm Jumeirah and the Dubai coastline", cap: "Dubai coast and the Palm" },
-        { name: "p-marina-aerial", alt: "Dubai Marina from above with yachts", cap: "Dubai Marina from above" },
-        { name: "p-marina-dusk", alt: "Dubai Marina towers at sunset", cap: "Dubai Marina at sunset" },
+        { name: "d-downtown-burj", alt: "Burj Khalifa and Downtown Dubai under a bright sky", cap: "Downtown Dubai" },
+        { name: "d-metro-burj", alt: "Dubai Metro train with the Burj Khalifa in the distance", cap: "The Dubai Metro" },
+        { name: "d-skyline-sunset-roads", alt: "Dubai skyline and highways at sunrise", cap: "The city at sunrise" },
       ]} />
 
       <section className="sec stone">
@@ -53,11 +53,11 @@ export default function Page() {
         </div>
       </section>
 
-      <Full img="d-downtown-burj" alt="Burj Khalifa rising above Downtown Dubai" title="Dubai, close by" line="Downtown Dubai, Dubai Marina and Expo City appear on the regional map above." />
+      <Full img="p-skyline-museum" alt="Dubai skyline beside the Museum of the Future" title="Dubai, close by" line="Downtown Dubai, Dubai Marina and Expo City are within easy reach." />
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">The masterplan</div><h2>Key figures</h2><Frame name="d-dunes-1" alt="Desert dunes under a clear sky" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">The masterplan</div><h2>Key figures</h2></div>
           <div>
             <dl className="facts" style={{ margin: 0 }}>
               <div className="fact"><dt>Gross land area</dt><dd>33.4M sq ft (about 3.1 km²)</dd></div>
@@ -73,7 +73,7 @@ export default function Page() {
 
       <section className="sec">
         <div className="wrap grid2">
-          <div><div className="kicker">Questions</div><h2>Location FAQ</h2><Frame name="d-burj-arab-aerial" alt="Aerial view of the Dubai coastline and Burj Al Arab" ratio="ratio-43" par style={{ marginTop: 36 }} sizes="(max-width:1000px) 100vw, 38vw" /></div>
+          <div><div className="kicker">Questions</div><h2>Location FAQ</h2></div>
           <Faq items={[
             ["How big is Emaar Hills?", "The land covers 33.4 million sq ft, home to 40,000 residences, a championship golf course, parks, retail and leisure."],
             ["Does Emaar Hills have a golf course?", "Yes. Residents will have direct access to a championship golf course."],

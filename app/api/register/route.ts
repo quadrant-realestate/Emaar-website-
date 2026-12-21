@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
 
-  const type = body.type === "newsletter" ? "newsletter" : "register";
+  const type = body.type === "newsletter" ? "newsletter" : body.type === "brochure" ? "brochure" : "register";
   const lead = {
     type,
     name: clean(body.name),
@@ -43,6 +43,8 @@ export async function POST(req: Request) {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))
     return NextResponse.json({ error: "A valid email is required." }, { status: 422 });
+  if (type === "brochure" && !lead.name)
+    return NextResponse.json({ error: "Name is required." }, { status: 422 });
   if (type === "register" && (!lead.name || lead.phone.length < 6))
     return NextResponse.json({ error: "Name and phone are required." }, { status: 422 });
 

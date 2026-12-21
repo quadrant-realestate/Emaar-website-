@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type GalleryItem = { img: string; alt: string; title: string; line: string; size?: "wide" | "tall" | "big" };
+export type GalleryItem = { img: string; alt: string; title: string; line: string; };
 
 /**
  * Photo gallery: a bento grid of lazy-loaded images that opens into a full-screen viewer
@@ -39,11 +39,11 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
           <button
             key={it.img}
             type="button"
-            className={`gal-item${it.size ? ` ${it.size}` : ""}`}
+            className="gal-item"
             aria-label={`Open photo: ${it.title}`}
             onClick={(e) => { opener.current = e.currentTarget; setAt(i); }}
           >
-            <Image src={`/assets/${it.img}.jpg`} alt={it.alt} fill sizes={it.size === "big" || it.size === "wide" ? "(max-width:700px) 100vw, 50vw" : "(max-width:700px) 50vw, 25vw"} quality={75} />
+            <span className="gal-img"><Image src={`/assets/${it.img}.jpg`} alt={it.alt} fill sizes="(max-width:1000px) 100vw, 48vw" quality={75} /></span>
             <span className="gal-cap"><b>{it.title}</b><i>{it.line}</i></span>
           </button>
         ))}

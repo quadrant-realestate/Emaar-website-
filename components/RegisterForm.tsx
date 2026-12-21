@@ -53,6 +53,27 @@ export default function RegisterForm() {
   );
 }
 
+/** Compact "request the brochure" form: name and email, sent to the team as a brochure request. */
+export function BrochureForm() {
+  const id = useId();
+  const [state, setState] = useState<State>("idle");
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = e.currentTarget;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    setState("sending");
+    try { await send({ type: "brochure", ...Object.fromEntries(new FormData(f)) }); setState("sent"); } catch { setState("error"); }
+  }
+  if (state === "sent") return <p className="bro-ok" role="status">Thank you. Your brochure and floor plans will be sent to your email shortly.</p>;
+  return (
+    <form className="bro-form" onSubmit={onSubmit} aria-label="Request the Emaar Hills brochure">
+      <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>Full name</label></div>
+      <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>Email</label></div>
+      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : state === "error" ? "Try again" : "Send me the brochure"}</button>
+    </form>
+  );
+}
+
 export function NewsletterForm() {
   const [state, setState] = useState<State>("idle");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

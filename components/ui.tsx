@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarRow, PAGE, PageKey, QA } from "@/lib/content";
-import RegisterForm from "./RegisterForm";
+import { PAGE, PageKey, QA } from "@/lib/content";
+import RegisterForm, { BrochureForm } from "./RegisterForm";
 
-export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority }: { name: string; alt: string; sizes?: string; priority?: boolean }) => (
-  <Image src={name.includes(".") ? `/assets/${name}` : `/assets/${name}.jpg`} alt={alt} fill sizes={sizes} priority={priority} quality={75} />
+export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority, hq }: { name: string; alt: string; sizes?: string; priority?: boolean; hq?: boolean }) => (
+  <Image src={name.includes(".") ? `/assets/${name}` : `/assets/${name}.jpg`} alt={alt} fill sizes={sizes} priority={priority} quality={hq ? 92 : 75} />
 );
 
 /** Image frame with clip reveal (and optional parallax) driven by <Motion/> */
-export const Frame = ({ name, alt, ratio = "ratio-45", par = false, sizes, style }: { name: string; alt: string; ratio?: string; par?: boolean; sizes?: string; style?: React.CSSProperties }) => (
+export const Frame = ({ name, alt, ratio = "ratio-45", par = false, sizes, style, hq }: { name: string; alt: string; ratio?: string; par?: boolean; sizes?: string; style?: React.CSSProperties; hq?: boolean }) => (
   <div className={`frame r ${ratio}`} data-par={par ? "" : undefined} style={style}>
-    {par ? <div className="par"><Pic name={name} alt={alt} sizes={sizes} /></div> : <Pic name={name} alt={alt} sizes={sizes} />}
+    {par ? <div className="par"><Pic name={name} alt={alt} sizes={sizes} hq={hq} /></div> : <Pic name={name} alt={alt} sizes={sizes} hq={hq} />}
   </div>
 );
 
@@ -76,27 +76,6 @@ export const Faq = ({ items }: { items: QA[] }) => (
   </div>
 );
 
-export const Bars = ({ rows }: { rows: BarRow[] }) => {
-  const scale = 75;
-  return (
-    <>
-      <div className="bars">
-        {rows.map((r) => (
-          <div className="bar" key={r.name}>
-            <div className="nm">{r.name}<small>{r.sub}</small></div>
-            <div className="tr">
-              <div className="md" style={{ width: `${(r.med / scale) * 100}%` }} />
-              <div className="rg" style={{ left: `${(r.lo / scale) * 100}%`, width: `${((r.hi - r.lo) / scale) * 100}%` }} />
-            </div>
-            <div className="v">{r.med}M</div>
-          </div>
-        ))}
-      </div>
-      <div className="legend"><span><i className="k1" />Median price per home (AED)</span><span><i className="k2" />Range, lowest to highest</span></div>
-    </>
-  );
-};
-
 export const Keep = ({ keys }: { keys: PageKey[] }) => (
   <section className="sec tight">
     <div className="wrap">
@@ -108,6 +87,20 @@ export const Keep = ({ keys }: { keys: PageKey[] }) => (
           </Link>
         ))}
       </div>
+    </div>
+  </section>
+);
+
+/** Lower-commitment lead capture: name and email for the brochure and floor plans. */
+export const Brochure = () => (
+  <section className="bro">
+    <div className="wrap bro-g">
+      <div>
+        <div className="kicker">Brochure</div>
+        <h2>Not ready to call yet?</h2>
+        <p className="lead">Request the Emaar Hills brochure and floor plans and we will send them straight to your inbox.</p>
+      </div>
+      <BrochureForm />
     </div>
   </section>
 );

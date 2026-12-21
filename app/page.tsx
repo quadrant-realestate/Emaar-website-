@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Gallery, { GalleryItem } from "@/components/Gallery";
-import { Frame, Pic, Register } from "@/components/ui";
+import { Brochure, Frame, Register } from "@/components/ui";
 
 const STATS: { to: number; dec?: number; pre?: string; suf: string; label: string }[] = [
   { to: 100, pre: "AED ", suf: "bn", label: "Total development value" },
@@ -10,40 +10,37 @@ const STATS: { to: number; dec?: number; pre?: string; suf: string; label: strin
   { to: 10000, suf: "+", label: "Sq ft mansions, first release" },
 ];
 
-const LIFE = [
-  { img: "b0", title: "Championship golf", line: "Direct access to a championship course on your doorstep." },
-  { img: "a0", title: "Landscaped parks", line: "A network of green space for walking, cycling and play." },
-  { img: "b1", title: "Premium retail", line: "Cafés, dining and Dubai Hills Mall just a stroll away." },
-  { img: "b3", title: "Wellness and leisure", line: "Pools, spas and clubs designed for everyday resort living." },
+const CARDS = [
+  { href: "/dubai-mansions", title: "Dubai Mansions", line: "The first collection, from 10,000 sq ft." },
+  { href: "/location-and-masterplan", title: "Location", line: "Beside Dubai Hills Estate and Dubai Hills Mall." },
+  { href: "/price-and-payment-plan", title: "Price and plan", line: "Request the private price list and payment plan." },
+  { href: "/how-to-buy", title: "How to buy", line: "The off-plan path, step by step." },
 ];
 
-const TILES = [
-  { href: "/dubai-mansions", img: "p-mansion-night", title: "Dubai Mansions", line: "The first collection, from 10,000 sq ft" },
-  { href: "/location-and-masterplan", img: "p-skyline-dawn", title: "Location", line: "Beside Dubai Hills Estate" },
-  { href: "/price-and-payment-plan", img: "p-villa-glass-dusk", title: "Price and plan", line: "Request the private price list" },
-  { href: "/how-to-buy", img: "p-living-1", title: "How to buy", line: "The off-plan path, step by step" },
+const ICON = { width: 34, height: 34, viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 1.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+const AMEN: { icon: React.ReactNode; t: string; d: string }[] = [
+  { t: "Championship golf", d: "Direct course access", icon: <svg {...ICON}><path d="M10 28V4l12 6-12 6" /><ellipse cx="14" cy="28" rx="8" ry="2" /></svg> },
+  { t: "Landscaped parks", d: "Green space throughout", icon: <svg {...ICON}><path d="M16 29V14" /><path d="M16 14c-6 0-9-4-9-9 6 0 9 3 9 9Zm0 0c6 0 9-4 9-9-6 0-9 3-9 9Z" /><path d="M9 29h14" /></svg> },
+  { t: "Dubai Hills Mall", d: "Just a stroll away", icon: <svg {...ICON}><path d="M6 11h20l-1.5 17h-17L6 11Z" /><path d="M11 11V9a5 5 0 0 1 10 0v2" /></svg> },
+  { t: "Wellness and leisure", d: "Pools, spas and clubs", icon: <svg {...ICON}><path d="M3 22c3 0 3 2 6.5 2s3.5-2 6.5-2 3.5 2 6.500 2S26 22 29 22" /><path d="M9 18V8a3 3 0 0 1 6 0M17 18V8a3 3 0 0 1 6 0" /></svg> },
 ];
 
 const GALLERY: GalleryItem[] = [
-  { img: "b0", alt: "Championship golf fairway with a lake and the Dubai skyline", title: "Championship golf", line: "Fairways framed by the skyline", size: "big" },
-  { img: "g-clubhouse", alt: "Sandstone clubhouse with deep arched verandas and palms", title: "The clubhouse", line: "Arches, verandas and manicured lawns", size: "tall" },
-  { img: "b3", alt: "Resort-style pool with cabanas and palms at golden hour", title: "Resort pools", line: "Water, shade and space to unwind" },
-  { img: "g-aerial-community", alt: "Aerial view of a landscaped villa community with the skyline behind", title: "The community", line: "Tree-lined streets and private gardens", size: "wide" },
-  { img: "a0", alt: "Landscaped park with families walking along paths", title: "Parks and walks", line: "Green space at the heart of daily life" },
-  { img: "b1", alt: "Tree-lined retail promenade with cafés", title: "The promenade", line: "Dining and retail in the shade", size: "tall" },
-  { img: "g-boulevard-sunrise", alt: "Palm-lined boulevard at sunrise with the Burj Khalifa in the distance", title: "Boulevards", line: "Sunrise over a palm-lined avenue", size: "wide" },
-  { img: "b2", alt: "Padel courts and a clubhouse among the villas", title: "Active living", line: "Courts, paths and clubs for every day", size: "wide" },
-  { img: "p-mansion-night", alt: "Contemporary mansion lit at night", title: "Dubai Mansions", line: "Architecture made for evenings", size: "big" },
-  { img: "p-mansion-pool", alt: "Mansion terrace with a pool", title: "Private terraces", line: "Pools and loggias at home", size: "wide" },
-  { img: "p-mansion-hall", alt: "Double-height living hall with a fireplace", title: "Grand interiors", line: "Double-height living halls", size: "wide" },
-  { img: "p-skyline-dawn", alt: "Dubai skyline at dawn", title: "Dubai, close by", line: "The city within easy reach", size: "wide" },
+  { img: "b0", alt: "Championship golf fairway with a lake and the Dubai skyline", title: "Championship golf", line: "Direct access to a championship course on your doorstep." },
+  { img: "a0", alt: "Landscaped park with families walking along paths", title: "Landscaped parks", line: "A network of green space for walking, cycling and play." },
+  { img: "b1", alt: "Tree-lined retail promenade with cafés", title: "Premium retail", line: "Cafés, dining and Dubai Hills Mall just a stroll away." },
+  { img: "b3", alt: "Resort-style pool with cabanas and palms at golden hour", title: "Wellness and leisure", line: "Pools, spas and clubs designed for everyday resort living." },
+  { img: "g-clubhouse", alt: "Sandstone clubhouse with deep arched verandas and palms", title: "The clubhouse", line: "Arches, verandas and manicured lawns." },
+  { img: "g-aerial-community", alt: "Aerial view of a landscaped villa community with the skyline behind", title: "The community", line: "Tree-lined streets and private gardens." },
+  { img: "g-boulevard-sunrise", alt: "Palm-lined boulevard at sunrise with the Burj Khalifa in the distance", title: "Palm-lined boulevards", line: "Sunrise over a landscaped avenue." },
+  { img: "b2", alt: "Padel courts and a clubhouse among the villas", title: "Active living", line: "Courts, paths and clubs for every day." },
 ];
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroSlides images={["p-golf-fairway", "p-mansion-dusk", "p-villas-aerial"]} />
+        <HeroSlides images={["p-golf-fairway", "p-mansion-dusk"]} />
         <div className="wrap hero-in">
           <div className="crumbs">DUBAI · EMAAR · A NEW CHAPTER</div>
           <h1><span className="mask"><span>Emaar</span></span><span className="mask"><span>Hills</span></span></h1>
@@ -67,6 +64,14 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="amen">
+        <div className="wrap">
+          {AMEN.map((a) => (
+            <div className="amen-i" key={a.t}>{a.icon}<b>{a.t}</b><span>{a.d}</span></div>
+          ))}
+        </div>
+      </section>
+
       <section className="sec">
         <div className="wrap grid2 rev intro">
           <div className="prose">
@@ -76,13 +81,13 @@ export default function Home() {
             <p>Its first release, Dubai Mansions, is a limited collection of homes from 10,000 sq ft, designed with timeless architecture, expansive plots and immersive landscaping.</p>
             <div className="acts"><Link className="btn solid" href="/contact#register">Register interest</Link><Link className="link" href="/about">Read the vision</Link></div>
           </div>
-          <Frame name="g-aerial-community" alt="Aerial view of a landscaped villa community with tree-lined roads and the city skyline behind" ratio="ratio-45" par sizes="(max-width:1000px) 100vw, 50vw" />
+          <Frame name="p-villas-aerial" alt="Aerial view of luxury villas among palms, gardens and a lagoon" ratio="ratio-45" par hq sizes="100vw" />
         </div>
       </section>
 
       <section className="sec green feature">
         <div className="wrap grid2 eq">
-          <Frame name="p-mansion-entrance" alt="Grand mansion entrance with a reflecting water feature and landscaped lawn" ratio="ratio-45" par sizes="(max-width:1000px) 100vw, 50vw" />
+          <Frame name="p-villa-cube" alt="Contemporary white villa with floor-to-ceiling glass and an infinity pool" ratio="ratio-45" par hq sizes="100vw" />
           <div className="prose">
             <div className="kicker">The first collection</div>
             <h2>Dubai Mansions</h2>
@@ -93,29 +98,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="gallery">
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
             <div><div className="kicker">Life at Emaar Hills</div><h2>Resort living, every day</h2></div>
-            <p className="lead">Golf, parks, premium retail and leisure are woven into the masterplan, so the best of Dubai is a short walk from your front door.</p>
-          </div>
-          <div className="life">
-            {LIFE.map((l) => (
-              <article className="life-i" key={l.title}>
-                <div className="life-img"><Pic name={l.img} alt="" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 25vw" /></div>
-                <h3>{l.title}</h3>
-                <p>{l.line}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec stone" id="gallery">
-        <div className="wrap">
-          <div className="head grid2" style={{ marginBottom: 46 }}>
-            <div><div className="kicker">Gallery</div><h2>A glimpse of the lifestyle</h2></div>
-            <p className="lead">Tap any photo to view it full screen. Images are illustrative and show the lifestyle and setting of Emaar Hills.</p>
+            <p className="lead">Golf, parks, premium retail and leisure are woven into the masterplan, so the best of Dubai is a short walk from your front door. Tap any photo to view it full screen.</p>
           </div>
           <Gallery items={GALLERY} />
         </div>
@@ -124,16 +111,17 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <div className="head"><div className="kicker">Explore</div><h2>Discover Emaar Hills</h2></div>
-          <div className="tiles">
-            {TILES.map((t) => (
-              <Link className="tile" href={t.href} key={t.href}>
-                <Pic name={t.img} alt="" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 25vw" />
-                <span className="tile-cap"><b>{t.title}</b><i>{t.line}</i></span>
+          <div className="cards c4">
+            {CARDS.map((c) => (
+              <Link className="card" href={c.href} key={c.href}>
+                <h3>{c.title}</h3><p>{c.line}</p><span className="go">READ MORE</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
+      <Brochure />
 
       <Register />
     </>

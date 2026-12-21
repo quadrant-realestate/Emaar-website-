@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Faq, Frame, Full, Mosaic, PageHero } from "@/components/ui";
+import { Faq, Frame, PageHero } from "@/components/ui";
 import { ALL_FAQ } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -26,13 +26,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Full img="d-dunes-glow" alt="Desert dunes glowing at sunset" title="Questions answered" line="Still curious? An adviser is one message away." />
 
-      <Mosaic shots={[
-        { name: "d-bath-1", alt: "Spa-style bathroom with a freestanding bath", cap: "Spa-style bathrooms" },
-        { name: "d-bed-2", alt: "Master bedroom with an upholstered bed", cap: "Generous bedrooms" },
-        { name: "d-pool-blue", alt: "Resort-style swimming pool with sun loungers", cap: "Pools and terraces" },
-      ]} />
     </>
   );
 }
