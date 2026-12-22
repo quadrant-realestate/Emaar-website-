@@ -1,18 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Jost } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import CtaBand from "@/components/CtaBand";
-import Animations from "@/components/Animations";
-import Intro from "@/components/Intro";
-import Cursor from "@/components/Cursor";
-import HeroPrefetch from "@/components/HeroPrefetch";
+import SiteShell from "@/components/SiteShell";
 import "lenis/dist/lenis.css";
-import "./globals.css";
-import "./luxe.css";
-import "./premium.css";
-import "./light.css";
-import "./dark-panels.css";
+import "../globals.css";
+import "../luxe.css";
+import "../premium.css";
+import "../light.css";
+import "../dark-panels.css";
 
 // Same type pairing as almarkaz.quadrant.ae: Jost for headings, Inter for body text.
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-inter", display: "swap" });
@@ -31,16 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jost.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}` }} />
-        <noscript><style>{`.mask>span{opacity:1!important}.frame.r{clip-path:none!important}.bar .md{transform:none!important}`}</style></noscript>
-        <Intro />
-        <Header />
-        <main id="main">{children}</main>
-        <CtaBand />
-        <Footer />
-        <Animations />
-        <Cursor />
-        <HeroPrefetch />
+        <SiteShell lang="en">{children}</SiteShell>
       </body>
     </html>
   );

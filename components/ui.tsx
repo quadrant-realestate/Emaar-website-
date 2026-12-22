@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PAGE, PageKey, QA } from "@/lib/content";
+import { pageFor, PageKey, QA } from "@/lib/content";
+import { href, Lang, UI } from "@/lib/i18n";
 import RegisterForm, { BrochureForm } from "./RegisterForm";
 
 export const Pic = ({ name, alt, sizes = "(max-width:1000px) 100vw, 50vw", priority, hq }: { name: string; alt: string; sizes?: string; priority?: boolean; hq?: boolean }) => (
@@ -76,14 +77,14 @@ export const Faq = ({ items }: { items: QA[] }) => (
   </div>
 );
 
-export const Keep = ({ keys }: { keys: PageKey[] }) => (
+export const Keep = ({ keys, lang = "en" }: { keys: PageKey[]; lang?: Lang }) => (
   <section className="sec tight">
     <div className="wrap">
-      <div className="head"><h2>Keep reading</h2></div>
+      <div className="head"><h2>{UI[lang].keepReading}</h2></div>
       <div className="cards">
         {keys.map((k) => (
-          <Link className="card" href={PAGE[k].href} key={k}>
-            <h3>{PAGE[k].name}</h3><p>{PAGE[k].desc}</p><span className="go">READ MORE</span>
+          <Link className="card" href={pageFor(lang, k).href} key={k}>
+            <h3>{pageFor(lang, k).name}</h3><p>{pageFor(lang, k).desc}</p><span className="go">{UI[lang].readMore}</span>
           </Link>
         ))}
       </div>
@@ -92,30 +93,28 @@ export const Keep = ({ keys }: { keys: PageKey[] }) => (
 );
 
 /** Lower-commitment lead capture: name and email for the brochure and floor plans. */
-export const Brochure = () => (
+export const Brochure = ({ lang = "en" }: { lang?: Lang }) => (
   <section className="bro">
     <div className="wrap bro-g">
       <div>
-        <div className="kicker">Brochure</div>
-        <h2>Not ready to call yet?</h2>
-        <p className="lead">Request the Emaar Hills brochure and floor plans and we will send them straight to your inbox.</p>
+        <div className="kicker">{UI[lang].broKicker}</div>
+        <h2>{UI[lang].broTitle}</h2>
+        <p className="lead">{UI[lang].broLead}</p>
       </div>
       <BrochureForm />
     </div>
   </section>
 );
 
-export const Register = () => (
+export const Register = ({ lang = "en" }: { lang?: Lang }) => (
   <section className="sec reg" id="register">
     <div className="wrap reg-g">
       <div>
-        <div className="kicker">Private enquiry</div>
-        <h2>Request the price list</h2>
-        <p className="lead">Leave your details and a senior adviser will contact you personally with the price list, payment plan, floor plans and handover schedule, and arrange a private briefing at a time that suits you, wherever you are in the world.</p>
+        <div className="kicker">{UI[lang].regKicker}</div>
+        <h2>{UI[lang].regTitle}</h2>
+        <p className="lead">{UI[lang].regLead}</p>
         <ul className="reg-pts">
-          <li>Priority access ahead of the wider market</li>
-          <li>Personal guidance for overseas buyers</li>
-          <li>No obligation, handled in confidence</li>
+          {UI[lang].regPts.map((t) => <li key={t}>{t}</li>)}
         </ul>
       </div>
       <div><RegisterForm /></div>
@@ -123,14 +122,14 @@ export const Register = () => (
   </section>
 );
 
-export const PageHero = ({ title, sub, img, crumb }: { title: string; sub: string; img: string; crumb: string }) => (
+export const PageHero = ({ title, sub, img, crumb, lang = "en" }: { title: string; sub: string; img: string; crumb: string; lang?: Lang }) => (
   <section className="hero page-hero">
     <div className="slides"><div className="slide on"><Image src={`/hero/${img}.webp`} alt="" fill sizes="100vw" unoptimized priority /></div></div>
     <div className="wrap hero-in">
-      <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>{crumb}</div>
+      <div className="crumbs"><Link href={href(lang, "/")}>{lang === "ar" ? "إعمار هيلز" : "Emaar Hills"}</Link><span>/</span>{crumb}</div>
       <h1><span className="mask"><span>{title}</span></span></h1>
       <p className="sub">{sub}</p>
-      <div className="acts"><Link className="btn solid" href="/contact#register">Register interest</Link></div>
+      <div className="acts"><Link className="btn solid" href={href(lang, "/contact#register")}>{UI[lang].registerInterest}</Link></div>
     </div>
   </section>
 );

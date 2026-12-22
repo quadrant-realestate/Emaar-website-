@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PRICE_FROM } from "@/lib/content";
+import { href, langOf, UI } from "@/lib/i18n";
 
 /**
  * Enquiry tools on every page: a closing band, a sticky button on phones, and on desktop a small card
@@ -10,6 +11,8 @@ import { PRICE_FROM } from "@/lib/content";
  */
 export default function CtaBand() {
   const path = usePathname();
+  const lang = langOf(path);
+  const T = UI[lang];
   const [show, setShow] = useState(false);
   const [closed, setClosed] = useState(false);
   const [onForm, setOnForm] = useState(false);
@@ -34,30 +37,31 @@ export default function CtaBand() {
     return () => io.disconnect();
   }, [path]);
 
-  if (path === "/contact" || path === "/thank-you") return null;
+  const home = href(lang, "/");
+  if (path === href(lang, "/contact") || path === href(lang, "/thank-you")) return null;
   return (
     <>
-      {path !== "/" && <section className="cta-band">
+      {path !== home && <section className="cta-band">
         <div className="wrap">
-          <div className="kicker">Private enquiry</div>
-          <h2>Your place in Emaar Hills starts with a conversation</h2>
-          <p className="lead">Register your interest and a senior adviser will send you the price list, payment plan and handover details, and arrange a private briefing.</p>
+          <div className="kicker">{T.privateEnquiry}</div>
+          <h2>{T.ctaTitle}</h2>
+          <p className="lead">{T.ctaLead}</p>
           <div className="acts">
-            <Link className="btn solid" href="/contact#register">Request the price list</Link>
-            <Link className="btn" href="/dubai-mansions">Explore Dubai Mansions</Link>
+            <Link className="btn solid" href={href(lang, "/contact#register")}>{T.requestPriceList}</Link>
+            <Link className="btn" href={href(lang, "/dubai-mansions")}>{T.exploreMansions}</Link>
           </div>
         </div>
       </section>}
 
-      <aside className={`enq${show && !closed && !onForm ? " on" : ""}`} aria-label="Enquire about Dubai Mansions">
-        <button type="button" className="enq-x" aria-label="Close enquiry card" onClick={() => setClosed(true)}>&times;</button>
-        <small>Dubai Mansions</small>
-        <b>{PRICE_FROM ? `From AED ${PRICE_FROM}` : "Private price list"}</b>
-        <span>10,000 to 15,000+ sq ft · Beside Dubai Hills Estate</span>
-        <Link className="btn solid" href="/contact#register">Enquire</Link>
+      <aside className={`enq${show && !closed && !onForm ? " on" : ""}`} aria-label={T.enqAria}>
+        <button type="button" className="enq-x" aria-label={T.enqClose} onClick={() => setClosed(true)}>&times;</button>
+        <small>{T.enqSmall}</small>
+        <b>{PRICE_FROM ? `${lang === "ar" ? "ابتداءً من" : "From"} AED ${PRICE_FROM}` : T.enqPrice}</b>
+        <span>{T.enqLine}</span>
+        <Link className="btn solid" href={href(lang, "/contact#register")}>{T.enquire}</Link>
       </aside>
 
-      <Link className={`sticky-cta${show ? " on" : ""}`} href="/contact#register" tabIndex={show ? 0 : -1} aria-hidden={!show}>Register interest</Link>
+      <Link className={`sticky-cta${show ? " on" : ""}`} href={href(lang, "/contact#register")} tabIndex={show ? 0 : -1} aria-hidden={!show}>{T.registerInterest}</Link>
     </>
   );
 }

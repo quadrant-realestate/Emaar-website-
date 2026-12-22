@@ -77,9 +77,11 @@ export default function Animations() {
       /* 1. Cinematic letter-by-letter: hero / page titles rise out of their masks */
       $(".mask").forEach((mask, i) => {
         const inner = mask.firstElementChild as HTMLElement;
-        const split = SplitText.create(inner, { type: "words,chars" });
+        // Arabic letters join each other, so Arabic titles rise word by word, never letter by letter
+        const rtl = document.documentElement.dir === "rtl";
+        const split = SplitText.create(inner, { type: rtl ? "words" : "words,chars" });
         gsap.set(inner, { opacity: 1 });
-        gsap.from(split.chars, { yPercent: 118, duration: 0.7, ease: "expo.out", stagger: 0.01, delay: i * 0.05 });
+        gsap.from(rtl ? split.words : split.chars, { yPercent: 118, duration: 0.7, ease: "expo.out", stagger: rtl ? 0.08 : 0.01, delay: i * 0.05 });
       });
 
       /* 2. Hero: image drifts, zooms and the copy eases away as you scroll out */

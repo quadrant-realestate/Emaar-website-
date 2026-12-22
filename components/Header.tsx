@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { PAGES } from "@/lib/content";
+import { pagesFor } from "@/lib/content";
+import { href, langOf, otherLang, UI } from "@/lib/i18n";
 import Mark from "./Mark";
 
 const TOP = ["index", "mansions", "price", "location", "about", "contact"];
@@ -10,6 +11,9 @@ const MORE = ["buy", "faq"];
 
 export default function Header() {
   const path = usePathname();
+  const lang = langOf(path);
+  const T = UI[lang];
+  const PAGES = pagesFor(lang);
   const [solid, setSolid] = useState(false);
   const [hide, setHide] = useState(false);
   const [open, setOpen] = useState(false);
@@ -51,36 +55,37 @@ export default function Header() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">{T.skip}</a>
       <header className={`hdr${solid ? " solid" : ""}${hide ? " hide" : ""}`}>
         <div className="wrap">
-          <Link className="brand" href="/" aria-label="Emaar Hills guide, home">
-            <Mark /><b>EMAAR HILLS</b>
+          <Link className="brand" href={href(lang, "/")} aria-label={T.brandAria}>
+            <Mark /><b>{lang === "ar" ? "إعمار هيلز" : "EMAAR HILLS"}</b>
           </Link>
-          <nav className="top-nav" aria-label="Primary">
+          <nav className="top-nav" aria-label={T.primary}>
             {PAGES.filter((p) => TOP.includes(p.key) && p.key !== "contact").map((p) => (
               <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.short}</Link>
             ))}
             <div className={`more${more ? " open" : ""}`}>
-              <button type="button" className="more-b" aria-haspopup="true" aria-expanded={more} onClick={() => setMore((m) => !m)}>More</button>
+              <button type="button" className="more-b" aria-haspopup="true" aria-expanded={more} onClick={() => setMore((m) => !m)}>{T.more}</button>
               <div className="more-m">
                 {PAGES.filter((p) => MORE.includes(p.key)).map((p) => (
                   <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.name}</Link>
                 ))}
               </div>
             </div>
-            <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
+            <Link href={href(lang, "/contact")} aria-current={path === href(lang, "/contact") ? "page" : undefined}>{T.contact}</Link>
           </nav>
           <div className="hdr-r">
-            <Link className="btn small" href="/contact#register">Register interest</Link>
+            <Link className="lang-sw" href={otherLang(path ?? "/")} hrefLang={lang === "ar" ? "en" : "ar"} lang={lang === "ar" ? "en" : "ar"} aria-label={T.switchLabel}>{T.switchTo}</Link>
+            <Link className="btn small" href={href(lang, "/contact#register")}>{T.registerInterest}</Link>
             <button ref={openBtn} className="btn-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
-              <span>MENU</span><span className="ln" />
+              <span>{T.menu}</span><span className="ln" />
             </button>
           </div>
         </div>
       </header>
-      <nav data-lenis-prevent className={`menu${open ? " open" : ""}`} id="menu" aria-label="Main menu">
-        <button ref={closeBtn} className="menu-x" type="button" onClick={() => { setOpen(false); openBtn.current?.focus(); }}>CLOSE</button>
+      <nav data-lenis-prevent className={`menu${open ? " open" : ""}`} id="menu" aria-label={T.mainMenu}>
+        <button ref={closeBtn} className="menu-x" type="button" onClick={() => { setOpen(false); openBtn.current?.focus(); }}>{T.close}</button>
         <div className="menu-l">
           {PAGES.map((p, i) => (
             <Link key={p.key} href={p.href} aria-current={path === p.href ? "page" : undefined}

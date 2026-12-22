@@ -1,5 +1,6 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { href, langOf, UI } from "@/lib/i18n";
 import { useEffect, useRef } from "react";
 
 /**
@@ -8,6 +9,8 @@ import { useEffect, useRef } from "react";
  */
 export default function Cursor() {
   const router = useRouter();
+  const lang = langOf(usePathname());
+  const T = UI[lang];
   const box = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
 
@@ -28,9 +31,9 @@ export default function Cursor() {
     };
     const over = (t: Element | null) => {
       if (!t) return set("");
-      if (t.closest(".gal-item,.gal-img")) return set("photo", "View");
+      if (t.closest(".gal-item,.gal-img")) return set("photo", T.view);
       if (t.closest("a,button,input,select,textarea,label,summary,.enq,.menu,.hdr")) return set("link");
-      if (t.closest(".hero:has(.slides)") && !t.closest(".hero-dots")) return set("photo", "Get started ↗");
+      if (t.closest(".hero:has(.slides)") && !t.closest(".hero-dots")) return set("photo", T.getStarted);
       if (t.closest(".frame,.tile,.full,.band figure")) return set("photo");
       set("");
     };
@@ -42,7 +45,7 @@ export default function Cursor() {
     const leave = () => el.classList.remove("show");
     const click = (e: MouseEvent) => {
       const t = e.target as Element;
-      if (mode === "photo" && label.current?.textContent?.startsWith("Get started") && !t.closest("a,button,.hero-dots")) router.push("/contact#register");
+      if (mode === "photo" && label.current?.textContent === T.getStarted && !t.closest("a,button,.hero-dots")) router.push(href(lang, "/contact#register"));
     };
     window.addEventListener("mousemove", move, { passive: true });
     document.addEventListener("mouseleave", leave);

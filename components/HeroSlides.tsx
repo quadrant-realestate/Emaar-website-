@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { langOf, UI } from "@/lib/i18n";
 
 // Where each photo stays in view when it is cropped, for example on a tall phone screen
 const FOCUS: Record<string, string> = {
@@ -25,6 +27,7 @@ export default function HeroSlides({ images }: { images: string[] }) {
   const curRef = useRef(0);
   const root = useRef<HTMLDivElement>(null);
   const n = images.length;
+  const T = UI[langOf(usePathname())];
 
   // move to a slide: the old one slides out while the new one slides in
   const go = (to: number, d: number) => {
@@ -73,9 +76,9 @@ export default function HeroSlides({ images }: { images: string[] }) {
         )}
       </div>
       {n > 1 && (
-        <div className="hero-dots" role="group" aria-label="Hero photos">
+        <div className="hero-dots" role="group" aria-label={T.heroPhotos}>
           {images.map((name, i) => (
-            <button key={name} type="button" className={i === cur ? "on" : ""} aria-label={`Show photo ${i + 1} of ${n}`} aria-current={i === cur} onClick={() => go(i, i > cur ? 1 : -1)} />
+            <button key={name} type="button" className={i === cur ? "on" : ""} aria-label={T.showPhoto(i + 1, n)} aria-current={i === cur} onClick={() => go(i, i > cur ? 1 : -1)} />
           ))}
         </div>
       )}

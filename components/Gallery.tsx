@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { langOf, UI } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type GalleryItem = { img: string; alt: string; title: string; line: string; };
@@ -9,6 +11,7 @@ export type GalleryItem = { img: string; alt: string; title: string; line: strin
  * (arrows, keyboard and swipe). No pinned scroll or autoplay, so it stays smooth on phones.
  */
 export default function Gallery({ items }: { items: GalleryItem[] }) {
+  const T = UI[langOf(usePathname())];
   const [at, setAt] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -50,7 +53,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
       </div>
 
       {cur && (
-        <div className="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" data-lenis-prevent
+        <div className="lb" role="dialog" aria-modal="true" aria-label={T.photoViewer} data-lenis-prevent
           onClick={close}
           onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => {
@@ -59,14 +62,14 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
             touch.current = null;
             if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           }}>
-          <button ref={closeBtn} type="button" className="lb-x" onClick={close}>CLOSE</button>
+          <button ref={closeBtn} type="button" className="lb-x" onClick={close}>{T.close}</button>
           <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
             <Image key={cur.img} src={`/assets/${cur.img}.jpg`} alt={cur.alt} fill sizes="100vw" quality={75} priority />
           </div>
           <div className="lb-bar" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="lb-nav" aria-label="Previous photo" onClick={() => go(-1)}>&larr;</button>
+            <button type="button" className="lb-nav" aria-label={T.prevPhoto} onClick={() => go(-1)}>&larr;</button>
             <div className="lb-txt"><b>{cur.title}</b><span>{cur.line}</span><small>{(at ?? 0) + 1} / {n}</small></div>
-            <button type="button" className="lb-nav" aria-label="Next photo" onClick={() => go(1)}>&rarr;</button>
+            <button type="button" className="lb-nav" aria-label={T.nextPhoto} onClick={() => go(1)}>&rarr;</button>
           </div>
         </div>
       )}

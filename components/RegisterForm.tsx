@@ -1,5 +1,6 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { href, langOf, UI } from "@/lib/i18n";
 import { useId, useState } from "react";
 
 type State = "idle" | "sending" | "sent" | "error";
@@ -12,6 +13,8 @@ async function send(payload: Record<string, unknown>) {
 export default function RegisterForm() {
   const id = useId();
   const router = useRouter();
+  const lang = langOf(usePathname());
+  const T = UI[lang];
   const [state, setState] = useState<State>("idle");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,28 +22,28 @@ export default function RegisterForm() {
     if (!f.checkValidity()) { f.reportValidity(); return; }
     setState("sending");
     try {
-      await send({ type: "register", ...Object.fromEntries(new FormData(f)) });
+      await send({ type: "register", lang, ...Object.fromEntries(new FormData(f)) });
       setState("sent");
-      router.push("/thank-you");
+      router.push(href(lang, "/thank-you"));
     } catch { setState("error"); }
   }
   if (state === "sent")
     return (
       <div className="form-ok" style={{ display: "block" }} role="status">
-        <h3>Thank you. We have your details.</h3>
-        <p>A senior adviser will contact you shortly with the price list, payment plan and floor plans.</p>
+        <h3>{T.regOkTitle}</h3>
+        <p>{T.regOkText}</p>
       </div>
     );
   return (
-    <form onSubmit={onSubmit} aria-label="Register interest in Emaar Hills">
+    <form onSubmit={onSubmit} aria-label={T.regAria}>
       <div className="row2">
-        <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>Full name</label></div>
-        <div className="fld"><input id={id + "p"} name="phone" type="tel" placeholder=" " required autoComplete="tel" /><label htmlFor={id + "p"}>Phone</label></div>
+        <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>{T.fullName}</label></div>
+        <div className="fld"><input id={id + "p"} name="phone" type="tel" placeholder=" " required autoComplete="tel" /><label htmlFor={id + "p"}>{T.phone}</label></div>
       </div>
-      <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>Email</label></div>
-      <label className="chk"><input type="checkbox" name="consent" required /><span>I agree to be contacted about Emaar Hills by phone, WhatsApp or email.</span></label>
-      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request the price list"}</button>
-      {state === "error" && <p role="alert" style={{ marginTop: 16, color: "#9b2c2c" }}>We could not send your details. Check your connection and try again.</p>}
+      <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>{T.email}</label></div>
+      <label className="chk"><input type="checkbox" name="consent" required /><span>{T.consent}</span></label>
+      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? T.sending : T.regTitle}</button>
+      {state === "error" && <p role="alert" style={{ marginTop: 16, color: "#9b2c2c" }}>{T.regErr}</p>}
     </form>
   );
 }
@@ -48,37 +51,41 @@ export default function RegisterForm() {
 /** Compact "request the brochure" form: name and email, sent to the team as a brochure request. */
 export function BrochureForm() {
   const id = useId();
+  const lang = langOf(usePathname());
+  const T = UI[lang];
   const [state, setState] = useState<State>("idle");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = e.currentTarget;
     if (!f.checkValidity()) { f.reportValidity(); return; }
     setState("sending");
-    try { await send({ type: "brochure", ...Object.fromEntries(new FormData(f)) }); setState("sent"); } catch { setState("error"); }
+    try { await send({ type: "brochure", lang, ...Object.fromEntries(new FormData(f)) }); setState("sent"); } catch { setState("error"); }
   }
-  if (state === "sent") return <p className="bro-ok" role="status">Thank you. Your brochure and floor plans will be sent to your email shortly.</p>;
+  if (state === "sent") return <p className="bro-ok" role="status">{T.broOk}</p>;
   return (
-    <form className="bro-form" onSubmit={onSubmit} aria-label="Request the Emaar Hills brochure">
-      <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>Full name</label></div>
-      <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>Email</label></div>
-      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : state === "error" ? "Try again" : "Send me the brochure"}</button>
+    <form className="bro-form" onSubmit={onSubmit} aria-label={T.broAria}>
+      <div className="fld"><input id={id + "n"} name="name" placeholder=" " required autoComplete="name" /><label htmlFor={id + "n"}>{T.fullName}</label></div>
+      <div className="fld"><input id={id + "e"} name="email" type="email" placeholder=" " required autoComplete="email" /><label htmlFor={id + "e"}>{T.email}</label></div>
+      <button className="btn solid" type="submit" disabled={state === "sending"}>{state === "sending" ? T.sending : state === "error" ? T.tryAgain : T.broBtn}</button>
     </form>
   );
 }
 
 export function NewsletterForm() {
+  const lang = langOf(usePathname());
+  const T = UI[lang];
   const [state, setState] = useState<State>("idle");
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = e.currentTarget;
     setState("sending");
-    try { await send({ type: "newsletter", email: new FormData(f).get("email") }); setState("sent"); } catch { setState("error"); }
+    try { await send({ type: "newsletter", lang, email: new FormData(f).get("email") }); setState("sent"); } catch { setState("error"); }
   }
-  if (state === "sent") return <p role="status" style={{ color: "var(--brass)" }}>Thank you. You will get the monthly update.</p>;
+  if (state === "sent") return <p role="status" style={{ color: "var(--brass)" }}>{T.newsOk}</p>;
   return (
     <form className="news" onSubmit={onSubmit}>
-      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
-      <button disabled={state === "sending"}>{state === "error" ? "TRY AGAIN" : "SIGN UP"}</button>
+      <input type="email" name="email" placeholder={T.yourEmail} aria-label={T.yourEmail} required />
+      <button disabled={state === "sending"}>{state === "error" ? T.tryAgain : T.signUp}</button>
     </form>
   );
 }
