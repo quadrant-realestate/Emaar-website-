@@ -137,9 +137,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 
 /* Hero photos change with a blur: the old photo melts into blur as the next one comes into focus */
 .hero .slide{opacity:0;filter:blur(28px);transform:none;transition:none}
-.hero .slide.on{opacity:1;filter:blur(0);z-index:1;transition:opacity 1.6s ease,filter 1.6s ease}
-.hero .slide.out{opacity:0;filter:blur(28px);transition:opacity 1.6s ease,filter 1.6s ease}
-@media (prefers-reduced-motion:reduce){.hero .slide,.hero .slide.on,.hero .slide.out{filter:none;transition:none}}
+.hero .slide.on{opacity:1;filter:blur(0);z-index:1;transition:opacity 1.4s ease,filter 1.4s ease}
+.hero .slide.out{opacity:0;filter:blur(28px);transition:opacity 1.4s ease,filter 1.4s ease}
+/* Camera move: the photo drifts in slowly along a gentle curve, a little zoom and a little sideways, ending left, like a handheld camera (the leaving one keeps going) */
+.hero .slide.on img,.hero .slide.out img{animation:heroZoom 7.6s linear both;will-change:transform}
+@keyframes heroZoom{0%{transform:scale(1.12) translate(4%,2%)}35%{transform:scale(1.16) translate(1.5%,-1.5%)}70%{transform:scale(1.2) translate(-2%,-.5%)}100%{transform:scale(1.24) translate(-5%,1.5%)}}
+@media (prefers-reduced-motion:reduce){.hero .slide,.hero .slide.on,.hero .slide.out{filter:none;transition:none}.hero .slide.on img,.hero .slide.out img{animation:none}}
 
 /* ---------- Opening screen: the name first, then the screen parts to show the website ---------- */
 .intro-scr{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden;animation:is-gone 0s linear 2.8s forwards}
@@ -160,7 +163,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 @keyframes is-open-l{to{transform:translateX(-101%)}}
 @keyframes is-open-r{to{transform:translateX(101%)}}
 @keyframes is-gone{to{visibility:hidden}}
-.seen .intro-scr{display:none}
 @media (prefers-reduced-motion:reduce){.intro-scr{display:none}}
 
 /* Phones: the regional map keeps a readable size and scrolls sideways inside its frame */
