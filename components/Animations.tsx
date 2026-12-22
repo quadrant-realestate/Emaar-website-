@@ -93,7 +93,8 @@ export default function Animations() {
       const wide = window.matchMedia("(min-width: 1001px)").matches;
       $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
         const img = f.querySelector("img");
-        const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: wide ? "top 88%" : "top 94%", once: true } });
+        // toggleActions (not once): a once-trigger that is already past on load kills itself mid-refresh, which broke ScrollTrigger
+        const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: wide ? "top 88%" : "top 94%", toggleActions: "play none none none" } });
         tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: wide ? 1.1 : 0.9, ease: "expo.inOut" }, 0);
         if (img) tl.fromTo(img, { scale: wide ? 1.35 : 1.18 }, { scale: 1, duration: wide ? 2.4 : 1.6, ease: "expo.out" }, 0);
       });
@@ -176,13 +177,14 @@ export default function Animations() {
       const ac = new AbortController();
 
       /* Re-measure triggers only when the page height really changes (fonts, images, FAQ open, finder rows), debounced */
-      let t = 0;
-      const refresh = () => { window.clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 200); };
+      let t = 0, dead = false;
+      // dead: once this page's animations are torn down, a late refresh (fonts finishing, a resize) must not touch the removed triggers
+      const refresh = () => { if (dead) return; window.clearTimeout(t); t = window.setTimeout(() => { if (!dead) ScrollTrigger.refresh(); }, 200); };
       const ro = new ResizeObserver(refresh);
       ro.observe(document.body);
       document.fonts?.ready.then(refresh);
 
-      return () => { ac.abort(); ro.disconnect(); window.clearTimeout(t);  };
+      return () => { dead = true; ac.abort(); ro.disconnect(); window.clearTimeout(t); };
     },
     { scope, dependencies: [path], revertOnUpdate: true },
   );

@@ -240,3 +240,10 @@ footer.ftr.ftr .news button{color:#D2BB86}
 .statement .btn.solid{background:var(--foil);background-size:200% 100%;color:#0B0C0B;border-color:var(--gold)}
 .statement .btn.solid::before{background:var(--ink)}
 .statement .btn.solid::after{border-color:#0B0C0B;opacity:.4}
+
+/* Phones: the three size chips sit in one even row, centred, instead of wrapping with the last one alone */
+@media (max-width:700px){
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .chips li{padding:10px 4px;text-align:center;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+}
+@media (max-width:360px){.chips li{font-size:10px;letter-spacing:.03em}}
