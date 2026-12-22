@@ -162,3 +162,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 @keyframes is-gone{to{visibility:hidden}}
 .seen .intro-scr{display:none}
 @media (prefers-reduced-motion:reduce){.intro-scr{display:none}}
+
+/* Phones: the regional map keeps a readable size and scrolls sideways inside its frame */
+@media (max-width:700px){
+  .mapfig .frame{overflow-x:auto;overflow-y:hidden;aspect-ratio:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .mapfig .frame img{position:relative!important;width:920px!important;max-width:none;height:auto!important;display:block}
+  .mapfig::before{content:"Swipe sideways to see the whole map";display:block;margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+}

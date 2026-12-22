@@ -48,8 +48,15 @@ export default function Animations() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [path]);
 
-  /* Start each page at the top */
-  useEffect(() => { lenis.current?.scrollTo(0, { immediate: true }); }, [path]);
+  /* Start each page at the top, or at the section named in the link (for example /contact#register) */
+  useEffect(() => {
+    const target = window.location.hash ? document.querySelector(window.location.hash) : null;
+    if (target) {
+      const t = setTimeout(() => lenis.current?.scrollTo(target as HTMLElement, { immediate: true, offset: -70 }), 60);
+      return () => clearTimeout(t);
+    }
+    lenis.current?.scrollTo(0, { immediate: true });
+  }, [path]);
 
   useGSAP(
     () => {
