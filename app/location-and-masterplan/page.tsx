@@ -40,7 +40,7 @@ export default function Page() {
             <p className="lead">An indicative map showing the position of the site across Dubai.</p>
           </div>
           <figure className="mapfig">
-            <Frame name="map-region.png" alt="Regional map of Dubai showing Emaar Hills against Dubai Marina, Downtown Dubai, Expo City and the airports" ratio="ratio-2" sizes="(max-width:1240px) 100vw, 1240px" hq />
+            <Frame name="map-region.svg" alt="Regional map of Dubai showing Emaar Hills against Dubai Marina, Downtown Dubai, Expo City and the airports" ratio="ratio-2" sizes="(max-width:1240px) 100vw, 1240px" hq />
             <figcaption><b>Emaar Hills in the heart of Dubai</b>Regional map showing the site against Dubai Marina, Downtown Dubai, Expo City and the airports. Not to scale.</figcaption>
           </figure>
           <p className="note" style={{ marginTop: 28 }}>Maps are indicative. Ask an adviser for the masterplan and exact plot locations.</p>

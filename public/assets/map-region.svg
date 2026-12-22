@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Jost, 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<radialGradient id="glow" cx="57%" cy="52%" r="38%"><stop offset="0" stop-color="#E3C98A" stop-opacity=".55"/><stop offset="1" stop-color="#E3C98A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="500" fill="#F3F1EA"/>
+<path d="M0 0H1000V92C930 84 880 100 820 88C760 78 700 92 640 84C560 74 500 92 420 86C330 80 230 94 150 80C90 70 40 84 0 88Z" fill="#CFE3EE"/>
+<ellipse cx="570" cy="260" rx="330" ry="210" fill="url(#glow)"/>
+<path d="M106 255L330 262L344 408L128 410Z" fill="#DFE3EE"/>
+<g fill="#E4DDCB"><rect x="355" y="112" width="52" height="64" rx="6"/><path d="M235 238l20-8 18 22-14 20-24-6z"/><path d="M296 268l30-6 16 36-20 24-26-28z"/><path d="M770 238l28-6 20 36-26 12z"/></g>
+<g fill="none" stroke="#D9D0B8" stroke-width="3" stroke-linecap="round">
+<path d="M0 150C150 125 300 112 520 126C700 138 850 112 1000 90"/>
+<path d="M0 220C200 250 400 270 560 292C700 308 850 300 1000 270"/>
+<path d="M0 340C200 380 330 390 480 360C640 330 800 380 1000 380"/>
+<path d="M830 200L760 470"/>
+</g>
+<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M172 190L353 136L708 151L794 161L850 141L872 267" stroke="#E36B6B"/>
+<path d="M210 267L342 217L353 136" stroke="#E36B6B"/>
+<path d="M376 202L405 214L440 226L546 262L600 240L708 216L708 154" stroke="#D9A93C" stroke-dasharray="7 5"/>
+<path d="M708 154L760 120L819 87" stroke="#D9A93C" stroke-dasharray="7 5"/>
+<path d="M819 87L860 169L900 271" stroke="#4FB27A"/>
+</g>
+<path d="M458 40c-14 8-22 16-24 28M458 40c14 8 22 16 24 28M458 40v50M458 52c-8 4-14 9-17 14M458 52c8 4 14 9 17 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+<g fill="#16234A"><circle cx="394" cy="113" r="4.5"/><circle cx="562" cy="107" r="4.5"/><circle cx="708" cy="154" r="4.5"/><circle cx="760" cy="108" r="4.5"/><circle cx="962" cy="200" r="4.5"/><circle cx="793" cy="261" r="4.5"/><circle cx="258" cy="247" r="4.5"/><circle cx="212" cy="340" r="4.5"/></g>
+<g fill="#16234A" font-size="11" font-weight="500" letter-spacing="1.2">
+<text x="537" y="38" text-anchor="middle">PALM JUMEIRAH</text>
+<text x="363" y="132" text-anchor="middle">DUBAI MARINA</text>
+<text x="562" y="127" text-anchor="middle">BURJ AL ARAB</text>
+<text x="670" y="132" text-anchor="middle" font-size="10">DOWNTOWN DUBAI</text>
+<text x="670" y="146" text-anchor="middle" font-size="10">BURJ KHALIFA</text>
+<text x="760" y="98" text-anchor="middle">DUBAI FRAME</text>
+<text x="992" y="219" text-anchor="end">DXB AIRPORT</text>
+<text x="793" y="283" text-anchor="middle">DUBAI CREEK HARBOUR</text>
+<text x="258" y="232" text-anchor="middle">EXPO CITY</text>
+<text x="212" y="362" text-anchor="middle">AL MAKTOUM INTERNATIONAL</text>
+<text x="515" y="355" text-anchor="middle" fill="#9A9378" font-size="10">ARABIAN RANCHES</text>
+</g>
+<text x="698" y="55" fill="#8FB1C4" font-size="11" letter-spacing="3" text-anchor="middle">ARABIAN GULF</text>
+<path d="M520 214h98l22 16-22 18h-98z" fill="#16234A"/>
+<text x="567" y="235" fill="#E8D49A" font-size="8.5" letter-spacing=".6" text-anchor="middle">DUBAI HILLS ESTATE</text>
+<path d="M561 246l18-8 14 10-2 20-18 8-14-12z" fill="#C9A04C" stroke="#fff" stroke-width="1.5"/>
+<path d="M567 258L505 300" stroke="#16234A" stroke-width="1.5"/>
+<rect x="327" y="284" width="178" height="48" fill="#16234A"/>
+<text x="416" y="309" fill="#E8D49A" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" letter-spacing="1" text-anchor="middle">EMAAR HILLS</text>
+<text x="416" y="323" fill="#E8D49A" font-size="8" letter-spacing="1.4" text-anchor="middle">IN THE HEART OF DUBAI</text>
+<rect x="14" y="440" width="190" height="46" fill="#fff" opacity=".94"/>
+<text x="26" y="460" fill="#16234A" font-family="'Cormorant Garamond', Georgia, serif" font-size="17">Emaar Hills, Dubai</text>
+<text x="26" y="476" fill="#5B6275" font-size="9">On the southern edge of Dubai Hills Estate</text>
+</svg>
