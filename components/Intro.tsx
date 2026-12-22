@@ -10,7 +10,7 @@ export default function Intro() {
       <i className="is-l" /><i className="is-r" />
       <div className="is-c">
         <Mark className="is-mark" />
-        <b className="is-name">{"EMAAR HILLS".split("").map((c, i) => <span key={i} style={{ animationDelay: `${0.55 + i * 0.07}s` }}>{c === " " ? "\u00A0" : c}</span>)}</b>
+        <b className="is-name">{"EMAAR HILLS".split("").map((c, i) => <span key={i} style={{ animationDelay: `${0.25 + i * 0.05}s` }}>{c === " " ? "\u00A0" : c}</span>)}</b>
         <span className="is-line" />
         <span className="is-tag">Live above the ordinary</span>
       </div>
