@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import Animations from "@/components/Animations";
 import Intro from "@/components/Intro";
+import Cursor from "@/components/Cursor";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./luxe.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CtaBand />
         <Footer />
         <Animations />
+        <Cursor />
       </body>
     </html>
   );
