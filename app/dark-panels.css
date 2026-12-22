@@ -247,3 +247,9 @@ footer.ftr.ftr .news button{color:#D2BB86}
   .chips li{padding:10px 4px;text-align:center;font-size:11px;letter-spacing:.06em;white-space:nowrap}
 }
 @media (max-width:360px){.chips li{font-size:10px;letter-spacing:.03em}}
+
+/* Type pairing as on almarkaz.quadrant.ae: Jost headings (regular weight, slightly open spacing) over Inter body text */
+h1,h2,h3,h4{font-weight:400;letter-spacing:.02em;line-height:1.14}
+h1{letter-spacing:.04em}
+.brand b{font-weight:500}
+body{font-weight:400;line-height:1.7}

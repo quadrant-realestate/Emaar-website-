@@ -14,8 +14,8 @@
   --muted:#5c675f;
   --line:rgba(13,26,19,.14);
   --line-lt:rgba(247,248,244,.22);
-  --serif:var(--font-cormorant),Georgia,serif;
-  --sans:var(--font-jost),'Helvetica Neue',Arial,sans-serif;
+  --serif:var(--font-jost),'Helvetica Neue',Arial,sans-serif;
+  --sans:var(--font-inter),'Helvetica Neue',Arial,sans-serif;
   --gutter:clamp(20px,4.2vw,72px);
   --max:1360px;
   --ease:cubic-bezier(.2,.7,.1,1);

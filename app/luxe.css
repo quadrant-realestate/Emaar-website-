@@ -12,8 +12,8 @@
   --text:#27332B;--muted:#667064;
   --line:rgba(29,58,44,.16);--line-lt:rgba(245,240,229,.22);
   /* Family names are used directly: the @font-face rules from next/font carry these names, so no generated class is needed */
-  --serif:"Cormorant Garamond","Cormorant Garamond Fallback",Georgia,serif;
-  --sans:"Jost","Jost Fallback","Segoe UI",system-ui,sans-serif;
+  --serif:"Jost","Jost Fallback","Segoe UI",system-ui,sans-serif;
+  --sans:"Inter","Inter Fallback","Segoe UI",system-ui,sans-serif;
   --p:0;
 }
 html{background:var(--paper)}
