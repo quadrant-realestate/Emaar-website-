@@ -30,8 +30,6 @@
 .kicker::before{width:7px;height:7px;transform:rotate(45deg);background:var(--foil);flex:none}
 
 /* ---------- Photos: engraved keyline inside every frame, closes in on hover ---------- */
-.frame:not(.mapfig .frame)::after,.gal-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(242,228,182,.7);pointer-events:none;z-index:2;transition:inset .8s var(--ease),border-color .8s}
-.frame:not(.mapfig .frame):hover::after,.gal-item:hover .gal-img::after,.gal-item:focus-visible .gal-img::after{inset:22px;border-color:rgba(242,228,182,.95)}
 .frame,.gal-img{box-shadow:0 34px 60px -38px rgba(14,42,30,.6),0 0 0 1px rgba(183,155,95,.35)}
 
 /* ---------- Emerald panels: deeper green, lattice, gold edge ---------- */
@@ -66,12 +64,9 @@ body::after{background:radial-gradient(closest-side,rgba(214,190,134,.18),rgba(2
 /* The signature: Arabic arch on the main feature photos (desktop), keyline follows the curve */
 @media (min-width:1001px){
   .intro .frame,.feature .frame{border-radius:999px 999px 0 0}
-  .intro .frame::after,.feature .frame::after{border-radius:999px 999px 0 0;inset:16px}
-  .intro .frame:hover::after,.feature .frame:hover::after{inset:24px}
 }
 
 /* Hero: a thin gold frame set inside the photo */
-.hero::before{content:"";position:absolute;inset:clamp(12px,1.6vw,26px);border:1px solid rgba(210,187,134,.4);pointer-events:none;z-index:3}
 .hero-in{z-index:4}
 
 /* Cards: a gold line draws across the top on hover */
