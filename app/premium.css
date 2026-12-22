@@ -145,3 +145,25 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 .hero .slide.on{opacity:1;filter:blur(0);z-index:1;transition:opacity 1.6s ease,filter 1.6s ease}
 .hero .slide.out{opacity:0;filter:blur(28px);transition:opacity 1.6s ease,filter 1.6s ease}
 @media (prefers-reduced-motion:reduce){.hero .slide,.hero .slide.on,.hero .slide.out{filter:none;transition:none}}
+
+/* ---------- Opening screen: the name first, then the screen parts to show the website ---------- */
+.intro-scr{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden;animation:is-gone 0s linear 3.7s forwards}
+.intro-scr .is-l,.intro-scr .is-r{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(160deg,#F6F1E3,#E4EBD6);box-shadow:0 0 0 1px rgba(184,150,74,.35);animation-duration:1.1s;animation-timing-function:cubic-bezier(.77,0,.18,1);animation-delay:2.6s;animation-fill-mode:forwards}
+.intro-scr .is-l{left:0;animation-name:is-open-l}
+.intro-scr .is-r{right:0;animation-name:is-open-r}
+.is-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--emerald);animation:is-fade .7s ease 2.2s forwards}
+.is-mark{width:52px;height:62px;color:var(--gold-dk,#8A6F2F);stroke-dasharray:240;stroke-dashoffset:240;animation:is-draw 1.3s ease .1s forwards}
+.is-name{display:flex;font-family:var(--serif);font-weight:500;font-size:clamp(30px,7vw,64px);letter-spacing:.32em;margin-right:-.32em;line-height:1}
+.is-name span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(8px);animation:is-letter .8s cubic-bezier(.2,.7,.2,1) forwards}
+.is-line{display:block;width:min(260px,52vw);height:1px;background:linear-gradient(90deg,transparent,#B8964A,transparent);transform:scaleX(0);animation:is-grow 1.1s ease 1.3s forwards}
+.is-tag{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);opacity:0;animation:is-fade-in .9s ease 1.5s forwards;margin-right:-.42em;text-align:center}
+@keyframes is-draw{to{stroke-dashoffset:0}}
+@keyframes is-letter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes is-grow{to{transform:scaleX(1)}}
+@keyframes is-fade-in{to{opacity:1}}
+@keyframes is-fade{to{opacity:0}}
+@keyframes is-open-l{to{transform:translateX(-101%)}}
+@keyframes is-open-r{to{transform:translateX(101%)}}
+@keyframes is-gone{to{visibility:hidden}}
+.seen .intro-scr{display:none}
+@media (prefers-reduced-motion:reduce){.intro-scr{display:none}}

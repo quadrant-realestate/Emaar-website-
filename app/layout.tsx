@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import Animations from "@/components/Animations";
+import Intro from "@/components/Intro";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./luxe.css";
@@ -28,8 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${jost.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(matchMedia("(min-width:1001px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("intro"))document.documentElement.classList.add("seen");else sessionStorage.setItem("intro","1")}catch(e){}try{if(matchMedia("(min-width:1001px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}` }} />
         <noscript><style>{`.mask>span{opacity:1!important}.frame.r{clip-path:none!important}.bar .md{transform:none!important}`}</style></noscript>
+        <Intro />
         <Header />
         <main id="main">{children}</main>
         <CtaBand />
