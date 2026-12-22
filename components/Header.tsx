@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PAGES } from "@/lib/content";
+import Mark from "./Mark";
 
 const TOP = ["index", "mansions", "price", "location", "about", "contact"];
 const MORE = ["buy", "faq"];
@@ -54,7 +55,7 @@ export default function Header() {
       <header className={`hdr${solid ? " solid" : ""}${hide ? " hide" : ""}`}>
         <div className="wrap">
           <Link className="brand" href="/" aria-label="Emaar Hills guide, home">
-            <b>EMAAR HILLS</b>
+            <Mark /><b>EMAAR HILLS</b>
           </Link>
           <nav className="top-nav" aria-label="Primary">
             {PAGES.filter((p) => TOP.includes(p.key) && p.key !== "contact").map((p) => (

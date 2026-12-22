@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PAGES } from "@/lib/content";
 import { NewsletterForm } from "./RegisterForm";
+import Mark from "./Mark";
 
 export default function Footer() {
   return (
@@ -8,6 +9,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-g">
           <div>
+            <Mark className="ftr-mark" />
             <div className="big">Emaar Hills.<br />Live above the ordinary.</div>
             <p>Dubai, United Arab Emirates</p>
           </div>

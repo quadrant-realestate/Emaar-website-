@@ -37,18 +37,12 @@ export default function Page() {
         <div className="wrap">
           <div className="head grid2" style={{ marginBottom: 46 }}>
             <div><div className="kicker">On the map</div><h2>Where the site sits</h2></div>
-            <p className="lead">Two indicative maps showing the approximate site, between Dubai Hills Estate and Global Village, and its position across Dubai.</p>
+            <p className="lead">An indicative map showing the position of the site across Dubai.</p>
           </div>
-          <div className="grid2 eq" style={{ alignItems: "end" }}>
-            <figure className="mapfig">
-              <Frame name="map-site.png" alt="Satellite map with the approximate Emaar Hills site circled in red, between Dubai Hills Mall and Global Village" ratio="ratio-11" sizes="(max-width:1000px) 100vw, 600px" />
-              <figcaption><b>Site area, circled</b>Satellite view with the approximate site circled in red, behind Dubai Hills Estate and towards Global Village.</figcaption>
-            </figure>
-            <figure className="mapfig">
-              <Frame name="map-region.png" alt="Regional map of Dubai showing Emaar Hills against Dubai Marina, Downtown Dubai, Expo City and the airports" ratio="ratio-2" sizes="(max-width:1000px) 100vw, 600px" />
-              <figcaption><b>Emaar Hills in the heart of Dubai</b>Regional map showing the site against Dubai Marina, Downtown Dubai, Expo City and the airports. Not to scale.</figcaption>
-            </figure>
-          </div>
+          <figure className="mapfig">
+            <Frame name="map-region.png" alt="Regional map of Dubai showing Emaar Hills against Dubai Marina, Downtown Dubai, Expo City and the airports" ratio="ratio-2" sizes="(max-width:1240px) 100vw, 1240px" hq />
+            <figcaption><b>Emaar Hills in the heart of Dubai</b>Regional map showing the site against Dubai Marina, Downtown Dubai, Expo City and the airports. Not to scale.</figcaption>
+          </figure>
           <p className="note" style={{ marginTop: 28 }}>Maps are indicative. Ask an adviser for the masterplan and exact plot locations.</p>
         </div>
       </section>

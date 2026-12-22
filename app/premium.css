@@ -1,0 +1,147 @@
+/* ===================================================================
+   Premium layer: ivory and emerald, finished in gold foil.
+   Loaded last, so it refines luxe.css without replacing it.
+   Four ideas carry the look: gold foil, double keylines, a faint
+   eight-point-star lattice on emerald panels, deeper emerald.
+   =================================================================== */
+:root{
+  --emerald:#0E2A1E;--emerald-2:#17402F;
+  --foil:linear-gradient(115deg,#8B7239 0%,#C9AE6C 24%,#F2E4B6 48%,#C9AE6C 70%,#8B7239 100%);
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23D2BB86' stroke-opacity='.2'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Buttons: double keyline, gold foil sweep ---------- */
+.btn{position:relative;transition:color .5s var(--ease),border-color .5s,box-shadow .5s}
+.btn::after{content:"";position:absolute;inset:3px;border:1px solid currentColor;opacity:.28;pointer-events:none;transition:opacity .5s,inset .5s var(--ease)}
+.btn:hover::after{opacity:.55;inset:5px}
+.btn::before,.btn.solid::before{background:var(--foil);background-size:200% 100%}
+.btn.solid{background:var(--emerald);border-color:var(--emerald);box-shadow:0 14px 30px -16px rgba(14,42,30,.7)}
+.btn.solid::after{border-color:var(--gold-lt);opacity:.5}
+.btn.solid:hover{color:var(--emerald);border-color:var(--gold)}
+.hero .btn.solid,.green .btn.solid,.reg .btn.solid,.sticky-cta{background:var(--foil);background-size:200% 100%;color:var(--emerald);border-color:var(--gold)}
+.hero .btn.solid::before,.green .btn.solid::before,.reg .btn.solid::before{background:var(--paper)}
+.hero .btn.solid::after,.green .btn.solid::after,.reg .btn.solid::after{border-color:var(--emerald);opacity:.4}
+.hero .btn:not(.solid)::after,.green .btn:not(.solid)::after{border-color:var(--paper);opacity:.3}
+.hdr .btn::after{inset:2px}
+.sticky-cta{box-shadow:0 14px 30px -12px rgba(10,20,14,.6),inset 0 0 0 3px var(--gold-lt);background:var(--emerald);color:var(--gold-lt)}
+
+/* ---------- Section labels: a small gold diamond leads the rule ---------- */
+.kicker{gap:14px}
+.kicker::before{width:7px;height:7px;transform:rotate(45deg);background:var(--foil);flex:none}
+
+/* ---------- Photos: engraved keyline inside every frame, closes in on hover ---------- */
+.frame:not(.mapfig .frame)::after,.gal-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(242,228,182,.7);pointer-events:none;z-index:2;transition:inset .8s var(--ease),border-color .8s}
+.frame:not(.mapfig .frame):hover::after,.gal-item:hover .gal-img::after,.gal-item:focus-visible .gal-img::after{inset:22px;border-color:rgba(242,228,182,.95)}
+.frame,.gal-img{box-shadow:0 34px 60px -38px rgba(14,42,30,.6),0 0 0 1px rgba(183,155,95,.35)}
+
+/* ---------- Emerald panels: deeper green, lattice, gold edge ---------- */
+.sec.green,.sec.dark,.reg,.stats,.page-hero:not(:has(.slides)){background:radial-gradient(120% 140% at 88% 0%,var(--emerald-2) 0%,var(--emerald) 62%,#0A2016 100%);box-shadow:inset 0 1px 0 rgba(210,187,134,.38),inset 0 -1px 0 rgba(210,187,134,.2)}
+.sec.green::before,.sec.dark::before,.reg::before,.stats::before,.page-hero:not(:has(.slides))::before{content:"";position:absolute;inset:0;background:var(--star);-webkit-mask-image:radial-gradient(ellipse at 88% 0%,#000 0%,transparent 68%);mask-image:radial-gradient(ellipse at 88% 0%,#000 0%,transparent 68%);pointer-events:none}
+.sec.green>.wrap,.sec.dark>.wrap,.stats>.wrap,.page-hero:not(:has(.slides))>.wrap{position:relative}
+.reg .bg{z-index:0}
+
+/* ---------- Numbers in gold foil ---------- */
+.stat b{background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-lt)}
+.stat b span{-webkit-text-fill-color:transparent}
+
+/* ---------- Gold edges on light chrome ---------- */
+.hdr.solid{box-shadow:0 1px 0 rgba(183,155,95,.55)}
+.hdr.solid::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--foil);opacity:.55;pointer-events:none}
+.ftr{box-shadow:inset 0 2px 0 var(--gold);background:radial-gradient(110% 130% at 12% 0%,var(--emerald-2) 0%,var(--emerald) 70%)}
+.enq{border-top-color:var(--gold);box-shadow:0 30px 60px -28px rgba(14,42,30,.6),inset 0 0 0 3px rgba(251,248,241,.94),inset 0 0 0 4px rgba(183,155,95,.4)}
+.cta-band,.bro{background:linear-gradient(180deg,rgba(221,228,210,.6),rgba(226,218,198,.8));box-shadow:inset 0 1px 0 rgba(183,155,95,.4),inset 0 -1px 0 rgba(183,155,95,.4)}
+.chips li{background:rgba(210,187,134,.08)}
+.card:hover{background:rgba(251,248,241,.7)}
+
+@media (prefers-reduced-motion:reduce){
+  .btn::after,.frame::after,.gal-img::after{transition:none}
+}
+
+/* ===================== Round two ===================== */
+/* Cleaner ivory: the drifting colour fields are quieter, so the page reads as paper, not olive */
+body::before{background:radial-gradient(closest-side,rgba(168,190,150,.2),rgba(168,190,150,0))}
+body::after{background:radial-gradient(closest-side,rgba(214,190,134,.18),rgba(214,190,134,0))}
+.sec.stone{background:linear-gradient(180deg,rgba(226,218,198,.55),rgba(226,218,198,.3))}
+
+/* The signature: Arabic arch on the main feature photos (desktop), keyline follows the curve */
+@media (min-width:1001px){
+  .intro .frame,.feature .frame{border-radius:999px 999px 0 0}
+  .intro .frame::after,.feature .frame::after{border-radius:999px 999px 0 0;inset:16px}
+  .intro .frame:hover::after,.feature .frame:hover::after{inset:24px}
+}
+
+/* Hero: a thin gold frame set inside the photo */
+.hero::before{content:"";position:absolute;inset:clamp(12px,1.6vw,26px);border:1px solid rgba(210,187,134,.4);pointer-events:none;z-index:3}
+.hero-in{z-index:4}
+
+/* Cards: a gold line draws across the top on hover */
+.card{overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--foil);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.card:hover::before{transform:scaleX(1)}
+
+/* Small details */
+::selection{background:var(--gold-lt);color:var(--emerald)}
+html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
+.link{color:var(--green-dk)}
+.link::after{background:var(--foil);height:2px}
+.top-nav a[aria-current]::after{background:var(--foil)}
+@media (prefers-reduced-motion:reduce){.card::before{transition:none}}
+
+/* Hero label stays legible over bright photos */
+.crumbs{text-shadow:0 1px 10px rgba(8,18,12,.7)}
+
+/* Centred labels (closing enquiry band): keep the diamond a diamond */
+.cta-band .kicker::before,.cta-band .kicker::after{min-width:0}
+.cta-band .kicker::before{flex:0 0 7px;width:7px}
+
+/* ===================== Redesign: mark, icons, ticker, statement ===================== */
+/* Logo mark: arch holding an eight-point star */
+.brand{flex-direction:row;align-items:center;gap:12px}
+.brand .mark{display:block;width:24px;height:29px;flex:none;color:var(--gold-lt)}
+.hdr.solid .brand .mark{color:var(--gold-dk)}
+.ftr-mark{display:block;width:34px;height:41px;color:var(--gold-lt);margin-bottom:20px}
+
+/* Amenity icons sit in a small arch */
+.amen-i .ico{display:grid;place-items:center;width:58px;height:70px;margin-bottom:14px;border:1px solid rgba(183,155,95,.55);border-radius:29px 29px 0 0;transition:border-color .5s,background .5s}
+.amen-i .ico svg{width:30px;height:30px;margin:0}
+.amen-i:hover .ico{border-color:var(--gold);background:rgba(183,155,95,.1)}
+
+/* Ticker strip under the hero */
+.ticker{background:#070807;border-top:1px solid rgba(210,187,134,.3);border-bottom:1px solid rgba(210,187,134,.3);overflow:hidden;padding:15px 0}
+.ticker-t{display:flex;width:max-content;animation:tick 52s linear infinite}
+.ticker ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.ticker li{display:flex;align-items:center;gap:56px;padding-left:56px;font:400 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lt);white-space:nowrap}
+.ticker li::after{content:"";width:6px;height:6px;flex:none;transform:rotate(45deg);background:var(--foil)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (hover:hover){.ticker:hover .ticker-t{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.ticker-t{animation:none}}
+
+/* Statement: one line of large type, centred */
+.statement{position:relative;overflow:hidden;text-align:center;padding:clamp(84px,11vw,168px) 0;color:var(--paper);background:radial-gradient(90% 120% at 50% 0%,var(--emerald-2) 0%,var(--emerald) 55%,#070807 100%);box-shadow:inset 0 1px 0 rgba(210,187,134,.38)}
+.statement::before{content:"";position:absolute;inset:0;background:var(--star);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);pointer-events:none}
+.statement .wrap{position:relative}
+.statement-mark{display:block;width:44px;height:53px;margin:0 auto 34px;color:var(--gold-lt)}
+.statement-q{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,112px);line-height:1;color:var(--paper)}
+.statement-s{max-width:46ch;margin:30px auto 40px;font-size:clamp(17px,1.4vw,20px);color:rgba(245,240,229,.84)}
+.statement .btn.solid{background:var(--foil);background-size:200% 100%;color:var(--emerald);border-color:var(--gold)}
+.statement .btn.solid::before{background:var(--paper)}
+.statement .btn.solid::after{border-color:var(--emerald);opacity:.4}
+
+/* Hero slide indicators: thin vertical lines on the right edge */
+.hero-dots{position:absolute;right:clamp(20px,2.6vw,44px);top:50%;z-index:4;display:flex;flex-direction:column;gap:6px;transform:translateY(-50%)}
+.hero-dots button{position:relative;width:32px;height:40px;padding:0;border:0;background:none;cursor:pointer}
+.hero-dots button::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:rgba(244,238,221,.55);transform:translateX(-50%);transition:width .4s,background .4s}
+.hero-dots button.on::before{width:3px;background:var(--gold-lt)}
+.hero-dots button:hover::before{background:var(--gold-lt)}
+
+/* Hero label stays readable over bright skies */
+.hero:has(.slides) .crumbs,.hero:has(.slides) .crumbs a{color:var(--paper);text-shadow:0 1px 14px rgba(8,18,12,.85),0 0 2px rgba(8,18,12,.5)}
+
+/* Soft fade on the left of every hero photo, so the title and text stay readable on bright images */
+.hero .slides::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(8,9,8,.5) 0%,rgba(8,9,8,.18) 48%,rgba(8,9,8,0) 75%)}
+
+/* Hero photos change with a blur: the old photo melts into blur as the next one comes into focus */
+.hero .slide{opacity:0;filter:blur(28px);transform:none;transition:none}
+.hero .slide.on{opacity:1;filter:blur(0);z-index:1;transition:opacity 1.6s ease,filter 1.6s ease}
+.hero .slide.out{opacity:0;filter:blur(28px);transition:opacity 1.6s ease,filter 1.6s ease}
+@media (prefers-reduced-motion:reduce){.hero .slide,.hero .slide.on,.hero .slide.out{filter:none;transition:none}}

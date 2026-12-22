@@ -1,0 +1,71 @@
+/* ===================================================================
+   Light theme: ivory pages, soft sage green panels, gold accents.
+   Loaded last. No dark surfaces except photo shading.
+   =================================================================== */
+:root{--ivory:#F4EEDD}
+/* ===================== Soft sage panels: light green, dark-green type, gold accents ===================== */
+:root{--star-g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%232E5140' stroke-opacity='.13'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))){
+  --ink:#16241C;--text:#27332B;--muted:#4d5a50;
+  --gold-dk:#7a6128;--brass-dk:#7a6128;
+  --line:rgba(29,58,44,.2);--line-lt:rgba(29,58,44,.2);
+  color-scheme:light;color:var(--text);
+  background:linear-gradient(160deg,#E6EDDC 0%,#D8E3CC 55%,#CCDABF 100%);
+  box-shadow:inset 0 1px 0 rgba(183,155,95,.55),inset 0 -1px 0 rgba(183,155,95,.35);
+}
+.sec.green::before,.sec.dark::before,.reg::before,.stats::before,.statement::before{background:var(--star-g)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) :is(h1,h2,h3,h4){color:var(--ink)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) :is(p,.lead,li){color:var(--text)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .kicker{color:var(--gold-dk)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) :is(.note,.muted,.small){color:var(--muted)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .small a{color:var(--ink)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .link{color:var(--green-dk)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn{color:var(--green);border-color:var(--green)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn:hover{color:var(--emerald);border-color:var(--gold)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn.solid{background:var(--emerald);color:var(--ivory);border-color:var(--emerald);box-shadow:0 14px 30px -16px rgba(14,42,30,.7)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn.solid::before{background:var(--foil)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn.solid::after{border-color:var(--gold-lt);opacity:.5}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .btn.solid:hover{color:var(--emerald);border-color:var(--gold)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .chips li{border-color:var(--gold-dk);color:var(--gold-dk);background:rgba(255,255,255,.4)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld input,:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld select{border-bottom-color:rgba(29,58,44,.45);color:var(--ink)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld input:focus,:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld select:focus{border-color:var(--green)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld label{color:var(--text)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld input:focus+label,:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld input:not(:placeholder-shown)+label,:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld select+label{color:var(--gold-dk)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld input:-webkit-autofill{-webkit-text-fill-color:var(--ink)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .fld select option{background:#fff;color:#16241C}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .chk input{border-color:var(--green)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .chk input:checked{background:var(--green)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .chk input:checked::after{border-color:#fff}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .reg-pts li{color:var(--text)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) th{color:var(--muted);border-bottom-color:var(--green)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .stat{border-left-color:rgba(29,58,44,.2)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .stat b{background:none;-webkit-text-fill-color:currentColor;color:var(--green-dk)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .stat b span{-webkit-text-fill-color:currentColor}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .stat span{color:var(--muted)}
+@media (max-width:1000px){:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .stat:nth-child(n+3){border-top-color:rgba(29,58,44,.2)}}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) .plan .tv:not(.has-photo) text{fill:var(--ink)}
+:is(.sec.green,.sec.dark,.reg,.statement,.stats,.ftr,.page-hero:not(:has(.slides))) :is(.tiers b,.tiers h3){color:var(--ink)}
+.statement-mark{color:var(--gold-dk)}
+.statement .btn.solid{background:var(--emerald);color:var(--ivory);border-color:var(--emerald)}
+.statement .btn.solid::before{background:var(--foil)}
+.statement .btn.solid::after{border-color:var(--gold-lt);opacity:.5}
+
+
+/* Footer, ticker, menu and photo-less page heroes are light as well */
+.ftr .ftr-g h4{color:var(--gold-dk)}
+.ftr a{color:var(--text)}
+.ftr a:hover{color:var(--ink)}
+.ftr .big{color:var(--ink)}
+.ftr-mark{color:var(--gold-dk)}
+.news{border-bottom-color:rgba(29,58,44,.35)}
+.news input{color:var(--ink)}
+.news button{color:var(--gold-dk)}
+.ticker{background:#F1ECDD;border-color:rgba(183,155,95,.5)}
+.ticker li{color:var(--gold-dk)}
+.menu{background:#EEF2E6;color:var(--ink)}
+.menu-l a{color:rgba(22,36,28,.55)}
+.menu-l a:hover,.menu-l a[aria-current]{color:var(--gold-dk)}
+.menu-x,.menu-foot{color:var(--ink)}
+.page-hero:not(:has(.slides))::after{display:none}
+.page-hero:not(:has(.slides)) .crumbs{color:var(--gold-dk);text-shadow:none}
+.page-hero:not(:has(.slides)) .crumbs a{color:var(--gold-dk)}

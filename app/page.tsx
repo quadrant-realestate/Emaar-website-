@@ -2,6 +2,7 @@ import Link from "next/link";
 import HeroSlides from "@/components/HeroSlides";
 import Gallery, { GalleryItem } from "@/components/Gallery";
 import { Brochure, Frame, Register } from "@/components/ui";
+import Mark from "@/components/Mark";
 
 const STATS: { to: number; dec?: number; pre?: string; suf: string; label: string }[] = [
   { to: 100, pre: "AED ", suf: "bn", label: "Total development value" },
@@ -9,6 +10,8 @@ const STATS: { to: number; dec?: number; pre?: string; suf: string; label: strin
   { to: 33.4, dec: 1, suf: "M", label: "Sq ft of land" },
   { to: 10000, suf: "+", label: "Sq ft mansions, first release" },
 ];
+
+const TICKER = ["AED 100 billion community", "40,000 ultra-luxury residences", "Dubai Mansions from 10,000 sq ft", "Beside Dubai Hills Estate", "Championship golf course"];
 
 const CARDS = [
   { href: "/dubai-mansions", title: "Dubai Mansions", line: "The first collection, from 10,000 sq ft." },
@@ -26,13 +29,13 @@ const AMEN: { icon: React.ReactNode; t: string; d: string }[] = [
 ];
 
 const GALLERY: GalleryItem[] = [
-  { img: "b0", alt: "Championship golf fairway with a lake and the Dubai skyline", title: "Championship golf", line: "Direct access to a championship course on your doorstep." },
+  { img: "p-golf-lake", alt: "Championship golf course with bunkers, a lake and green fairways", title: "Championship golf", line: "Direct access to a championship course on your doorstep." },
   { img: "a0", alt: "Landscaped park with families walking along paths", title: "Landscaped parks", line: "A network of green space for walking, cycling and play." },
   { img: "b1", alt: "Tree-lined retail promenade with cafés", title: "Premium retail", line: "Cafés, dining and Dubai Hills Mall just a stroll away." },
   { img: "b3", alt: "Resort-style pool with cabanas and palms at golden hour", title: "Wellness and leisure", line: "Pools, spas and clubs designed for everyday resort living." },
   { img: "g-clubhouse", alt: "Sandstone clubhouse with deep arched verandas and palms", title: "The clubhouse", line: "Arches, verandas and manicured lawns." },
-  { img: "g-aerial-community", alt: "Aerial view of a landscaped villa community with the skyline behind", title: "The community", line: "Tree-lined streets and private gardens." },
-  { img: "g-boulevard-sunrise", alt: "Palm-lined boulevard at sunrise with the Burj Khalifa in the distance", title: "Palm-lined boulevards", line: "Sunrise over a landscaped avenue." },
+  { img: "p-townhouses-skyline", alt: "Townhouse streets with the Dubai skyline on the horizon", title: "The neighbourhood", line: "Walkable streets with the skyline in the distance." },
+  { img: "p-villa-garden", alt: "Terraced villas with a landscaped lawn and the city in the distance", title: "Private gardens", line: "Lawns and terraces beside every villa." },
   { img: "b2", alt: "Padel courts and a clubhouse among the villas", title: "Active living", line: "Courts, paths and clubs for every day." },
 ];
 
@@ -40,7 +43,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroSlides images={["p-golf-fairway", "p-mansion-dusk"]} />
+        <HeroSlides images={["h-golf-skyline", "h-aerial-community", "h-boulevard-sunrise", "h-glass-villa", "h-lagoon-homes"]} />
         <div className="wrap hero-in">
           <div className="crumbs">DUBAI · EMAAR · A NEW CHAPTER</div>
           <h1><span className="mask"><span>Emaar</span></span><span className="mask"><span>Hills</span></span></h1>
@@ -52,6 +55,14 @@ export default function Home() {
         </div>
         <div className="hero-meta"><span>SCROLL</span><i /></div>
       </section>
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-t">
+          {[0, 1].map((k) => (
+            <ul key={k}>{TICKER.map((t) => <li key={t}>{t}</li>)}</ul>
+          ))}
+        </div>
+      </div>
 
       <section className="stats">
         <div className="wrap">
@@ -67,7 +78,7 @@ export default function Home() {
       <section className="amen">
         <div className="wrap">
           {AMEN.map((a) => (
-            <div className="amen-i" key={a.t}>{a.icon}<b>{a.t}</b><span>{a.d}</span></div>
+            <div className="amen-i" key={a.t}><span className="ico">{a.icon}</span><b>{a.t}</b><span>{a.d}</span></div>
           ))}
         </div>
       </section>
@@ -105,6 +116,15 @@ export default function Home() {
             <p className="lead">Golf, parks, premium retail and leisure are woven into the masterplan, so the best of Dubai is a short walk from your front door. Tap any photo to view it full screen.</p>
           </div>
           <Gallery items={GALLERY} />
+        </div>
+      </section>
+
+      <section className="statement">
+        <div className="wrap">
+          <Mark className="statement-mark" />
+          <p className="statement-q">Live above the ordinary.</p>
+          <p className="statement-s">An AED 100 billion community of 40,000 residences, beside Dubai Hills Estate.</p>
+          <Link className="btn solid" href="/contact#register">Request the price list</Link>
         </div>
       </section>
 

@@ -7,6 +7,9 @@ import Animations from "@/components/Animations";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./luxe.css";
+import "./premium.css";
+import "./light.css";
+import "./dark-panels.css";
 
 // Luxury editorial type: Cormorant Garamond for headings, Jost for body text.
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-cormorant", display: "swap" });
