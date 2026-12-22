@@ -6,6 +6,7 @@ import CtaBand from "@/components/CtaBand";
 import Animations from "@/components/Animations";
 import Intro from "@/components/Intro";
 import Cursor from "@/components/Cursor";
+import HeroPrefetch from "@/components/HeroPrefetch";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./luxe.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Animations />
         <Cursor />
+        <HeroPrefetch />
       </body>
     </html>
   );

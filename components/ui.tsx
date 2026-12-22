@@ -125,7 +125,7 @@ export const Register = () => (
 
 export const PageHero = ({ title, sub, img, crumb }: { title: string; sub: string; img: string; crumb: string }) => (
   <section className="hero page-hero">
-    <div className="slides"><div className="slide on"><Image src={`/hero/${img}.webp`} alt="" fill sizes="100vw" quality={75} priority /></div></div>
+    <div className="slides"><div className="slide on"><Image src={`/hero/${img}.webp`} alt="" fill sizes="100vw" unoptimized priority /></div></div>
     <div className="wrap hero-in">
       <div className="crumbs"><Link href="/">Emaar Hills</Link><span>/</span>{crumb}</div>
       <h1><span className="mask"><span>{title}</span></span></h1>
