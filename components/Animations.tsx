@@ -34,6 +34,8 @@ export default function Animations() {
 
   /* Scroll progress (0 to 1) drives the slow colour drift of the page background */
   useEffect(() => {
+    // The slow background drift is switched off on phones and tablets (see luxe.css), so skip the work on every scroll
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
     const root = document.documentElement;
     let raf = 0;
     const set = () => {
@@ -87,13 +89,13 @@ export default function Animations() {
       }
 
       /* 3. Image reveals: curtain wipe with a slow zoom settle, plus parallax */
-      // Phones and tablets show photos as soon as they load; the curtain wipe is desktop only.
+            // Same curtain wipe on every screen; phones get a shorter, lighter version so scrolling stays smooth.
       const wide = window.matchMedia("(min-width: 1001px)").matches;
-      if (wide) $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
+      $(".frame.r").filter((f) => !f.closest("[data-wipe]")).forEach((f) => {
         const img = f.querySelector("img");
-        const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: "top 88%", once: true } });
-        tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0);
-        if (img) tl.fromTo(img, { scale: 1.35 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 0);
+        const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: wide ? "top 88%" : "top 94%", once: true } });
+        tl.fromTo(f, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: wide ? 1.1 : 0.9, ease: "expo.inOut" }, 0);
+        if (img) tl.fromTo(img, { scale: wide ? 1.35 : 1.18 }, { scale: 1, duration: wide ? 2.4 : 1.6, ease: "expo.out" }, 0);
       });
       $("[data-par]").forEach((f) => {
         const par = f.querySelector(".par");

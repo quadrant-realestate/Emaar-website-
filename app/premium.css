@@ -183,3 +183,17 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 
 /* Tablets in landscape: the floating enquiry card would cover the text, so it is hidden (the header button stays) */
 @media (max-width:1180px){.enq{display:none}}
+
+/* Phones and tablets: a quicker opening screen so the site responds sooner */
+@media (max-width:1000px){
+  .intro-scr{animation-delay:2.05s}
+  .intro-scr .is-l,.intro-scr .is-r{animation-duration:.75s;animation-delay:1.3s}
+  .is-c{animation-duration:.4s;animation-delay:1.05s}
+  .is-line{animation-delay:.55s}
+  .is-tag{animation-delay:.65s}
+}
+
+/* Phones and tablets: a lighter blur on the hero photo change, so it stays smooth */
+@media (max-width:1000px){
+  .hero .slide,.hero .slide.out{filter:blur(12px)}
+}
