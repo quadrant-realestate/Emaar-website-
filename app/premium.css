@@ -140,8 +140,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper)}
 .hero .slide.on{opacity:1;filter:blur(0);z-index:1;transition:opacity 1.4s ease,filter 1.4s ease}
 .hero .slide.out{opacity:0;filter:blur(28px);transition:opacity 1.4s ease,filter 1.4s ease}
 /* Camera move: the photo drifts in slowly along a gentle curve, a little zoom and a little sideways, ending left, like a handheld camera (the leaving one keeps going) */
-.hero .slide.on img,.hero .slide.out img{animation:heroZoom 7.6s linear both;will-change:transform}
-@keyframes heroZoom{0%{transform:scale(1.12) translate(4%,2%)}35%{transform:scale(1.16) translate(1.5%,-1.5%)}70%{transform:scale(1.2) translate(-2%,-.5%)}100%{transform:scale(1.24) translate(-5%,1.5%)}}
+.hero .slide.on img,.hero .slide.out img{animation:heroX 7.6s ease-in-out both,heroY 7.6s linear both;will-change:transform,translate}
+@keyframes heroX{from{translate:4% 0}to{translate:-5% 0}}
+@keyframes heroY{0%{transform:scale(1.120) translateY(2%)}12.5%{transform:scale(1.135) translateY(1.74%)}25%{transform:scale(1.150) translateY(1.04%)}37.5%{transform:scale(1.165) translateY(0.11%)}50%{transform:scale(1.180) translateY(-0.78%)}62.5%{transform:scale(1.195) translateY(-1.37%)}75%{transform:scale(1.210) translateY(-1.48%)}87.5%{transform:scale(1.225) translateY(-1.07%)}100%{transform:scale(1.240) translateY(-0.29%)}}
 @media (prefers-reduced-motion:reduce){.hero .slide,.hero .slide.on,.hero .slide.out{filter:none;transition:none}.hero .slide.on img,.hero .slide.out img{animation:none}}
 
 /* ---------- Opening screen: the name first, then the screen parts to show the website ---------- */
